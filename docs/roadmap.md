@@ -155,5 +155,5 @@ Status: HP-15.6 built; HP-15.1 in progress.
 
 ## HP-13 Independent from Home Control (D-31)
 
-- HP-13.1 in_progress (built and tested in the harness; not released): the light panel's code is Hue Plus's own, the sync is removed, the plugin API names are listed and tested.
+- HP-13.1 complete (0.25.0): the light panel's code is Hue Plus's own, the sync is removed, the plugin API names are listed and tested.
 - HP-13.2 planned: trim `frontend/lights/` to what the light panel and the placement view use. Acceptance: the panel's colour, white, effects, brightness, save, style and placement screens behave as before, and no file or function is left that they cannot reach.
