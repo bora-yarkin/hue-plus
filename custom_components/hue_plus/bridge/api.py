@@ -49,7 +49,7 @@ class BridgeApi:
     # ---- v2 ----
 
     async def _v2(self, method: str, path: str, body: Any = None) -> list[dict[str, Any]]:
-        status, payload = await self._transport(method, f"clip/v2/resource/{path}", body)
+        status, payload = await self._transport(method, f"clip/v2/resource/{path}" if path else "clip/v2/resource", body)
         problem = _v2_errors(payload)
         if status >= 400 or problem:
             raise BridgeError(problem or f"The bridge answered {status}", status)
@@ -58,6 +58,10 @@ class BridgeApi:
 
     async def list(self, resource: str) -> list[dict[str, Any]]:
         return await self._v2("GET", resource)
+
+    async def all(self) -> list[dict[str, Any]]:
+        """Every resource of the bridge in one answer, each with its type."""
+        return await self._v2("GET", "")
 
     async def get(self, resource: str, rid: str) -> dict[str, Any]:
         data = await self._v2("GET", f"{resource}/{rid}")

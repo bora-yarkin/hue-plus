@@ -38,6 +38,9 @@ class Recorder:
             resource, []
         )
 
+    async def all(self):
+        return []
+
     async def request(self, method, path, body=None):
         self.calls.append(("request", method, path, body))
         return [{"id": "x"}]
@@ -625,6 +628,20 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
             await self.go("raw_request", {"resource": "whitelist"})
         with self.assertRaisesRegex(ValueError, "The method is"):
             await self.go("raw_request", {"resource": "light", "method": "PATCH"})
+
+    async def test_a_sense_of_a_device_is_switched_on_or_off(self):
+        service = {"id": "c1", "type": "contact", "owner": {"rid": "d1", "rtype": "device"}, "enabled": True}
+
+        class Api(Recorder):
+            async def list(self, resource):
+                return [service] if resource == "contact" else []
+
+        calls, _ = await self.go("set_sensor_enabled", {"device": "d1", "enabled": False}, rec=Api())
+        self.assertEqual(calls, [("put", "contact", "c1", {"enabled": False})])
+        with self.assertRaisesRegex(ValueError, "nothing that can be switched"):
+            await self.go("set_sensor_enabled", {"device": "d2", "enabled": False}, rec=Api())
+        with self.assertRaisesRegex(ValueError, "The service is one of"):
+            await self.go("set_sensor_enabled", {"device": "d1", "service": "light", "enabled": False}, rec=Api())
 
     async def test_get_resources_returns_the_asked_kinds_without_any_app_key(self):
         _, result = await self.go("get_resources", {"kinds": ["apps", "rooms", "devices"]})

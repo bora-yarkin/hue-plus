@@ -1394,6 +1394,24 @@
         }
       }
     },
+    "set_sensor_enabled": {
+      "name": "Set sensor enabled",
+      "description": "Turns what a device senses (contact, motion, temperature and so on) on or off, as the switch on its tile in the Hue app does.",
+      "fields": {
+        "device": {
+          "name": "Device",
+          "description": "The device (id or name)."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "On or off."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which of its senses; its main one when empty."
+        }
+      }
+    },
     "remove_matter_fabric": {
       "name": "Remove matter fabric",
       "description": "Disconnects a Matter ecosystem (see matter_fabrics in get_resources).",

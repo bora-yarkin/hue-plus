@@ -476,6 +476,14 @@ SPEC: dict[str, dict[str, Any]] = {
             "sensitivity": f("int", "How sensitive, from 0 up to the sensor's maximum.", min=0, max=10),
         },
     },
+    "set_sensor_enabled": {
+        "description": "Turns what a device senses (contact, motion, temperature and so on) on or off, as the switch on its tile in the Hue app does.",
+        "fields": {
+            "device": f("text", "The device (id or name).", True),
+            "enabled": f("bool", "On or off.", True),
+            "service": f("select", "Which of its senses; its main one when empty.", options=list(_actions.SWITCHABLE)),
+        },
+    },
     "remove_matter_fabric": {
         "description": "Disconnects a Matter ecosystem (see matter_fabrics in get_resources).",
         "fields": {"fabric": f("text", "The fabric (id or label).", True)},

@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Contact and motion sensors, and any other Hue device that isn't a light, show among their room's controls, with a switch to turn sensing off and a page with readings, battery and automations.
+- The Automations tab lists every automation on the bridge, not only the seven kinds it knew.
+- A service to switch what a device senses on or off (`hue_plus.set_sensor_enabled`).
+
+### Fixed
+
+- Renaming a switch from its page.
+
 ## [0.25.0] - 2026-11-30
 
 ### Changed

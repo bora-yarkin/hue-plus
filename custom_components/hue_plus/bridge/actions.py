@@ -139,6 +139,7 @@ KINDS = (
     "devices",
     "firmware",
     "bridge",
+    "controls",
 )
 
 
@@ -186,7 +187,9 @@ async def get_resources(api: BridgeApi, snap: models.Snapshot, data: dict[str, A
         },
     }
     result = {kind: sources[kind]() for kind in kinds if kind in sources}
-    # These two are not in the periodic read: the bridge is asked now.
+    # These are not in the periodic read: the bridge is asked now.
+    if "controls" in kinds:
+        result["controls"] = models.controls(await api.all())
     if "motion_areas" in kinds:
         result["motion_areas"] = {
             "candidates": await api.list("motion_area_candidate"),
@@ -954,6 +957,32 @@ async def configure_sensor(api, snap, data):
     """Turns a motion sensor on or off and sets how sensitive it is. Not tried on a real sensor."""
     sensor = resolve(models.motion_sensors(snap), data["sensor"], "motion sensor", lambda m: m["name"])
     await api.put("motion", sensor["id"], payloads.motion_put(data.get("enabled"), data.get("sensitivity")))
+
+
+# Services that can be switched on and off by their ``enabled``.
+SWITCHABLE = ("contact", "motion", "camera_motion", "temperature", "light_level", "button", "relative_rotary", "bell_button", "tamper")
+
+
+@action("set_sensor_enabled")
+async def set_sensor_enabled(api, snap, data):
+    """Switches what a device senses on or off, as the switch on its tile in the Hue app does."""
+    device = _device(snap, data["device"])
+    kind = data.get("service")
+    if kind is not None and kind not in SWITCHABLE:
+        raise ValueError(f"The service is one of {', '.join(SWITCHABLE)}")
+    found = [
+        (t, s)
+        for t in ([kind] if kind else SWITCHABLE)
+        for s in await api.list(t)
+        if (s.get("owner") or {}).get("rid") == device["id"] and isinstance(s.get("enabled"), bool)
+    ]
+    if kind is None:
+        # Without a type, the first the device has in the order above: its main sense.
+        found = found[:1]
+    if not found:
+        raise ValueError("That device has nothing that can be switched")
+    for t, service in found:
+        await api.put(t, service["id"], {"enabled": bool(data["enabled"])})
 
 
 @action("light_step")

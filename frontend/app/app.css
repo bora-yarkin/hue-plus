@@ -79,8 +79,9 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .ltile.gone{opacity:.5}
 .ltile:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ctiles{display:flex;flex-wrap:wrap;gap:12px}
-.ctile{width:calc(50% - 6px);max-width:150px;min-height:104px;border-radius:var(--r-m);background:var(--tile);padding:12px 12px 12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff}
+.ctile{width:calc(50% - 6px);max-width:176px;min-height:104px;border-radius:var(--r-m);background:var(--tile);padding:12px 12px 12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff}
 .ctile .ic{justify-content:flex-start}
+.ctile .ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .ctile .ic svg{width:26px;height:26px}
 .ctile b{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctile i{display:block;font-style:normal;font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

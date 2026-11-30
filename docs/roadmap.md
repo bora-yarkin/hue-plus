@@ -43,7 +43,7 @@ Backlog proposal (not scheduled, needs approval and a new dependency): local Ent
   registration (link button, options flow), a DTLS 1.2 pre-shared-key client over the OpenSSL library Python uses (`streaming/dtls.py`),
   the HueStream v2 message (`streaming/protocol.py`), services `stream_colors` and `stop_streaming`. Checked against `openssl s_server`
   (handshake, a wrong key failing, frames arriving); NOT tried on a real bridge (the Spotify sync was running; an area cannot do both).
-- GF-5 blocked on hardware: Hue Secure (cameras, contact sensors, alarm).
+- GF-5 blocked on hardware: Hue Secure (cameras, alarm). Contact sensors: HP-14.
 
 ## HP-11 Own connection (2026-11-05, owner's decision D-23)
 
@@ -157,3 +157,8 @@ Status: HP-15.6 built; HP-15.1 in progress.
 
 - HP-13.1 complete (0.25.0): the light panel's code is Hue Plus's own, the sync is removed, the plugin API names are listed and tested.
 - HP-13.2 planned: trim `frontend/lights/` to what the light panel and the placement view use. Acceptance: the panel's colour, white, effects, brightness, save, style and placement screens behave as before, and no file or function is left that they cannot reach.
+
+## HP-14 Every Hue device (D-32)
+
+- HP-14.1 in_progress (built and tested in the harness; not released): device list from services, room tiles with their switch, device page, every automation listed.
+- HP-14.2 blocked on samples: the Contact Sensor editor (selected lights; opened and closed behaviour: scene, Bright, Off, Do nothing, Last on state; closed or after a set time; open-state time-out). Needed: what the bridge stores for Bright, Last on state, After set time and the time-out.

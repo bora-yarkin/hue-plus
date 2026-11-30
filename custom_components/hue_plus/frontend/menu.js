@@ -96,6 +96,28 @@
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
+  "dv_device": "Device",
+  "dv_readings": "Readings",
+  "dv_battery": "Battery",
+  "dv_on": "On",
+  "dv_off": "Off",
+  "dv_open": "Open",
+  "dv_closed": "Closed",
+  "dv_motion": "Motion",
+  "dv_no_motion": "No motion",
+  "dv_tampered": "Tampered",
+  "dv_not_tampered": "Not tampered",
+  "dv_unreachable": "Not reachable",
+  "dv_t_contact": "Contact",
+  "dv_t_tamper": "Tamper",
+  "dv_t_motion": "Motion",
+  "dv_t_camera_motion": "Camera motion",
+  "dv_t_temperature": "Temperature",
+  "dv_t_light_level": "Light level",
+  "dv_t_button": "Button",
+  "dv_t_relative_rotary": "Dial",
+  "app_k_contact": "Contact sensors",
+  "app_k_accessory": "Switches",
   "scene_kind_plugin": "Hue scene",
   "scene_source_plugin": "Hue scenes of these lights' areas",
   "scene_source_plugin_sub": "Scenes made on the bridge",
@@ -1535,7 +1557,7 @@ function hpSaveBridge(leave) {
 /* What the bridge said, by kind of resource. Everything the menu shows is read once, when the menu opens (one loading screen); after that every page draws at once from here.
    The edits of a device are not written here but kept as a draft (hmdraft.js) until that device is saved. */
 var HM = {};
-var HM_KINDS = ["accessories", "scenes", "rooms", "zones", "entertainment_areas", "motion_areas", "automations", "apps", "bridge", "devices", "home_and_away"];
+var HM_KINDS = ["accessories", "scenes", "rooms", "zones", "entertainment_areas", "motion_areas", "automations", "apps", "bridge", "devices", "home_and_away", "controls"];
 var HM_READY = false;
 var HM_READING = null;
 
@@ -3100,10 +3122,15 @@ function hpRenamePage(b, id) {
   hmBox(b);
   hpRoot(b).classList.add("shortpg");
   var hue = A(id).hue_light_id,
-    st = HPRENAME[id] || (HPRENAME[id] = { name: hpName(id), type: null, read: false }),
+    device = hmList("controls")
+      .concat(hmList("accessories"))
+      .filter(function (x) {
+        return x.id === id;
+      })[0],
+    st = HPRENAME[id] || (HPRENAME[id] = { name: device ? device.name : hpName(id), type: null, read: false }),
     big = mk("div", "rnbig");
   function paintBig() {
-    var icon = hpArchetypeIcon(st.type) || "lamp";
+    var icon = device ? hpdvIcon(device) : hpArchetypeIcon(st.type) || "lamp";
     big.innerHTML = svg(icon);
   }
   /* the light's type now, from the bridge */
@@ -3132,7 +3159,7 @@ function hpRenamePage(b, id) {
     st.name = field.value;
   });
   b.appendChild(field);
-  HP_ARCHETYPES.forEach(function (g) {
+  (device ? [] : HP_ARCHETYPES).forEach(function (g) {
     b.appendChild(hmLabel(_T(g[0])));
     var grid = mk("div", "rngrid");
     g[2].forEach(function (type) {
@@ -3160,8 +3187,8 @@ function hpRenamePage(b, id) {
       toast(_T("app_name_needed"));
       return;
     }
-    var data = { resource: "light", id: hue, name: name };
-    if (st.type) data.archetype = st.type;
+    var data = { resource: device ? "device" : "light", id: device ? id : hue, name: name };
+    if (st.type && !device) data.archetype = st.type;
     hpCall("hue_plus", "set_name", data).then(
       function () {
         delete HPRENAME[id];
@@ -5041,6 +5068,195 @@ function hpButtonControlsPage(b, id) {
 
 HP_PAGES["app-btnctl"] = ["app_button_controls", "lights", hpButtonControlsPage];
 
+/* The bridge's devices that are not lights: contact and motion sensors, and whatever Hue adds next. Everything shown comes from the services each device reports (get_resources "controls"),
+ so a new kind of device appears without new code: its types are listed by name, with a reading where hpdvValue knows how to say it. */
+
+var HPDV_ICON = { contact: "contact", motion: "motion", camera_motion: "motion", convenience_area_motion: "motion", security_area_motion: "motion", temperature: "thermo", light_level: "bright", button: "switch", relative_rotary: "switch", tamper: "alert" };
+
+function hpdvFind(r, id) {
+  return (r.controls || []).filter(function (d) {
+    return d.id === id;
+  })[0];
+}
+
+/* What the device is mostly for: contact or motion when it has one, else its first service. */
+function hpdvMain(d) {
+  var order = ["contact", "motion", "camera_motion", "button"];
+  for (var i = 0; i < order.length; i++) {
+    var s = (d.services || []).filter(function (x) {
+      return x.type === order[i];
+    })[0];
+    if (s) return s;
+  }
+  return (d.services || [])[0] || null;
+}
+
+/* The picture of a device: a switch for what has buttons, else by what it is mostly for. */
+function hpdvIcon(d) {
+  return d.buttons ? "switch" : HPDV_ICON[(hpdvMain(d) || {}).type] || "info";
+}
+
+function hpdvTypeName(type) {
+  var key = "dv_t_" + type,
+    text = _T(key);
+  return text === key ? String(type).replace(/_/g, " ") : text;
+}
+
+function hpdvValue(s) {
+  var v = s && s.value;
+  if (v === null || v === undefined) return "";
+  if (s.type === "contact") return _T(v === "contact" ? "dv_closed" : "dv_open");
+  if (/motion$/.test(s.type)) return _T(v ? "dv_motion" : "dv_no_motion");
+  if (s.type === "tamper") return _T(v === "tampered" ? "dv_tampered" : "dv_not_tampered");
+  if (s.type === "temperature") return Math.round(v * 10) / 10 + " °C";
+  /* the bridge's light level is 10000 * log10(lux) + 1 */
+  if (s.type === "light_level") return Math.round(Math.pow(10, (v - 1) / 10000)) + " lx";
+  return String(v).replace(/_/g, " ");
+}
+
+function hpdvTime(iso) {
+  var t = Date.parse(iso || "");
+  return t ? new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
+}
+
+/* "Nov 30, 11:24 - Closed", as under a tile in the Hue app. */
+function hpdvLine(d) {
+  var s = hpdvMain(d);
+  if (d.reachable === false) return _T("dv_unreachable");
+  return s ? [hpdvTime(s.changed), hpdvValue(s)].filter(Boolean).join(" - ") : "";
+}
+
+/* Switches a sense of a device on or off, shown at once and read again from the bridge if it refuses. */
+function hpdvSwitch(s, d, again) {
+  s.enabled = !s.enabled;
+  hpDo(again, "set_sensor_enabled", { device: d.id, service: s.type, enabled: s.enabled });
+  refresh();
+}
+
+/* A device's tile among a room's controls: its picture, a switch where it can be switched off, its name and what it last said. */
+function hpdvTile(d) {
+  var main = hpdvMain(d),
+    c = mk("div", "ctile", "<div class='ctop'><span class='ic'></span></div><div><b></b><i></i></div>");
+  var look = hpdvIcon(d);
+  c.querySelector(".ic").innerHTML = svg(look);
+  c.querySelector("b").textContent = d.name;
+  c.querySelector("i").textContent = hpdvLine(d);
+  c.dataset.acc = d.id;
+  c.dataset.name = d.name;
+  if (main && typeof main.enabled === "boolean" && isAdmin() && hueplus.has(H(), "set_sensor_enabled"))
+    c.querySelector(".ctop").appendChild(
+      hpToggle(
+        d.name,
+        function () {
+          return main.enabled;
+        },
+        function () {
+          hpdvSwitch(main, d);
+        }
+      )
+    );
+  hpActive(c, function () {
+    showPopup("hue-device:" + d.id, true);
+  });
+  return c;
+}
+
+/* The bridge automations that are about a device. */
+function hpdvAutomations(r, id) {
+  return (r.automations || []).filter(function (a) {
+    var c = a.configuration || {};
+    return (c.device && c.device.rid === id) || (c.source && c.source.rid === id);
+  });
+}
+
+function hpDevicePage(b, id) {
+  hmBox(b);
+  hmLoad(b, ["controls", "rooms", "zones", "automations"], function (box, r, again) {
+    var d = hpdvFind(r, id);
+    if (!d) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    var look = hpdvIcon(d),
+      room = hpRoomOfDevice(r, id),
+      head = mk("div", "swhead named", "<span class='ic'></span><div class='nm'></div>");
+    head.querySelector(".ic").innerHTML = svg(look);
+    head.querySelector(".nm").textContent = d.name;
+    if (hueplus.has(H(), "set_name"))
+      head.appendChild(
+        hpRound("edit", _T("app_edit_name_and_type"), function () {
+          delete HPRENAME[id];
+          showPopup("app-rename:" + id, true);
+        })
+      );
+    box.appendChild(head);
+    box.appendChild(
+      hmGroup([
+        hmRow({
+          title: _T("app_room"),
+          val: room ? room.name : _T("hm_the_whole_home"),
+          tap: room
+            ? function () {
+                hrwStart(room.type === "zone" ? "zone" : "room", room);
+              }
+            : null,
+        }),
+      ])
+    );
+    if (d.reachable === false) box.appendChild(hmCallout(_T("dv_unreachable")));
+    box.appendChild(hmLabel(_T("dv_readings")));
+    box.appendChild(
+      hmGroup(
+        (d.services || [])
+          .map(function (s) {
+            var row = hmRow({ title: hpdvTypeName(s.type), sub: hpdvTime(s.changed), val: hpdvValue(s) || "-" });
+            return row;
+          })
+          .concat(d.battery === null || d.battery === undefined ? [] : [hmRow({ title: _T("dv_battery"), val: d.battery + "%" })])
+      )
+    );
+    var switchable = (d.services || []).filter(function (s) {
+      return typeof s.enabled === "boolean";
+    });
+    if (switchable.length && hueplus.has(H(), "set_sensor_enabled"))
+      box.appendChild(
+        hmGroup(
+          switchable.map(function (s) {
+            return hmRow({
+              title: hpdvTypeName(s.type) + ": " + _T("hm_enabled").toLowerCase(),
+              toggle: {
+                get: function () {
+                  return s.enabled;
+                },
+                set: function () {
+                  hpdvSwitch(s, d, again);
+                },
+              },
+            });
+          })
+        )
+      );
+    var autos = hpdvAutomations(r, id);
+    if (autos.length) {
+      box.appendChild(hmLabel(_T("automations")));
+      box.appendChild(
+        hmGroup(
+          autos.map(function (a) {
+            return hmRow({
+              title: a.name,
+              sub: a.script || "",
+              val: a.enabled ? _T("dv_on") : _T("dv_off"),
+              tap: "hue-routine:" + a.id,
+            });
+          })
+        )
+      );
+    }
+  });
+}
+
+HP_PAGES["hue-device"] = ["dv_device", "info", hpDevicePage];
+
 /* A scene cycle, as the app lays it out: the kind of press on top, then BEHAVIOR with the presses in order (each with the picture of its scene, and a blue plus that adds one), a line saying the rows
  can be dragged, and ADVANCED. DONE keeps the cycle (it is staged and written when the switch is saved). The draft is the menu's (HM_CYCLE); only the page is the app's. */
 
@@ -5207,7 +5423,7 @@ function hpBridgesPage(b) {
 HP_PAGES["app-bridges"] = ["hm_bridges", "plug", hpBridgesPage];
 HP_PAGES["hue-bridge"] = ["app_bridge_settings", "plug", hmBridge];
 
-/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and the bridge's automations in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
+/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and every automation of the bridge in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
  its time and name, the days it repeats, and a switch. A card opens the automation's own page (the Hue Plus menu's); the plus is the new-automation wizard. */
 
 var HP_AUTO_KINDS = [
@@ -5262,6 +5478,15 @@ function hpAutoDays(x) {
     .join(", ");
 }
 
+/* A switch's or sensor's automation is set on its device's page; any other on its own. */
+function hpAutoPage(x) {
+  var c = x.configuration || {},
+    device = c.device && c.device.rid;
+  if (device && c.buttons) return "hue-switch:" + device;
+  if (device) return "hue-device:" + device;
+  return "hue-routine:" + x.id;
+}
+
 function hpAutoCard(x, again) {
   var card = mk("div", "acard", "<div class='tx'><b></b><i></i></div>"),
     time = hpAutoTime(x);
@@ -5280,7 +5505,7 @@ function hpAutoCard(x, again) {
   );
   card.appendChild(tg);
   hpActive(card, function () {
-    showPopup("hue-routine:" + x.id, true);
+    showPopup(hpAutoPage(x), true);
   });
   return card;
 }
@@ -5299,9 +5524,19 @@ function hpAutomationsTab(box) {
       inner.appendChild(mk("div", "empty")).textContent = _T("nothing_found");
       return;
     }
-    HP_AUTO_KINDS.forEach(function (k) {
+    /* Every automation of the bridge is listed: the app's kinds first, then one group for each other template it has. */
+    var kinds = HP_AUTO_KINDS.slice(),
+      seen = {};
+    list.forEach(function (x) {
+      var script = x.script || "?";
+      if (hwKindOf(x) || seen[script]) return;
+      seen[script] = true;
+      var named = { "Contact Sensor": ["app_k_contact", "contact"], "Hue Accessories": ["app_k_accessory", "switch"], "Tap Switch": ["app_k_accessory", "switch"] }[script];
+      kinds.push(["script:" + script, named ? named[0] : script, named ? named[1] : "tune"]);
+    });
+    kinds.forEach(function (k) {
       var mine = list.filter(function (x) {
-        return hwKindOf(x) === k[0];
+        return k[0].indexOf("script:") === 0 ? !hwKindOf(x) && "script:" + (x.script || "?") === k[0] : hwKindOf(x) === k[0];
       });
       if (!mine.length) return;
       var g = mk("div", "agroup"),
@@ -5324,7 +5559,6 @@ function hpAutomationsTab(box) {
       g.appendChild(cards);
       inner.appendChild(g);
     });
-    /* The bridge's own automations (its dimmer switches, the light state after streaming) are not in the app's list. */
   });
 }
 

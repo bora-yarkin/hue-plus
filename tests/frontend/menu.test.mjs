@@ -8,7 +8,7 @@ import test from "node:test";
 const SRC = new URL("../../frontend/src/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, SRC), "utf8");
 const MENU_FILES = ["huemenu.js", "huepicker.js", "huewizard.js", "hueedit.js", "humotion.js", "huerooms.js"];
-const SHARED_FILES = ["hueapp.js", "huesortable.js", "huesettings.js", "hueswitch.js", "huecycle.js", "huelightpage.js", "hueauto.js", "hueroot.js"];
+const SHARED_FILES = ["hueapp.js", "huesortable.js", "huesettings.js", "hueswitch.js", "huedevice.js", "huecycle.js", "huelightpage.js", "hueauto.js", "hueroot.js"];
 const menu = [...MENU_FILES, ...SHARED_FILES].map(read).join("\n");
 // The plugin's own texts, and the few the dashboard has for everything (a word like "off" or "lights" is not repeated in every plugin).
 const strings = read("strings.js");
@@ -122,7 +122,7 @@ test("a device of the menu asks when it is left with changes that are not saved,
 
 test("every function and variable of the menu and its drafts that is used is defined somewhere", () => {
   // The menu's own helpers (hm..., hp..., hmd..., HM...) are global; a helper that was removed while a page still calls it only fails when that page is opened.
-  const all = ["adapter.js", "hmdraft.js", "hueplus.js", ...MENU_FILES].map(read).join("\n");
+  const all = ["adapter.js", "hmdraft.js", "hueplus.js", ...MENU_FILES, ...SHARED_FILES].map(read).join("\n");
   const defined = new Set([...all.matchAll(/(?:^|\n)\s*(?:function\s+([A-Za-z_]\w*)|var\s+([A-Za-z_]\w*)\s*=)/g)].flatMap((m) => [m[1], m[2]]).filter(Boolean));
   const used = new Set();
   for (const file of [...MENU_FILES, "hmdraft.js", "hueplus.js"])
