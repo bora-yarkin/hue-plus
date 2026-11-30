@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Checks that the light frame (frontend/popup.html) only names what the code it runs defines.
 
-The frame opens Home Control's light panel and reaches into its global names (`lightPanel`, `LMASTER`, ...). When Home Control renames or removes one of them, the frame's own code still names it and fails
-when the wheel is opened (`LWHEEL` was removed in Home Control 0.19.0 and the wheel stayed empty). This lists every name the frame's script uses that nothing it runs defines, so the break shows
-when Home Control's code is copied (scripts/sync_light_popup.py) and in the tests, not in the panel.
+The frame opens the light panel in lights/ and reaches into its global names (`lightPanel`, `LMASTER`, ...). A name that code no longer defines fails only when the wheel is opened, so every name the
+frame's script uses that nothing it runs defines is listed here and by the tests.
 
     python3 scripts/check_light_frame.py
 """
@@ -105,7 +104,7 @@ def _declared(code: str) -> set[str]:
 
 
 def undefined_names() -> list[str]:
-    """Names the frame's script uses that none of the code it runs (Home Control's copy, Hue Plus's menu) defines, apart from the known words. A word followed by a colon is an object key and is not a name; the check reads the text, it does not run it."""
+    """Names the frame's script uses that none of the code it runs (lights/, Hue Plus's menu) defines, apart from the known words. A word followed by a colon is an object key and is not a name; the check reads the text, it does not run it."""
     html = (FRONTEND / "popup.html").read_text(encoding="utf-8")
     match = re.search(r"<script>\n\(function \(\) \{(.*?)\n\}\)\(\);\n</script>", html, flags=re.S)
     if not match:
@@ -122,8 +121,6 @@ if __name__ == "__main__":
     missing = undefined_names()
     if missing:
         print("The light frame names what nothing it runs defines: " + ", ".join(missing))
-        print(
-            "Home Control probably renamed or removed it: change frontend/popup.html (or frontend/src) to match, then run scripts/build_menu.py."
-        )
+        print("Change frontend/popup.html (or frontend/src) to match, then run scripts/build_menu.py.")
         sys.exit(1)
     print("The light frame names only what it runs.")

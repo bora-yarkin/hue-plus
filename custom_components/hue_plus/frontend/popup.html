@@ -48,7 +48,7 @@ body.areamode .ae-card.picked{outline:2.5px solid #fff;outline-offset:-2px}
 body.areamode .ae-card svg{width:24px;height:24px}
 body.areamode .ae-cn{font-size:12px;font-weight:500}
 .lp-tray{padding-bottom:2px}
-/* the settings rows Home Control shows under the room are not in the Hue app (its Orientation setup is the sheet below) */
+/* the settings rows the editor shows under the room are not in the Hue app (its Orientation setup is the sheet below) */
 body.areamode .hp-info{display:none}
 /* Orientation setup */
 .hp-orient{display:none;position:absolute;right:10px;width:36px;height:36px;margin-top:-86px;border:0;border-radius:50%;background:#2d2e33;color:#fff;align-items:center;justify-content:center;cursor:pointer;z-index:3}
@@ -80,14 +80,14 @@ body.areamode .ae-dot{filter:drop-shadow(0 0 4px rgba(127,167,255,.85))}
 .lp-tile .lp-tfx{display:none!important}
 .lp-tile.picked{box-shadow:inset 0 0 0 2.5px #fff}
 @supports (corner-shape:squircle){.lp-tile{border-radius:18px;corner-shape:squircle}}
-/* never Home Control's large display */
+/* never the dashboard's large display */
 body.lg .wrap{zoom:1!important}
 </style>
 </head>
 <body>
-<!-- Home Control's light panel (the colour wheel with the white and effects pages and the brightness button), run as it is: lights/ is a copy of Home Control's dashboard code (scripts/sync_light_popup.py).
- It is a frame of its own, so that its stylesheet and its global names never meet the panel's. The panel (app.js) draws it with HuePopup.panel(ids, name) and gives it Home Assistant's `hass` through
- HuePopup.attach(hass). Nothing is kept in Home Assistant. -->
+<!-- The light panel (the colour wheel with the white and effects pages and the brightness button). lights/ is Hue Plus's own code: it began as a copy of Home Control 0.35.1's dashboard and is no longer
+ synced from it (decision D-31). It is a frame of its own, so that its stylesheet and its global names never meet the panel's. The panel (app.js) draws it with HuePopup.panel(ids, name) and gives it
+ Home Assistant's `hass` through HuePopup.attach(hass). Nothing is kept in Home Assistant. -->
 <main><div class="wrap"><div id="body"></div></div></main>
 <script>
 (function () {
@@ -183,7 +183,7 @@ body.lg .wrap{zoom:1!important}
   }
   /* ---- Orientation setup, as the app has it for a light made of zones (its orientation setup screen) ----
    A round button at the end of the tray opens it for the picked light: lying flat or standing up, parallel or perpendicular to the speakers' wall, the cord at the left or the right. The
-   choices turn the bar in the editor (its angle around, a, and up, p); Home Control's editor draws it and saves it as it does any change. */
+   choices turn the bar in the editor (its angle around, a, and up, p); the area editor draws it and saves it as it does any change. */
   function hpOrientButton() {
     var tray = document.querySelector(".ae-tray");
     if (!tray || document.querySelector(".hp-orient")) return;
@@ -295,7 +295,7 @@ body.lg .wrap{zoom:1!important}
       LMASTER_ALL.hue = true;
       lightPanel(b, lpMasterNode("hue", ids), {
         room: null,
-        /* The same wheel as Home Control's lights master with grouped lights as one light: a group is one light, a tap picks and never separates, taking one light out leaves the group as it is. There is no Scenes or Sync page here (the app has its own). */
+        /* The lights master's wheel with grouped lights as one light: a group is one light, a tap picks and never separates, taking one light out leaves the group as it is. There is no Scenes or Sync page here (the app has its own). */
         groups: true,
         ready: function (S) {
           /* A tile for every light, always; the markers on the wheel are joined where lights look the same (an off light looks as it was last set). */
@@ -376,7 +376,7 @@ body.lg .wrap{zoom:1!important}
         if (o.k) mem.k = o.k;
       });
     },
-    /* Home Control's area editor (the room in three dimensions, the lights to drag, their tray), on an area of the bridge, drawn as the Hue app draws it: area is {id, name, lights: [{light_id, x, y, z, balance}]}. */
+    /* The area editor (the room in three dimensions, the lights to drag, their tray), on an area of the bridge, drawn as the Hue app draws it: area is {id, name, lights: [{light_id, x, y, z, balance}]}. */
     area: function (area) {
       if (!ready) return false;
       var draft = window.HuePlusFrame.draft(area);
@@ -502,7 +502,7 @@ body.lg .wrap{zoom:1!important}
         return window.HA.ready();
       })
       .then(function () {
-        /* Home Control's files come in one answer (lights/bundle.json, built from FILES by scripts/build_menu.py) and each is run as a script of its own, in order, as if it had been asked for by itself. */
+        /* The light code comes in one answer (lights/bundle.json, built from FILES by scripts/build_menu.py) and each is run as a script of its own, in order, as if it had been asked for by itself. */
         return fetch("lights/bundle.json" + (query.get("v") ? "?v=" + encodeURIComponent(query.get("v")) : ""))
           .then(function (r) {
             if (!r.ok) throw new Error("Unable to load lights/bundle.json");

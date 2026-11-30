@@ -4,7 +4,7 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
 /* The host of the Hue dashboard panel: what the Hue Plus pages expect of the dashboard they run in (the plugin API, version 1, which Home Control also offers), made for this panel.
  It gives them Home Assistant's states and registries, service calls, rows and sliders, sheets that open over the tab (with the "unsaved changes" question), dialogs and toasts, in the Hue app's look.
  The pages themselves (the Hue Plus menu, the wizards, the Spotify sync and the sync box) are the very same files Home Control loads; nothing here knows about them except the registration they make.
- Home Control's dashboard is not loaded here: its light panel runs in a frame of its own (light.js, popup.html). */
+ Home Control is not loaded here: the light panel runs in a frame of its own (light.js, popup.html). */
 (function () {
   var EN = {
     brightness: "Brightness",
@@ -13255,7 +13255,7 @@ function hpSceneActions(sid, room, close) {
 /* ---- a scene's settings page ---- */
 
 /* The light screen of the Hue app: the colour wheel of a room's lights, the white and effects pages and the brightness button, and the scene editor (the same screen with SAVE).
- The panel itself is Home Control's, run as it is in a frame of its own (popup.html, with a copy of Home Control's dashboard code in lights/); this file only gives it a page: the bar above it, and the
+ The panel itself runs in a frame of its own (popup.html, with its code in lights/); this file only gives it a page: the bar above it, and the
  frame under the bar. Nothing is kept in Home Assistant: what a change does goes to the lights, which are the bridge's. */
 
 var HP_BASE = document.currentScript ? new URL(".", document.currentScript.src).href : "/hue_plus_static/";

@@ -1,7 +1,7 @@
 /* The host of the Hue dashboard panel: what the Hue Plus pages expect of the dashboard they run in (the plugin API, version 1, which Home Control also offers), made for this panel.
  It gives them Home Assistant's states and registries, service calls, rows and sliders, sheets that open over the tab (with the "unsaved changes" question), dialogs and toasts, in the Hue app's look.
  The pages themselves (the Hue Plus menu, the wizards, the Spotify sync and the sync box) are the very same files Home Control loads; nothing here knows about them except the registration they make.
- Home Control's dashboard is not loaded here: its light panel runs in a frame of its own (light.js, popup.html). */
+ Home Control is not loaded here: the light panel runs in a frame of its own (light.js, popup.html). */
 (function () {
   var EN = {
     brightness: "Brightness",

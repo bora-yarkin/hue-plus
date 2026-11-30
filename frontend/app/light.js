@@ -1,5 +1,5 @@
 /* The light screen of the Hue app: the colour wheel of a room's lights, the white and effects pages and the brightness button, and the scene editor (the same screen with SAVE).
- The panel itself is Home Control's, run as it is in a frame of its own (popup.html, with a copy of Home Control's dashboard code in lights/); this file only gives it a page: the bar above it, and the
+ The panel itself runs in a frame of its own (popup.html, with its code in lights/); this file only gives it a page: the bar above it, and the
  frame under the bar. Nothing is kept in Home Assistant: what a change does goes to the lights, which are the bridge's. */
 
 var HP_BASE = document.currentScript ? new URL(".", document.currentScript.src).href : "/hue_plus_static/";
