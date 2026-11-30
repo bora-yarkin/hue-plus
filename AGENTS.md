@@ -11,4 +11,5 @@
 - `main` is protected: every change, docs included, reaches it through a pull request from a work branch, squash-merged once the checks pass. Public at https://github.com/bora-yarkin/hue-plus (installed through the Marketplace (HACS inside Home Assistant) as a custom repository; not in its default list). The Hue app's identifiers and the Hue sign-in code are not in this repository (D-17); the owner keeps them in a local branch of the private working copy.
 - Tests: see `docs/testing.md`. Generated files (`services.yaml`, `strings.json`, `translations/en.json`) are written by
   `scripts/generate_services.py`; never edit them by hand.
+- Hue Plus is released on its own (D-31). `custom_components/hue_plus/frontend/lights/` is this repository's code: edit it here, never copy from Home Control. Inside Home Control, use only the plugin API version 1 and keep `frontend/plugin-api.json` true.
 - Licence GPL-3.0-or-later; every Python file starts with the SPDX line.

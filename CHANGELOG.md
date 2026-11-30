@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semantic versioning](https://semver.org/).
 
+## [0.25.0] - 2026-11-30
+
+### Changed
+
+- The Hue panel's light screen is Hue Plus's own code now, no longer copied from Home Control at each release. It works as before.
+
 ## [0.24.2] - 2026-11-27
 
 ### Changed

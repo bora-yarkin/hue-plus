@@ -14,3 +14,5 @@ To compare them with a newer Home Assistant, diff each file against `homeassista
 `custom_components/hue_plus/frontend/icon.js` holds the outline of the Hue logo, shown as the icon of the Hue panel in Home Assistant's
 sidebar. Philips Hue and its logo are trademarks of Signify; Hue Plus is not made or endorsed by Signify, and the logo only names the
 product the panel controls.
+
+`custom_components/hue_plus/frontend/lights/` began as a copy of the dashboard code of Home Control 0.35.1 (GPL-3.0-or-later, by the same author).
