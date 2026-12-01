@@ -34,15 +34,35 @@ def _xy(point: tuple[float, float]) -> dict[str, dict[str, float]]:
 # ---- scenes ----
 
 
+def light_effect(light: dict[str, Any]) -> dict[str, Any] | None:
+    """The effect a light is playing, as a scene's action takes it; None when it plays none."""
+    status = (light.get("effects_v2") or {}).get("status") or {}
+    effect = status.get("effect")
+    if not effect or effect == "no_effect":
+        return None
+    parameters = {k: v for k, v in (status.get("parameters") or {}).items() if k in ("color", "color_temperature", "speed")}
+    return {"action": {"effect": effect, **({"parameters": parameters} if parameters else {})}}
+
+
 def scene_actions_from_lights(lights: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The look the given lights have right now as the actions of a scene: on or off, brightness, and the colour or white."""
+    """The look the given lights have right now as the actions of a scene: on or off, brightness, and what each shows: the effect it plays,
+    else its gradient, else its white or colour."""
     actions = []
     for light in lights:
         action: dict[str, Any] = {"on": {"on": bool((light.get("on") or {}).get("on"))}}
         if "brightness" in (light.get("dimming") or {}):
             action["dimming"] = {"brightness": light["dimming"]["brightness"]}
         temperature = light.get("color_temperature") or {}
-        if temperature.get("mirek_valid") and temperature.get("mirek"):
+        effect = light_effect(light)
+        points = (light.get("gradient") or {}).get("points")
+        if effect:
+            action["effects_v2"] = effect
+        elif points:
+            gradient: dict[str, Any] = {"points": [{"color": {"xy": p["color"]["xy"]}} for p in points]}
+            if light["gradient"].get("mode"):
+                gradient["mode"] = light["gradient"]["mode"]
+            action["gradient"] = gradient
+        elif temperature.get("mirek_valid") and temperature.get("mirek"):
             action["color_temperature"] = {"mirek": temperature["mirek"]}
         elif (light.get("color") or {}).get("xy"):
             action["color"] = {"xy": light["color"]["xy"]}
@@ -50,15 +70,28 @@ def scene_actions_from_lights(lights: list[dict[str, Any]]) -> list[dict[str, An
     return actions
 
 
+def palette_with_effects(palette: dict[str, Any], actions: list[dict[str, Any]]) -> dict[str, Any]:
+    """A moving scene's palette naming the effects its lights play, each once, as the Hue app keeps them; its colours are untouched."""
+    effects: list[dict[str, Any]] = []
+    for item in actions:
+        effect = (item.get("action") or {}).get("effects_v2")
+        if effect and effect not in effects:
+            effects.append(effect)
+    return {**palette, "effects_v2": effects}
+
+
 RECOLOR_MODES = ("shuffle", "reset")
 
 
-def scene_recolor(scene: dict[str, Any], light_ids: list[str], mode: str, rng: random.Random | None = None) -> list[dict[str, Any]]:
+def scene_recolor(
+    scene: dict[str, Any], light_ids: list[str], mode: str, rng: random.Random | None = None, gradient: frozenset[str] = frozenset()
+) -> list[dict[str, Any]]:
     """The actions of a moving scene with its palette given out again, as the Hue app's "Colors" (shuffle) and "Reset scene" do.
 
     Every light of the scene's room or zone gets a colour of the palette, so a light the scene did not list (and which therefore kept one static
     colour) plays it too. ``reset`` hands the palette out in its order at the palette's own brightness; ``shuffle`` mixes the order, each colour
-    used as evenly as the lights allow, and keeps the brightness a light already had in the scene."""
+    used as evenly as the lights allow, and keeps the brightness a light already had in the scene. A light the scene gives an effect keeps its action;
+    a light of ``gradient`` gets a gradient of the palette's colours."""
     if mode not in RECOLOR_MODES:
         raise ValueError(f"The colours are given out by {' or '.join(RECOLOR_MODES)}")
     palette = scene.get("palette") or {}
@@ -82,10 +115,20 @@ def scene_recolor(scene: dict[str, Any], light_ids: list[str], mode: str, rng: r
         (a.get("target") or {}).get("rid"): ((a.get("action") or {}).get("dimming") or {}).get("brightness")
         for a in scene.get("actions") or []
     }
+    effects = {
+        (a.get("target") or {}).get("rid"): a["action"] for a in scene.get("actions") or [] if (a.get("action") or {}).get("effects_v2")
+    }
+    hues = [colour for colour, _ in colours if "color" in colour]
     actions = []
     for light_id, index in zip(light_ids, order, strict=True):
+        if light_id in effects:
+            actions.append({"target": _ref(light_id, "light"), "action": effects[light_id]})
+            continue
         colour, brightness = colours[index]
         kept = before.get(light_id) if mode == "shuffle" else None
+        if light_id in gradient and len(hues) > 1:
+            turned = [hues[(index + i) % len(hues)] for i in range(min(len(hues), 5))]
+            colour = {"gradient": {"points": turned, "mode": "interpolated_palette"}}
         action: dict[str, Any] = {"on": {"on": True}}
         level = kept if kept is not None else brightness
         if level is not None:
@@ -129,7 +172,13 @@ def scene_post(
     return body
 
 
-def scene_put(name: str | None, speed: float | None, auto_dynamic: bool | None, actions: list[dict[str, Any]] | None) -> dict[str, Any]:
+def scene_put(
+    name: str | None,
+    speed: float | None,
+    auto_dynamic: bool | None,
+    actions: list[dict[str, Any]] | None,
+    palette: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     body: dict[str, Any] = {}
     if name is not None:
         body["metadata"] = {"name": name}
@@ -139,6 +188,8 @@ def scene_put(name: str | None, speed: float | None, auto_dynamic: bool | None, 
         body["auto_dynamic"] = auto_dynamic
     if actions is not None:
         body["actions"] = actions
+    if palette is not None:
+        body["palette"] = palette
     if not body:
         raise ValueError("Nothing to change")
     return body

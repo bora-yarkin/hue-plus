@@ -163,6 +163,7 @@ window.HueHost.onSceneChanged = function () {
 
 window.HueHost.onRenamed = function () {
   hpLoadLightStates();
+  hpLoadArchetypes();
 };
 
 /* Every page that is drawn takes the frame away; a light screen puts it back. */

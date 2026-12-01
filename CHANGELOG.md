@@ -14,6 +14,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 ### Fixed
 
 - Renaming a switch from its page.
+- Saving a scene keeps each light's effect and gradient, not only its colour; a moving scene is shown still while you edit it, so it can't overwrite what you choose.
+- *Colors* and *Reset scene* show on the lights at once and are kept when you save, as in the Hue app.
+- A scene playing outside the folders has the edit and more buttons.
+- New scenes are no longer sorted into a folder by themselves.
+- The icon of a room or zone can be chosen (*Edit room*, then the pencil, *Icon*).
 
 ## [0.25.0] - 2026-11-30
 

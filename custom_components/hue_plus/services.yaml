@@ -248,6 +248,18 @@ create_scene:
       selector:
         boolean: {}
 
+preview_scene_colors:
+  fields:
+    "scene":
+      required: true
+      selector:
+        text: {}
+    "mode":
+      default: "shuffle"
+      selector:
+        select:
+          options: ["shuffle", "reset"]
+
 update_scene:
   fields:
     "scene":

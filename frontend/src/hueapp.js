@@ -126,6 +126,19 @@ function hpScenePage(body, key) {
   root.style.setProperty("--sc1", cols[0] || "#8a7a4a");
   root.style.setProperty("--sc2", cols[1] || cols[0] || "#2a2a2c");
   root.style.setProperty("--sc3", cols[2] || cols[1] || cols[0] || "#2a2a2c");
+  /* "Colors" and "Reset scene" show at once, as in the app: the bridge gives the colours to the lights without changing the scene; SAVE keeps what is shown, leaving puts the scene back. */
+  function recolour(mode) {
+    return serviceResponse("hue_plus", "preview_scene_colors", { scene: hueSceneUid(sid), mode: mode }).then(
+      function (res) {
+        draft.actions = res.actions;
+        draft.changed = true;
+        refresh();
+      },
+      function () {
+        toast(_T("hm_the_bridge_did_not_accept_this"));
+      }
+    );
+  }
   /* What is changed on this page is kept until SAVE, also while a page opened from it (the speed) is shown and this one is drawn again. */
   var dyn = hpIsDynamic(sid),
     draft = HPSCN[sid] || (HPSCN[sid] = {});
@@ -229,14 +242,17 @@ function hpScenePage(body, key) {
       );
       guardUnsaved({
         dirty: function () {
-          return !!draft.changed || !!draft.recolor;
+          return !!draft.changed;
         },
         discard: function () {
+          /* the lights show colours the scene does not have: it is shown again as it is kept */
+          if (draft.actions && P.active(H(), sid)) hueSceneStart(sid, true);
+          else if (draft.actions) call("scene", "turn_on", { entity_id: sid });
           delete HPSCN[sid];
         },
         save: function (leave) {
           var change = { scene: hueSceneUid(sid), speed: draft.speed, auto_dynamic: draft.auto };
-          if (draft.recolor) change.recolor = draft.recolor;
+          if (draft.actions) change.actions = draft.actions;
           return hpCall("hue_plus", "update_scene", change).then(
             function () {
               delete HPSCN[sid];
@@ -275,8 +291,7 @@ function hpScenePage(body, key) {
             title: _T("app_colors"),
             sub: _T("app_colors_sub"),
             tap: function () {
-              draft.recolor = "shuffle";
-              toast(_T("app_colors_when_saved"));
+              recolour("shuffle");
             },
           })
         );
@@ -288,13 +303,12 @@ function hpScenePage(body, key) {
     var title = mk("div", "lbtitle");
     title.textContent = _T("lights");
     bar.appendChild(title);
-    if (dyn && hueplus.has(H(), "update_scene")) {
+    if (dyn && hueplus.has(H(), "preview_scene_colors")) {
       var shuffle = mk("button", "colorsbtn", svg("shuffle") + "<span></span>");
       shuffle.type = "button";
       shuffle.querySelector("span").textContent = _T("app_colors");
       shuffle.addEventListener("click", function () {
-        draft.recolor = "shuffle";
-        toast(_T("app_colors_when_saved"));
+        recolour("shuffle");
       });
       bar.appendChild(shuffle);
     }
@@ -319,8 +333,7 @@ function hpScenePage(body, key) {
   if (dyn && hueplus.has(H(), "update_scene")) {
     var reset = panel ? mk("button", "resetbtn") : null;
     var doReset = function () {
-      draft.recolor = "reset";
-      toast(_T("app_reset_when_saved"));
+      recolour("reset");
     };
     if (panel) {
       reset.type = "button";

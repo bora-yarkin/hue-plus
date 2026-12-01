@@ -634,7 +634,10 @@ function hueEditOpen(id, name, lights, candidates) {
     toast(_T("hn_no_hue_lights_here"));
     return;
   }
-  call("scene", "turn_on", { entity_id: id });
+  /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
+  var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id);
+  if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
+  else call("scene", "turn_on", { entity_id: id });
   setTimeout(function () {
     editLights({
       name: name,
@@ -650,6 +653,7 @@ function hueEditOpen(id, name, lights, candidates) {
         });
         return Promise.resolve(callRaw("hue_plus", "update_scene", { scene: uid, record_current: true, lights: ids })).then(
           function () {
+            if (moving) hueSceneStart(id, true);
             toast(_T("hn_scene_saved") + name);
             return true;
           },

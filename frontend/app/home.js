@@ -2,21 +2,6 @@
  its coloured header, its scenes, its lights and its controls. The scenes are played, stopped and adjusted with the functions the dashboard's scene rows use (huescenes.js); making one is the app's "Add a scene"
  (huenewscene.js); a light opens as the colour screen (light.js). Everything shown is what the bridge says; nothing is kept in Home Assistant. */
 
-var HP_ROOM_ICONS = {
-  bedroom: "bed",
-  kids_bedroom: "bed",
-  guest_room: "bed",
-  living_room: "sofa",
-  lounge: "sofa",
-  family_room: "sofa",
-  bathroom: "drop",
-  toilet: "drop",
-  media_room: "tv",
-  home_theater: "tv",
-  recreation: "tv",
-  garage: "home",
-};
-
 /* The Hue lights that stand for a room or a zone: one entity each. When Hue Plus hides the Hue integration's own, the visible one is used; with both visible, Hue Plus's. */
 function hpGroups() {
   var h = H(),
@@ -87,7 +72,8 @@ function hpLightsByName(id) {
 
 function hpGroupIcon(id) {
   var kind = HP_ROOM_ARCHETYPES[A(id).hue_type + "|" + A(id).friendly_name];
-  return A(id).hue_type === "zone" ? "target" : HP_ROOM_ICONS[kind] || "home";
+  if (kind) return hrwIconOf(kind);
+  return A(id).hue_type === "zone" ? "target" : "home";
 }
 
 /* The icon type of each room and zone, read from the bridge once. */

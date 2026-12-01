@@ -96,6 +96,47 @@
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
+  "hrw_icon": "Icon",
+  "hrw_a_living_room": "Living room",
+  "hrw_a_bedroom": "Bedroom",
+  "hrw_a_kitchen": "Kitchen",
+  "hrw_a_dining": "Dining",
+  "hrw_a_bathroom": "Bathroom",
+  "hrw_a_office": "Office",
+  "hrw_a_kids_bedroom": "Kids bedroom",
+  "hrw_a_guest_room": "Guest room",
+  "hrw_a_nursery": "Nursery",
+  "hrw_a_hallway": "Hallway",
+  "hrw_a_front_door": "Front door",
+  "hrw_a_staircase": "Staircase",
+  "hrw_a_toilet": "Toilet",
+  "hrw_a_lounge": "Lounge",
+  "hrw_a_tv": "TV",
+  "hrw_a_recreation": "Recreation",
+  "hrw_a_man_cave": "Man cave",
+  "hrw_a_computer": "Computer",
+  "hrw_a_studio": "Studio",
+  "hrw_a_music": "Music",
+  "hrw_a_reading": "Reading",
+  "hrw_a_gym": "Gym",
+  "hrw_a_closet": "Closet",
+  "hrw_a_storage": "Storage",
+  "hrw_a_laundry_room": "Laundry room",
+  "hrw_a_garage": "Garage",
+  "hrw_a_driveway": "Driveway",
+  "hrw_a_carport": "Carport",
+  "hrw_a_garden": "Garden",
+  "hrw_a_terrace": "Terrace",
+  "hrw_a_balcony": "Balcony",
+  "hrw_a_porch": "Porch",
+  "hrw_a_barbecue": "Barbecue",
+  "hrw_a_pool": "Pool",
+  "hrw_a_home": "Home",
+  "hrw_a_downstairs": "Downstairs",
+  "hrw_a_upstairs": "Upstairs",
+  "hrw_a_top_floor": "Top floor",
+  "hrw_a_attic": "Attic",
+  "hrw_a_other": "Other",
   "ct_opened": "Sensor opened",
   "ct_closed": "Sensor closed",
   "ct_open_hint": "Set the behavior you want to occur when the contact sensor opens.",
@@ -869,9 +910,7 @@ var PLUGIN_STRINGS = {
   "app_scene_look": "Colors and effects",
   "app_scene_look_sub": "Colour wheel, white and effects for each light",
   "app_colors_sub": "Give the colors out to the lights again",
-  "app_colors_when_saved": "The colors are given out again when you save",
   "app_reset_scene": "Reset scene",
-  "app_reset_when_saved": "The scene is reset when you save",
   "app_scene_brightness": "Scene brightness",
   "app_dynamic_scene": "Dynamic scene",
   "app_dynamic_speed": "Dynamic speed",
@@ -3390,6 +3429,19 @@ function hpScenePage(body, key) {
   root.style.setProperty("--sc1", cols[0] || "#8a7a4a");
   root.style.setProperty("--sc2", cols[1] || cols[0] || "#2a2a2c");
   root.style.setProperty("--sc3", cols[2] || cols[1] || cols[0] || "#2a2a2c");
+  /* "Colors" and "Reset scene" show at once, as in the app: the bridge gives the colours to the lights without changing the scene; SAVE keeps what is shown, leaving puts the scene back. */
+  function recolour(mode) {
+    return serviceResponse("hue_plus", "preview_scene_colors", { scene: hueSceneUid(sid), mode: mode }).then(
+      function (res) {
+        draft.actions = res.actions;
+        draft.changed = true;
+        refresh();
+      },
+      function () {
+        toast(_T("hm_the_bridge_did_not_accept_this"));
+      }
+    );
+  }
   /* What is changed on this page is kept until SAVE, also while a page opened from it (the speed) is shown and this one is drawn again. */
   var dyn = hpIsDynamic(sid),
     draft = HPSCN[sid] || (HPSCN[sid] = {});
@@ -3493,14 +3545,17 @@ function hpScenePage(body, key) {
       );
       guardUnsaved({
         dirty: function () {
-          return !!draft.changed || !!draft.recolor;
+          return !!draft.changed;
         },
         discard: function () {
+          /* the lights show colours the scene does not have: it is shown again as it is kept */
+          if (draft.actions && P.active(H(), sid)) hueSceneStart(sid, true);
+          else if (draft.actions) call("scene", "turn_on", { entity_id: sid });
           delete HPSCN[sid];
         },
         save: function (leave) {
           var change = { scene: hueSceneUid(sid), speed: draft.speed, auto_dynamic: draft.auto };
-          if (draft.recolor) change.recolor = draft.recolor;
+          if (draft.actions) change.actions = draft.actions;
           return hpCall("hue_plus", "update_scene", change).then(
             function () {
               delete HPSCN[sid];
@@ -3539,8 +3594,7 @@ function hpScenePage(body, key) {
             title: _T("app_colors"),
             sub: _T("app_colors_sub"),
             tap: function () {
-              draft.recolor = "shuffle";
-              toast(_T("app_colors_when_saved"));
+              recolour("shuffle");
             },
           })
         );
@@ -3552,13 +3606,12 @@ function hpScenePage(body, key) {
     var title = mk("div", "lbtitle");
     title.textContent = _T("lights");
     bar.appendChild(title);
-    if (dyn && hueplus.has(H(), "update_scene")) {
+    if (dyn && hueplus.has(H(), "preview_scene_colors")) {
       var shuffle = mk("button", "colorsbtn", svg("shuffle") + "<span></span>");
       shuffle.type = "button";
       shuffle.querySelector("span").textContent = _T("app_colors");
       shuffle.addEventListener("click", function () {
-        draft.recolor = "shuffle";
-        toast(_T("app_colors_when_saved"));
+        recolour("shuffle");
       });
       bar.appendChild(shuffle);
     }
@@ -3583,8 +3636,7 @@ function hpScenePage(body, key) {
   if (dyn && hueplus.has(H(), "update_scene")) {
     var reset = panel ? mk("button", "resetbtn") : null;
     var doReset = function () {
-      draft.recolor = "reset";
-      toast(_T("app_reset_when_saved"));
+      recolour("reset");
     };
     if (panel) {
       reset.type = "button";
@@ -9267,6 +9319,59 @@ function hrwList(b) {
   });
 }
 
+/* The icon types the bridge knows for a room or zone, each with the picture the panel draws for it. */
+var HRW_ICONS = [
+  ["living_room", "sofa"], ["bedroom", "bed"], ["kitchen", "kitchen"], ["dining", "dining"], ["bathroom", "drop"], ["office", "computer"], ["kids_bedroom", "bedsingle"], ["guest_room", "bed"],
+  ["nursery", "bedsingle"], ["hallway", "door"], ["front_door", "door"], ["staircase", "stairs"], ["toilet", "drop"], ["lounge", "sofa"], ["tv", "tv"], ["recreation", "tv"], ["man_cave", "tv"],
+  ["computer", "computer"], ["studio", "lamp"], ["music", "speaker"], ["reading", "lamp"], ["gym", "walk"], ["closet", "closet"], ["storage", "closet"], ["laundry_room", "drop"],
+  ["garage", "car"], ["driveway", "car"], ["carport", "car"], ["garden", "tree"], ["terrace", "tree"], ["balcony", "tree"], ["porch", "tree"], ["barbecue", "tree"], ["pool", "drop"],
+  ["home", "home"], ["downstairs", "stairs"], ["upstairs", "stairs"], ["top_floor", "stairs"], ["attic", "home"], ["other", "target"],
+];
+
+function hrwIconOf(archetype) {
+  var hit = HRW_ICONS.filter(function (x) {
+    return x[0] === archetype;
+  })[0];
+  return hit ? hit[1] : "home";
+}
+
+function hrwGroupNow() {
+  return hmList(HW.type === "zone" ? "zones" : "rooms").filter(function (g) {
+    return g.id === HW.id;
+  })[0];
+}
+
+/* Choosing the icon: a tap writes it to the bridge. */
+function hrwIconPage(b) {
+  if (!HW || HW.kind !== "group" || !HW.id) return;
+  hmBox(b);
+  hmLoad(b, ["rooms", "zones"], function (box) {
+    var now = hrwGroupNow(),
+      grid = mk("div", "rngrid");
+    HRW_ICONS.forEach(function (x) {
+      var t = mk("button", "rntype" + (now && now.archetype === x[0] ? " on" : ""), "<span class='ic'></span><b></b>"),
+        look = x[1];
+      t.type = "button";
+      t.querySelector(".ic").innerHTML = svg(look);
+      t.querySelector("b").textContent = _T("hrw_a_" + x[0]);
+      t.addEventListener("click", function () {
+        hpCall("hue_plus", "set_name", { resource: HW.type, id: HW.id, name: now.name, archetype: x[0] }).then(
+          function () {
+            now.archetype = x[0];
+            if (window.HueHost && window.HueHost.onRenamed) window.HueHost.onRenamed();
+            popBack();
+          },
+          function () {
+            toast(_T("hrw_couldn_t_save"));
+          }
+        );
+      });
+      grid.appendChild(t);
+    });
+    box.appendChild(grid);
+  });
+}
+
 function hrwEditor(b) {
   if (!hwOpen(b) || HW.kind !== "group") return;
   var zone = HW.type === "zone";
@@ -9285,6 +9390,16 @@ function hrwEditor(b) {
           },
           tap: "hue-gname",
         }),
+        HW.id && hueplus.has(H(), "set_name")
+          ? hmRow({
+              title: _T("hrw_icon"),
+              val: function () {
+                var g = hrwGroupNow();
+                return g && g.archetype ? _T("hrw_a_" + g.archetype) : "";
+              },
+              tap: "hue-gicon",
+            })
+          : null,
       ])
     );
     box.appendChild(hmLabel(_T(zone ? "hrw_lights" : "hrw_devices")));
@@ -9485,6 +9600,7 @@ function hrwSetHomeLocation() {
 HP_PAGES["hue-groups"] = ["hrw_rooms_and_zones", "home", hrwList];
 HP_PAGES["hue-group"] = ["hrw_rooms_and_zones", "home", hrwEditor];
 HP_PAGES["hue-gname"] = ["hw_name", "edit", hrwNamePage];
+HP_PAGES["hue-gicon"] = ["hrw_icon", "home", hrwIconPage];
 HP_PAGES["hue-bname"] = ["hw_name", "edit", hrwBridgeName];
 HP_PAGES["hue-zch"] = ["zigbee_channel", "plug", hrwZigbeeChannel];
 
@@ -11355,7 +11471,10 @@ function hueEditOpen(id, name, lights, candidates) {
     toast(_T("hn_no_hue_lights_here"));
     return;
   }
-  call("scene", "turn_on", { entity_id: id });
+  /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
+  var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id);
+  if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
+  else call("scene", "turn_on", { entity_id: id });
   setTimeout(function () {
     editLights({
       name: name,
@@ -11371,6 +11490,7 @@ function hueEditOpen(id, name, lights, candidates) {
         });
         return Promise.resolve(callRaw("hue_plus", "update_scene", { scene: uid, record_current: true, lights: ids })).then(
           function () {
+            if (moving) hueSceneStart(id, true);
             toast(_T("hn_scene_saved") + name);
             return true;
           },

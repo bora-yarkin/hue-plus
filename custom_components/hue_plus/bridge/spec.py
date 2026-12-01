@@ -168,6 +168,13 @@ SPEC: dict[str, dict[str, Any]] = {
             "auto_dynamic": f("bool", "Whether it starts moving when recalled."),
         },
     },
+    "preview_scene_colors": {
+        "description": "Gives a moving scene's colours out to its lights again at once, without changing the scene.",
+        "fields": {
+            "scene": f("text", "The scene (id or name).", True),
+            "mode": f("select", "Mix them, or the palette's own order.", default="shuffle", options=list(_actions.payloads.RECOLOR_MODES)),
+        },
+    },
     "update_scene": {
         "description": "Changes a scene: its name, speed, whether it starts moving, or its actions.",
         "fields": {

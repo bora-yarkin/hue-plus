@@ -47,10 +47,32 @@ function hpSetLoose(room, sid, loose) {
     );
 }
 
+/* A scene made since the room was first seen here (in this panel, in the Hue app, anywhere) starts outside the folders, as in the app: nothing is put into a folder that the person did not put
+ there. What was there at first sight is grouped as the app groups it. */
+function hpTakeIn(room, all) {
+  var key = "db_known_" + room,
+    known = deviceGet(key, null);
+  if (!all.length) return;
+  if (Array.isArray(known))
+    all
+      .filter(function (s) {
+        return known.indexOf(s) < 0;
+      })
+      .forEach(function (s) {
+        hpSetLoose(room, s, true);
+      });
+  var next = (Array.isArray(known) ? known : []).filter(function (s) {
+    return all.indexOf(s) < 0;
+  });
+  var merged = next.concat(all).slice(-300);
+  if (JSON.stringify(merged) !== JSON.stringify(known)) deviceSet(key, merged);
+}
+
 /* The scenes of the room grouped as the app groups them, the person's own folders, and the scenes outside every folder; a folder that has none is not there. */
 function hpFolders(room) {
-  var all = hpScenesOf(room),
-    loose = hpLooseScenes(room).filter(function (s) {
+  var all = hpScenesOf(room);
+  hpTakeIn(room, all);
+  var loose = hpLooseScenes(room).filter(function (s) {
       return all.indexOf(s) >= 0;
     }),
     mine = hpUserFolders(room)
@@ -164,7 +186,22 @@ function hpFolderTile(folder, room) {
   folder.scenes.slice(0, 6).forEach(function (sid) {
     dots.appendChild(hpDisc(sid));
   });
-  if (folder.loose) t.classList.add("loose");
+  if (folder.loose) {
+    t.classList.add("loose");
+    /* A playing scene outside the folders has the pencil and the three dots a scene in a folder's card has. */
+    var side = mk("div", "lside");
+    [
+      ["edit", "hn_rename", function () { showPopup("app-scene:" + folder.sid + "~" + room, true); }],
+      ["dots", "app_more", function () { hpSceneActions(folder.sid, room, function () {}); }],
+    ].forEach(function (b) {
+      var btn = hpRound(b[0], _T(b[1]), b[2]);
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+      side.appendChild(btn);
+    });
+    t.appendChild(side);
+  }
   hpActive(t, function () {
     /* A scene outside the folders is played from its tile. */
     if (folder.loose) hueSceneToggle(folder.sid);

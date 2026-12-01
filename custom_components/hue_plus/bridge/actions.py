@@ -477,10 +477,37 @@ async def update_scene(api, snap, data):
                 (a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("target") or {}).get("rtype") == "light"
             ]
             every = data["recolor"] == "reset" and data.get("lights") is None
-            actions = payloads.scene_recolor(scene, group["lights"] if every else own, data["recolor"])
+            actions = payloads.scene_recolor(scene, group["lights"] if every else own, data["recolor"], gradient=_gradient_lights(snap))
     elif data.get("actions") is not None:
         actions = _json(data["actions"], "actions")
-    await api.put("scene", scene["id"], payloads.scene_put(data.get("name"), data.get("speed"), data.get("auto_dynamic"), actions))
+    # A moving scene's palette names the effects its lights play.
+    palette = None
+    if actions is not None and (scene.get("palette") or {}).get("color") is not None:
+        palette = payloads.palette_with_effects(scene["palette"], actions)
+        if palette == scene["palette"]:
+            palette = None
+    await api.put("scene", scene["id"], payloads.scene_put(data.get("name"), data.get("speed"), data.get("auto_dynamic"), actions, palette))
+
+
+def _gradient_lights(snap: models.Snapshot) -> frozenset[str]:
+    return frozenset(light["id"] for light in snap.light if light.get("gradient"))
+
+
+@action("preview_scene_colors", response=True)
+async def preview_scene_colors(api, snap, data):
+    """The "Colors" and "Reset scene" of the Hue app before Save: the scene's palette is given out to the lights at once, and the scene is not
+    changed. Returns the actions shown, for update_scene to keep."""
+    scene = resolve(snap.scene, data["scene"], "scene")
+    kind = scene.get("group", {}).get("rtype")
+    group = next((g for g in models.groups(snap, kind) if g["id"] == scene["group"]["rid"]), None) if kind in ("room", "zone") else None
+    if group is None:
+        raise ValueError("This scene's room or zone was not found")
+    own = [(a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("target") or {}).get("rtype") == "light"]
+    mode = data.get("mode", "shuffle")
+    actions = payloads.scene_recolor(scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap))
+    for item in actions:
+        await api.put("light", item["target"]["rid"], item["action"])
+    return {"actions": actions}
 
 
 @action("delete_scene", destructive=True)

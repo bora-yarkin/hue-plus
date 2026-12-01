@@ -587,6 +587,20 @@
         }
       }
     },
+    "preview_scene_colors": {
+      "name": "Preview scene colors",
+      "description": "Gives a moving scene's colours out to its lights again at once, without changing the scene.",
+      "fields": {
+        "scene": {
+          "name": "Scene",
+          "description": "The scene (id or name)."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Mix them, or the palette's own order."
+        }
+      }
+    },
     "update_scene": {
       "name": "Update scene",
       "description": "Changes a scene: its name, speed, whether it starts moving, or its actions.",

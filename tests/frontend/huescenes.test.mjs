@@ -122,6 +122,10 @@ test("the scene settings page keeps its changes until SAVE and writes the bridge
       calls.push([domain, service, plain(data)]);
       return Promise.resolve();
     },
+    serviceResponse: (domain, service, data) => {
+      calls.push([domain, service, plain(data)]);
+      return Promise.resolve({ actions: [{ shown: data.mode }] });
+    },
     HUESCENES: { group: () => null, active: () => false, speedSteps: 12, speedToStep: (s) => Math.round(s / 100 * 11) + 1, stepToSpeed: (s) => Math.round(((s - 1) / 11) * 100) },
   };
   vm.createContext(context);
@@ -130,10 +134,16 @@ test("the scene settings page keeps its changes until SAVE and writes the bridge
   assert.ok(guard, "the page asks to be kept until SAVE");
   assert.equal(guard.dirty(), false, "nothing is changed when the page opens");
   clicks.colorsbtn();
+  await new Promise((r) => setImmediate(r));
   assert.equal(guard.dirty(), true, "Colors is a change until SAVE");
   clicks.resetbtn();
+  await new Promise((r) => setImmediate(r));
   await guard.save(() => {});
-  assert.deepEqual(calls, [["hue_plus", "update_scene", { scene: "bridge-scene", speed: 0.25, auto_dynamic: true, recolor: "reset" }]]);
+  assert.deepEqual(calls, [
+    ["hue_plus", "preview_scene_colors", { scene: "bridge-scene", mode: "shuffle" }],
+    ["hue_plus", "preview_scene_colors", { scene: "bridge-scene", mode: "reset" }],
+    ["hue_plus", "update_scene", { scene: "bridge-scene", speed: 0.25, auto_dynamic: true, actions: [{ shown: "reset" }] }],
+  ]);
 });
 
 test("the lights page of a scene lists the lights of its room or zone with their rooms and saves the ticked ones by id", async () => {

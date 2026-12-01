@@ -64,6 +64,59 @@ function hrwList(b) {
   });
 }
 
+/* The icon types the bridge knows for a room or zone, each with the picture the panel draws for it. */
+var HRW_ICONS = [
+  ["living_room", "sofa"], ["bedroom", "bed"], ["kitchen", "kitchen"], ["dining", "dining"], ["bathroom", "drop"], ["office", "computer"], ["kids_bedroom", "bedsingle"], ["guest_room", "bed"],
+  ["nursery", "bedsingle"], ["hallway", "door"], ["front_door", "door"], ["staircase", "stairs"], ["toilet", "drop"], ["lounge", "sofa"], ["tv", "tv"], ["recreation", "tv"], ["man_cave", "tv"],
+  ["computer", "computer"], ["studio", "lamp"], ["music", "speaker"], ["reading", "lamp"], ["gym", "walk"], ["closet", "closet"], ["storage", "closet"], ["laundry_room", "drop"],
+  ["garage", "car"], ["driveway", "car"], ["carport", "car"], ["garden", "tree"], ["terrace", "tree"], ["balcony", "tree"], ["porch", "tree"], ["barbecue", "tree"], ["pool", "drop"],
+  ["home", "home"], ["downstairs", "stairs"], ["upstairs", "stairs"], ["top_floor", "stairs"], ["attic", "home"], ["other", "target"],
+];
+
+function hrwIconOf(archetype) {
+  var hit = HRW_ICONS.filter(function (x) {
+    return x[0] === archetype;
+  })[0];
+  return hit ? hit[1] : "home";
+}
+
+function hrwGroupNow() {
+  return hmList(HW.type === "zone" ? "zones" : "rooms").filter(function (g) {
+    return g.id === HW.id;
+  })[0];
+}
+
+/* Choosing the icon: a tap writes it to the bridge. */
+function hrwIconPage(b) {
+  if (!HW || HW.kind !== "group" || !HW.id) return;
+  hmBox(b);
+  hmLoad(b, ["rooms", "zones"], function (box) {
+    var now = hrwGroupNow(),
+      grid = mk("div", "rngrid");
+    HRW_ICONS.forEach(function (x) {
+      var t = mk("button", "rntype" + (now && now.archetype === x[0] ? " on" : ""), "<span class='ic'></span><b></b>"),
+        look = x[1];
+      t.type = "button";
+      t.querySelector(".ic").innerHTML = svg(look);
+      t.querySelector("b").textContent = _T("hrw_a_" + x[0]);
+      t.addEventListener("click", function () {
+        hpCall("hue_plus", "set_name", { resource: HW.type, id: HW.id, name: now.name, archetype: x[0] }).then(
+          function () {
+            now.archetype = x[0];
+            if (window.HueHost && window.HueHost.onRenamed) window.HueHost.onRenamed();
+            popBack();
+          },
+          function () {
+            toast(_T("hrw_couldn_t_save"));
+          }
+        );
+      });
+      grid.appendChild(t);
+    });
+    box.appendChild(grid);
+  });
+}
+
 function hrwEditor(b) {
   if (!hwOpen(b) || HW.kind !== "group") return;
   var zone = HW.type === "zone";
@@ -82,6 +135,16 @@ function hrwEditor(b) {
           },
           tap: "hue-gname",
         }),
+        HW.id && hueplus.has(H(), "set_name")
+          ? hmRow({
+              title: _T("hrw_icon"),
+              val: function () {
+                var g = hrwGroupNow();
+                return g && g.archetype ? _T("hrw_a_" + g.archetype) : "";
+              },
+              tap: "hue-gicon",
+            })
+          : null,
       ])
     );
     box.appendChild(hmLabel(_T(zone ? "hrw_lights" : "hrw_devices")));
@@ -282,5 +345,6 @@ function hrwSetHomeLocation() {
 HP_PAGES["hue-groups"] = ["hrw_rooms_and_zones", "home", hrwList];
 HP_PAGES["hue-group"] = ["hrw_rooms_and_zones", "home", hrwEditor];
 HP_PAGES["hue-gname"] = ["hw_name", "edit", hrwNamePage];
+HP_PAGES["hue-gicon"] = ["hrw_icon", "home", hrwIconPage];
 HP_PAGES["hue-bname"] = ["hw_name", "edit", hrwBridgeName];
 HP_PAGES["hue-zch"] = ["zigbee_channel", "plug", hrwZigbeeChannel];
