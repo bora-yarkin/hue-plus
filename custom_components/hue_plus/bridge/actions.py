@@ -477,7 +477,9 @@ async def update_scene(api, snap, data):
                 (a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("target") or {}).get("rtype") == "light"
             ]
             every = data["recolor"] == "reset" and data.get("lights") is None
-            actions = payloads.scene_recolor(scene, group["lights"] if every else own, data["recolor"], gradient=_gradient_lights(snap))
+            actions = payloads.scene_recolor(
+                scene, group["lights"] if every else own, data["recolor"], gradient=_gradient_lights(snap), coloured=_colour_lights(snap)
+            )
     elif data.get("actions") is not None:
         actions = _json(data["actions"], "actions")
     # A moving scene's palette names the effects its lights play.
@@ -491,6 +493,16 @@ async def update_scene(api, snap, data):
 
 def _gradient_lights(snap: models.Snapshot) -> frozenset[str]:
     return frozenset(light["id"] for light in snap.light if light.get("gradient"))
+
+
+def _colour_lights(snap: models.Snapshot) -> frozenset[str]:
+    return frozenset(light["id"] for light in snap.light if light.get("color"))
+
+
+@action("show_scene_still")
+async def show_scene_still(api, snap, data):
+    """Shows a scene without its colours moving, also one that starts moving by itself: a plain recall would play it."""
+    await api.put("scene", resolve(snap.scene, data["scene"], "scene")["id"], {"recall": {"action": "static"}})
 
 
 @action("preview_scene_colors", response=True)
@@ -516,11 +528,15 @@ async def preview_scene_colors(api, snap, data):
         ]
         if not free:
             raise ValueError("No light that is on and without an effect to give a colour to")
-        actions = payloads.scene_recolor({**scene, "actions": []}, free, "shuffle", gradient=_gradient_lights(snap))
+        actions = payloads.scene_recolor(
+            {**scene, "actions": []}, free, "shuffle", gradient=_gradient_lights(snap), coloured=_colour_lights(snap)
+        )
         for item in actions:
             item["action"].pop("dimming", None)
     else:
-        actions = payloads.scene_recolor(scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap))
+        actions = payloads.scene_recolor(
+            scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap), coloured=_colour_lights(snap)
+        )
     for item in actions:
         await api.put("light", item["target"]["rid"], item["action"])
     return {"actions": actions}

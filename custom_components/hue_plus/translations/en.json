@@ -587,6 +587,16 @@
         }
       }
     },
+    "show_scene_still": {
+      "name": "Show scene still",
+      "description": "Shows a scene on its lights without its colours moving, also a scene that starts moving by itself.",
+      "fields": {
+        "scene": {
+          "name": "Scene",
+          "description": "The scene (id or name)."
+        }
+      }
+    },
     "preview_scene_colors": {
       "name": "Preview scene colors",
       "description": "Gives a moving scene's colours out to its lights again at once, without changing the scene.",

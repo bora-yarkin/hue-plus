@@ -417,6 +417,12 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
         ]
         return snap
 
+    async def test_a_scene_is_shown_still_by_a_static_recall(self):
+        calls, _ = await self.go("show_scene_still", {"scene": "Aurora"}, snap=self.moving_scene())
+        self.assertEqual(len(calls), 1)
+        self.assertIn("static", str(calls[0]))
+        self.assertIn("m1", str(calls[0]))
+
     async def test_the_editors_shuffle_colours_only_lights_that_are_on_without_an_effect(self):
         snap = self.moving_scene()
         states = {light["id"]: light for light in snap.light}

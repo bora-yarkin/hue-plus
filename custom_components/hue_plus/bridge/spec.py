@@ -168,6 +168,10 @@ SPEC: dict[str, dict[str, Any]] = {
             "auto_dynamic": f("bool", "Whether it starts moving when recalled."),
         },
     },
+    "show_scene_still": {
+        "description": "Shows a scene on its lights without its colours moving, also a scene that starts moving by itself.",
+        "fields": {"scene": f("text", "The scene (id or name).", True)},
+    },
     "preview_scene_colors": {
         "description": "Gives a moving scene's colours out to its lights again at once, without changing the scene.",
         "fields": {

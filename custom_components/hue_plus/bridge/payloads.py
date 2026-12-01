@@ -40,7 +40,12 @@ def light_effect(light: dict[str, Any]) -> dict[str, Any] | None:
     effect = status.get("effect")
     if not effect or effect == "no_effect":
         return None
-    parameters = {k: v for k, v in (status.get("parameters") or {}).items() if k in ("color", "color_temperature", "speed")}
+    reported = status.get("parameters") or {}
+    parameters: dict[str, Any] = {k: reported[k] for k in ("color", "speed") if k in reported}
+    # A light playing in a colour also reports a white temperature it is not using (``mirek_valid`` false); kept, it would compete with the colour.
+    white = reported.get("color_temperature") or {}
+    if "color" not in parameters and white.get("mirek") and white.get("mirek_valid") is not False:
+        parameters["color_temperature"] = {"mirek": white["mirek"]}
     return {"action": {"effect": effect, **({"parameters": parameters} if parameters else {})}}
 
 
@@ -77,21 +82,30 @@ def palette_with_effects(palette: dict[str, Any], actions: list[dict[str, Any]])
         effect = (item.get("action") or {}).get("effects_v2")
         if effect and effect not in effects:
             effects.append(effect)
-    return {**palette, "effects_v2": effects}
+    if effects == (palette.get("effects_v2") or []):
+        return palette
+    # The bridge refuses a palette with both its old ``effects`` list, even an empty one, and ``effects_v2``.
+    return {**{k: v for k, v in palette.items() if k != "effects"}, "effects_v2": effects}
 
 
 RECOLOR_MODES = ("shuffle", "reset")
 
 
 def scene_recolor(
-    scene: dict[str, Any], light_ids: list[str], mode: str, rng: random.Random | None = None, gradient: frozenset[str] = frozenset()
+    scene: dict[str, Any],
+    light_ids: list[str],
+    mode: str,
+    rng: random.Random | None = None,
+    gradient: frozenset[str] = frozenset(),
+    coloured: frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
     """The actions of a moving scene with its palette given out again, as the Hue app's "Colors" (shuffle) and "Reset scene" do.
 
     Every light of the scene's room or zone gets a colour of the palette, so a light the scene did not list (and which therefore kept one static
     colour) plays it too. ``reset`` hands the palette out in its order at the palette's own brightness; ``shuffle`` mixes the order, each colour
     used as evenly as the lights allow, and keeps the brightness a light already had in the scene. A light the scene gives an effect keeps its action;
-    a light of ``gradient`` gets a gradient of the palette's colours."""
+    a light of ``gradient`` gets a gradient of the palette's colours. A light of ``coloured`` (one that can show a colour) gets one of the palette's
+    colours, never its white: given the white it would stand still while the scene plays."""
     if mode not in RECOLOR_MODES:
         raise ValueError(f"The colours are given out by {' or '.join(RECOLOR_MODES)}")
     palette = scene.get("palette") or {}
@@ -108,9 +122,22 @@ def scene_recolor(
         raise ValueError("This scene has no palette to give out: only a moving scene from the Hue gallery has one")
     if not light_ids:
         raise ValueError("The scene's room or zone has no lights")
-    order = [i % len(colours) for i in range(len(light_ids))]
+    hues = [colour for colour, _ in colours if "color" in colour]
+    # which entries of the palette each light is given from: the colours come first in ``colours``
+    picks = [len(hues) if hues and light_id in coloured else len(colours) for light_id in light_ids]
+    seen: dict[int, int] = {}
+    order = []
+    for size in picks:
+        order.append(seen.get(size, 0) % size)
+        seen[size] = seen.get(size, 0) + 1
     if mode == "shuffle":
-        (rng or random.Random()).shuffle(order)
+        generator = rng or random.Random()
+        for size in sorted(seen):
+            places = [i for i, pick in enumerate(picks) if pick == size]
+            mixed = [order[i] for i in places]
+            generator.shuffle(mixed)
+            for place, value in zip(places, mixed, strict=True):
+                order[place] = value
     before = {
         (a.get("target") or {}).get("rid"): ((a.get("action") or {}).get("dimming") or {}).get("brightness")
         for a in scene.get("actions") or []
@@ -118,7 +145,6 @@ def scene_recolor(
     effects = {
         (a.get("target") or {}).get("rid"): a["action"] for a in scene.get("actions") or [] if (a.get("action") or {}).get("effects_v2")
     }
-    hues = [colour for colour, _ in colours if "color" in colour]
     actions = []
     for light_id, index in zip(light_ids, order, strict=True):
         if light_id in effects:
