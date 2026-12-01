@@ -611,7 +611,7 @@
         },
         "lights": {
           "name": "Lights",
-          "description": "Only these lights (names or ids), mixed: those that are on get a colour; only an effect the scene itself has stays."
+          "description": "Only these lights (names or ids), mixed: those that are on get a colour, or the effect the scene came with."
         }
       }
     },

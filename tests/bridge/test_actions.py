@@ -423,19 +423,29 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("static", str(calls[0]))
         self.assertIn("m1", str(calls[0]))
 
-    async def test_the_editors_shuffle_stops_a_picked_effect_and_keeps_one_the_scene_has(self):
+    async def test_the_editors_shuffle_stops_a_picked_effect_and_gives_the_scenes_own_again(self):
         snap = self.moving_scene()
         states = {light["id"]: light for light in snap.light}
         for light in states.values():
             light["on"] = {"on": True}
         states["l2"]["effects_v2"] = {"status": {"effect": "candle"}}
+        picked = {"target": {"rid": "l2", "rtype": "light"}, "action": {"effects_v2": {"action": {"effect": "candle"}}}}
+        snap.scene[0]["actions"].append(picked)
+        # saved on the scene but not in its palette's list: picked by a person, so the shuffle replaces it
         calls, result = await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
-        self.assertEqual(sorted(item["target"]["rid"] for item in result["actions"]), ["l1", "l2"])
         self.assertTrue(all("effects_v2" not in item["action"] for item in result["actions"]), "what is saved has no effect in it")
         self.assertEqual(str(calls).count("no_effect"), 1, "only the light that plays one is told to stop")
-        snap.scene[0]["actions"] = [{"target": {"rid": "l2", "rtype": "light"}, "action": {"effects_v2": {"action": {"effect": "candle"}}}}]
+        snap.scene[0]["palette"] = {**snap.scene[0]["palette"], "effects_v2": [{"action": {"effect": "candle"}}]}
         calls, result = await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
-        self.assertEqual([item["target"]["rid"] for item in result["actions"]], ["l1"])
+        given = {item["target"]["rid"]: item["action"] for item in result["actions"]}
+        self.assertEqual(given["l2"]["effects_v2"], {"action": {"effect": "candle"}})
+        self.assertNotIn("no_effect", str(calls))
+
+    async def test_saving_never_writes_the_palette_and_its_list_of_effects(self):
+        snap = self.moving_scene()
+        actions = [{"target": {"rid": "l1", "rtype": "light"}, "action": {"effects_v2": {"action": {"effect": "candle"}}}}]
+        calls, _ = await self.go("update_scene", {"scene": "Aurora", "actions": actions}, snap=snap)
+        self.assertNotIn("palette", str(calls))
 
     async def test_the_editors_shuffle_colours_only_lights_that_are_on(self):
         snap = self.moving_scene()

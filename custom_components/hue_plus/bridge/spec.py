@@ -179,7 +179,7 @@ SPEC: dict[str, dict[str, Any]] = {
             "mode": f("select", "Mix them, or the palette's own order.", default="shuffle", options=list(_actions.payloads.RECOLOR_MODES)),
             "lights": f(
                 "list",
-                "Only these lights (names or ids), mixed: those that are on get a colour; only an effect the scene itself has stays.",
+                "Only these lights (names or ids), mixed: those that are on get a colour, or the effect the scene came with.",
             ),
         },
     },
