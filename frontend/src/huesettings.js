@@ -309,7 +309,7 @@ function hpSmartHomePage(b) {
 function hpLinkPage(b) {
   hmBox(b);
   b.appendChild(hmTitle("", _T("app_what_to_link")));
-  var grid = mk("div", "pgrid");
+  var grid = mk("div", "pgrid links");
   HP_LINK_APPS.concat([_T("app_other_apps")]).forEach(function (name) {
     var t = mk("div", "ptile", "<span class='ic'></span><b></b>");
     t.querySelector(".ic").textContent = name.charAt(0);

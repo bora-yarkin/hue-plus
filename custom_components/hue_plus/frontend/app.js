@@ -1156,6 +1156,8 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
     },
     /* which lights stand for other lights: Home Control's own question, this panel draws Hue's rooms and zones itself */
     registerGroupCheck: function () {},
+    /* the panel draws its own icons (icons.json and HP_EXTRA_ICONS) */
+    registerIcons: function () {},
     registerPlayback: function (d) {
       REGISTERED.playback.push(d);
     },
@@ -1610,6 +1612,8 @@ var PLUGIN_STRINGS = {
   "hm_this_area_is_on_the_bridge": "The bridge's own area: saving writes it to the bridge",
   "hm_this_light_streams": "This light streams for the area",
   "hm_time": "time",
+  "hm_time_title": "Time",
+  "hm_scene_title": "Scene",
   "hm_time_based_light": "Time-based light",
   "hm_time_based_light_sub": "Your lights will mimic natural light based on the time of day or a custom schedule",
   "hm_time_based_note": "The lights show the scene of the latest time that has passed. Pressing again within the time before it restarts goes to the next one.",
@@ -2246,6 +2250,21 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .ptile b{font-weight:500;padding:0 0.375rem}\n" +
   ".sheet .ptile .minus{position:absolute;left:50%;bottom:0.5rem;transform:translateX(-50%);width:1.5rem;height:1.5rem;border-radius:50%;border:0;background:#d8353b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}\n" +
   ".sheet .ptile .minus svg{width:0.875rem;height:0.875rem;fill:none;stroke:currentColor;stroke-width:2.4}\n" +
+  ".sheet .hm-group:empty{display:none}\n" +
+  ".sheet .hm .hm-row.radio.checked .hm-ck{background:var(--acc);border-color:var(--acc)}\n" +
+  ".sheet .hm-group.cards{border:0;margin:0 0 var(--sp)}\n" +
+  ".sheet .hm-group.cards .hm-row{border-radius:var(--r-row)}\n" +
+  ".sheet .hm-title .hm-pen{top:50%;bottom:auto;margin-top:-1.1875rem}\n" +
+  ".sheet .hwe-head .hwe-pen{margin-top:-1.5625rem}\n" +
+  ".sheet .hwe-lcard{background:none;padding:0}\n" +
+  ".sheet .hwe-lcard .selroom{margin:0 0 var(--sp)}\n" +
+  ".sheet .hwe-lh{padding:var(--sp) 0.375rem}\n" +
+  ".sheet .pgrid.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch;gap:0.625rem}\n" +
+  ".sheet .pgrid.links .ptile{display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:0.75rem 0.375rem;border-radius:var(--r-row);background:var(--f-raise);border:0.0625rem solid var(--f-line2);text-align:center;font-size:var(--fs-s);cursor:pointer}\n" +
+  ".sheet .pgrid.links .ptile .ic{width:2.25rem;height:2.25rem;border-radius:50%;background:var(--f-line2);display:flex;align-items:center;justify-content:center}\n" +
+  ".sheet .pfield{margin:0 0 var(--sp)}\n" +
+  ".sheet .pfield input{display:block;width:100%;box-sizing:border-box;padding:1rem;border:0.0625rem solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);color:inherit;font:inherit;font-size:var(--fs-l)}\n" +
+  ".sheet .ptile.sm .minus{left:auto;right:0.25rem;top:0.25rem;bottom:auto;transform:none}\n" +
   /* automations: groups of cards */
   ".sheet .agroup{margin-top:var(--sp)}\n" +
   ".sheet .ahead{display:flex;align-items:center;gap:0.75rem;padding:0.375rem 0.25rem 0.625rem}\n" +
@@ -2907,6 +2926,7 @@ function hmBox(b) {
 /* The big heading under the popup's title bar: an icon, a name and, when given, a second line. `name` may be a function (read again whenever the page refreshes). */
 function hmTitle(icon, name, sub) {
   var t = mk("div", "hm-title", "<span class='hm-bigi'>" + svg(icon) + "</span><span class='hm-tt'><b></b><i></i></span>");
+  if (!icon) t.removeChild(t.firstChild);
   var nm = t.querySelector("b"),
     sb = t.querySelector("i");
   t.refresh = function () {
@@ -3683,7 +3703,7 @@ function hmRoutines(b) {
               title: x.name,
               sub: x.script || "",
               val: x.enabled ? _T("on_2") : _T("off"),
-              tap: "hue-routine:" + x.id,
+              tap: hpAutoPage(x),
             });
           })
         )
@@ -4275,8 +4295,8 @@ HP_PAGES["hue-or"] = ["mounting_direction", "axis", hmPick("hue-or")];
 HP_PAGES["hue-od"] = ["segment_order", "swap", hmPick("hue-od")];
 HP_PAGES["hue-switches"] = ["hm_switches", "cog", hmSwitches];
 HP_PAGES["hue-time"] = ["hm_time_based_light", "clock", hmTimePage];
-HP_PAGES["hue-tslot"] = ["hm_time", "clock", hmTimeSlot];
-HP_PAGES["hue-cslot"] = ["hm_scene", "scene", hmCycleSlot];
+HP_PAGES["hue-tslot"] = ["hm_time_title", "clock", hmTimeSlot];
+HP_PAGES["hue-cslot"] = ["hm_scene_title", "scene", hmCycleSlot];
 HP_PAGES["hue-apps"] = ["hm_applications", "lock", hmApps];
 HP_PAGES["hue-routines"] = ["routines_and_automations", "clock", hmRoutines];
 HP_PAGES["hue-end"] = ["hm_when_sync_stops", "target", hmEnd];
@@ -4528,6 +4548,16 @@ HP_PAGES["app-btnlights"] = ["app_selected_lights", "home", hpButtonLightsPage];
 
 /* Icons Home Control's set does not have (the panel's own table has them too: see HOST_ICONS in shell.js). */
 var HP_EXTRA_ICONS = {
+  /* sensors and the icons of rooms (the panel's table has the same ones) */
+  contact: "<rect x='6' y='3' width='7' height='18' rx='1.5'/><circle cx='9.5' cy='8' r='1.6'/><rect x='15.5' y='3' width='3.5' height='6' rx='1'/>",
+  kitchen: "<path d='M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z'/><path d='M3 10h18M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3'/>",
+  dining: "<path d='M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 3c-2 0-3 3-3 6s1 4 3 4v8'/>",
+  door: "<path d='M6 21V3h12v18'/><path d='M4 21h16'/><circle cx='14.5' cy='12' r='.9'/>",
+  stairs: "<path d='M4 20h4v-4h4v-4h4V8h4'/>",
+  tree: "<path d='M12 3l6 8h-3l4 5H5l4-5H6z'/><path d='M12 16v5'/>",
+  car: "<path d='M4 16v-4l2-5h12l2 5v4z'/><path d='M4 12h16'/><circle cx='8' cy='17' r='1.6'/><circle cx='16' cy='17' r='1.6'/>",
+  closet: "<rect x='5' y='3' width='14' height='18' rx='1'/><path d='M12 3v18M10 11v2M14 11v2'/>",
+  computer: "<rect x='3' y='5' width='18' height='11' rx='1.5'/><path d='M9 20h6M12 16v4'/>",
   headphones: "<path d='M4 15v-3a8 8 0 0 1 16 0v3'/><rect x='3' y='14' width='4.5' height='7' rx='1.6'/><rect x='16.5' y='14' width='4.5' height='7' rx='1.6'/>",
   switch: "<rect x='7' y='2.5' width='10' height='19' rx='2.4'/><path d='M10 6.5h4M10 10h4M10 13.5h4M10 17h4'/>",
   shuffle: "<path d='M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5'/>",
@@ -5486,7 +5516,7 @@ function hpSmartHomePage(b) {
 function hpLinkPage(b) {
   hmBox(b);
   b.appendChild(hmTitle("", _T("app_what_to_link")));
-  var grid = mk("div", "pgrid");
+  var grid = mk("div", "pgrid links");
   HP_LINK_APPS.concat([_T("app_other_apps")]).forEach(function (name) {
     var t = mk("div", "ptile", "<span class='ic'></span><b></b>");
     t.querySelector(".ic").textContent = name.charAt(0);
@@ -5895,7 +5925,7 @@ function hpDiscOf(colours) {
 }
 
 function hpKindIcon(kind) {
-  return { time: "clock", cycle: "swap", scene: "palette", brighten: "bright", dim: "bright", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
+  return { time: "clock", cycle: "swap", scene: "palette", brighten: "btnbright", dim: "btndim", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
 }
 
 function hpKindTitle(kind) {
@@ -8738,14 +8768,14 @@ function hwKindOf(x) {
 
 HP_PAGES["hue-newauto"] = ["hw_new_automation", "plus", hwNewAutomation];
 HP_PAGES["hue-wz-lights"] = ["hn_choose_your_lights", "lamp", hwLightsPage];
-HP_PAGES["hue-wz-when"] = ["hm_time", "clock", hwWhenPage];
+HP_PAGES["hue-wz-when"] = ["hm_time_title", "clock", hwWhenPage];
 HP_PAGES["hue-wz-settings"] = ["hw_choose_your_settings", "tune", hwSettingsPage];
 HP_PAGES["hue-wz-start"] = ["hw_go_to_sleep", "moon", hwStartPage];
 HP_PAGES["hue-wz-whenhome"] = ["hw_coming_home", "home", hwHomeWhenPage];
 HP_PAGES["hue-wz-mimic"] = ["hw_mimic_presence", "home", hwMimicPage];
 HP_PAGES["hue-wz-mimicintro"] = ["hw_mimic_presence", "home", hwMimicIntroPage];
 HP_PAGES["hue-wz-summary"] = ["hw_mimic_presence", "home", hwSummaryPage];
-HP_PAGES["hue-wz-scene"] = ["hm_scene", "scene", hwScenePage];
+HP_PAGES["hue-wz-scene"] = ["hm_scene_title", "scene", hwScenePage];
 HP_PAGES["hue-wz-length"] = ["hw_timer", "clock", hwLengthPage];
 HP_PAGES["hue-wz-name"] = ["hw_name_your_automation", "edit", hwNamePage];
 HP_PAGES["hue-wz-point"] = ["hw_start_at", "clock", hwPointPage];
@@ -8829,7 +8859,7 @@ function hweLights(box, groups) {
     first = groups.filter(function (g) {
       return (HW.lights.picked[g.id] || []).length;
     })[0],
-    icon = HW.lights.home || !first ? "home" : first.type === "zone" ? "target" : (typeof HP_ROOM_ICONS !== "undefined" && HP_ROOM_ICONS[first.archetype]) || "home";
+    icon = HW.lights.home || !first ? "home" : first.type === "zone" ? "target" : hrwIconOf(first.archetype);
   tile.querySelector(".ic").innerHTML = svg(icon);
   tile.querySelector("b").textContent = hwGroupName() || _T("hn_choose_a_room");
   var n = hweLightCount(groups);
@@ -8919,19 +8949,23 @@ function hwEditPage(b, id) {
       return;
     }
     var kind = hwKindOf(x),
-      groups = hpkGroups(r);
-    /* Back from a page opened over this screen: the answers are the ones in progress, not the bridge's. */
-    if (!(HW && HW.edit === x.id && HW.editing)) {
-      hwBegin(hwAutomationState(kind, x));
-      HW.depth = 1;
-      HW.editing = true;
-      HW.groups = groups;
-      HW.lights = hpkStateOf(((x.configuration || {}).where) || [], groups);
-      HW.targets = hpkTargets(HW.lights, groups);
-      HW.first = hweSnapshot();
+      groups = hpkGroups(r),
+      editable = hwEditable(x);
+    /* An automation this screen cannot set (a sensor's, or a kind the app added later) has its name, its switch and Delete, and no draft. */
+    if (!editable) box.appendChild(hmTitle("clock", x.name, x.script || ""));
+    else {
+      /* Back from a page opened over this screen: the answers are the ones in progress, not the bridge's. */
+      if (!(HW && HW.edit === x.id && HW.editing)) {
+        hwBegin(hwAutomationState(kind, x));
+        HW.depth = 1;
+        HW.editing = true;
+        HW.groups = groups;
+        HW.lights = hpkStateOf(((x.configuration || {}).where) || [], groups);
+        HW.targets = hpkTargets(HW.lights, groups);
+        HW.first = hweSnapshot();
+      }
+      hweBody(box, r, kind, groups);
     }
-    var editable = hwEditable(x);
-    if (editable) hweBody(box, r, kind, groups);
     box.appendChild(
       hmGroup([
         hmRow({
@@ -10512,7 +10546,7 @@ HP_PAGES["hue-mw-choice"] = ["hmw_what_should_your_area_do", "motion", hmwChoice
 HP_PAGES["hue-mw-groups"] = ["hmw_which_lights", "lamp", hmwGroupsPage];
 HP_PAGES["hue-mw-done"] = ["hmw_success", "check", hmwDonePage];
 HP_PAGES["hue-mslots"] = ["hmw_control_lights", "clock", hmwSlotsPage];
-HP_PAGES["hue-mslot"] = ["hm_time", "clock", hmwSlotPage];
+HP_PAGES["hue-mslot"] = ["hm_time_title", "clock", hmwSlotPage];
 HP_PAGES["hue-mname"] = ["hmw_name", "edit", hmwRename];
 HP_PAGES["hue-mdev"] = ["hmw_motion_sensitive_devices", "motion", hmwDevices];
 HP_PAGES["hue-msens"] = ["hmw_motion_sensitivity", "walk", hmwSensitivity];
@@ -12535,9 +12569,19 @@ function hueAllDayPage(b) {
       var d = mk("div", "rnd pane hn-day" + (HUENEW.days[i] ? " on" : ""));
       d.textContent = _T(key);
       d.setAttribute("role", "button");
-      d.addEventListener("click", function () {
+      d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      d.tabIndex = 0;
+      var flip = function () {
         HUENEW.days[i] = HUENEW.days[i] ? 0 : 1;
         d.classList.toggle("on", !!HUENEW.days[i]);
+        d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      };
+      d.addEventListener("click", flip);
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flip();
+        }
       });
       days.appendChild(d);
     });
@@ -12841,7 +12885,7 @@ function hueSceneRemove(id) {
 
 /* The styles of these pages. */
 var HUE_NEW_CSS =
-  ".hn-slot{display:flex;align-items:center;gap:0.625rem;padding:0.5rem 0.75rem}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:0.375rem;margin:var(--sp) 0}\n.hn-day{width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card))}\n.hn-swatches{display:flex;gap:0.5rem;margin:var(--sp) 0}\n.hn-sw{flex:1;height:2.5rem;border-radius:var(--r-m);border:0.0625rem solid var(--f-line)}";
+  ".hn-slot{display:flex;align-items:center;gap:0.625rem;padding:0.5rem 0.75rem}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:0.375rem;margin:var(--sp) 0}\n.hn-day{width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-days .hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card));border-color:var(--acc)}\n.hn-swatches{display:flex;gap:0.5rem;margin:var(--sp) 0}\n.hn-sw{flex:1;height:2.5rem;border-radius:var(--r-m);border:0.0625rem solid var(--f-line)}";
 
 /* The styles of a Hue light made of zones (a gradient tube or strip), as in the Hue app: pins with a smooth blend (Linear, Mirrored) or colours of their own
  (Scattered, Segmented). The dashboard shows a Style button on a light panel when a registered light style applies to the light (see epilogue.js). */
@@ -15326,6 +15370,8 @@ function hpEditMove(room, sel) {
 
   /* Registration with the dashboard. */
   HC.addStrings(PLUGIN_STRINGS);
+  /* the dashboard draws the picture in a page's top bar itself, so it is told the ones only this plugin has */
+  if (HC.registerIcons) HC.registerIcons(HP_EXTRA_ICONS);
   Object.keys(HP_PAGES).forEach(function (key) {
     HC.registerPage(key, HP_PAGES[key][0], HP_PAGES[key][1], HP_PAGES[key][2]);
   });

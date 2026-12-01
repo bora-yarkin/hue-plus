@@ -30,6 +30,7 @@
   "registerAreaHooks",
   "registerDeviceKind",
   "registerGroupCheck",
+  "registerIcons",
   "registerLightStyle",
   "registerPage",
   "registerPlayback",

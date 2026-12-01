@@ -1063,14 +1063,14 @@ function hwKindOf(x) {
 
 HP_PAGES["hue-newauto"] = ["hw_new_automation", "plus", hwNewAutomation];
 HP_PAGES["hue-wz-lights"] = ["hn_choose_your_lights", "lamp", hwLightsPage];
-HP_PAGES["hue-wz-when"] = ["hm_time", "clock", hwWhenPage];
+HP_PAGES["hue-wz-when"] = ["hm_time_title", "clock", hwWhenPage];
 HP_PAGES["hue-wz-settings"] = ["hw_choose_your_settings", "tune", hwSettingsPage];
 HP_PAGES["hue-wz-start"] = ["hw_go_to_sleep", "moon", hwStartPage];
 HP_PAGES["hue-wz-whenhome"] = ["hw_coming_home", "home", hwHomeWhenPage];
 HP_PAGES["hue-wz-mimic"] = ["hw_mimic_presence", "home", hwMimicPage];
 HP_PAGES["hue-wz-mimicintro"] = ["hw_mimic_presence", "home", hwMimicIntroPage];
 HP_PAGES["hue-wz-summary"] = ["hw_mimic_presence", "home", hwSummaryPage];
-HP_PAGES["hue-wz-scene"] = ["hm_scene", "scene", hwScenePage];
+HP_PAGES["hue-wz-scene"] = ["hm_scene_title", "scene", hwScenePage];
 HP_PAGES["hue-wz-length"] = ["hw_timer", "clock", hwLengthPage];
 HP_PAGES["hue-wz-name"] = ["hw_name_your_automation", "edit", hwNamePage];
 HP_PAGES["hue-wz-point"] = ["hw_start_at", "clock", hwPointPage];

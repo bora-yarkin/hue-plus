@@ -310,6 +310,8 @@ var PLUGIN_STRINGS = {
   "hm_this_area_is_on_the_bridge": "The bridge's own area: saving writes it to the bridge",
   "hm_this_light_streams": "This light streams for the area",
   "hm_time": "time",
+  "hm_time_title": "Time",
+  "hm_scene_title": "Scene",
   "hm_time_based_light": "Time-based light",
   "hm_time_based_light_sub": "Your lights will mimic natural light based on the time of day or a custom schedule",
   "hm_time_based_note": "The lights show the scene of the latest time that has passed. Pressing again within the time before it restarts goes to the next one.",

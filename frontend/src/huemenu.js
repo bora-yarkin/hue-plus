@@ -76,6 +76,7 @@ function hmBox(b) {
 /* The big heading under the popup's title bar: an icon, a name and, when given, a second line. `name` may be a function (read again whenever the page refreshes). */
 function hmTitle(icon, name, sub) {
   var t = mk("div", "hm-title", "<span class='hm-bigi'>" + svg(icon) + "</span><span class='hm-tt'><b></b><i></i></span>");
+  if (!icon) t.removeChild(t.firstChild);
   var nm = t.querySelector("b"),
     sb = t.querySelector("i");
   t.refresh = function () {
@@ -852,7 +853,7 @@ function hmRoutines(b) {
               title: x.name,
               sub: x.script || "",
               val: x.enabled ? _T("on_2") : _T("off"),
-              tap: "hue-routine:" + x.id,
+              tap: hpAutoPage(x),
             });
           })
         )
@@ -1444,8 +1445,8 @@ HP_PAGES["hue-or"] = ["mounting_direction", "axis", hmPick("hue-or")];
 HP_PAGES["hue-od"] = ["segment_order", "swap", hmPick("hue-od")];
 HP_PAGES["hue-switches"] = ["hm_switches", "cog", hmSwitches];
 HP_PAGES["hue-time"] = ["hm_time_based_light", "clock", hmTimePage];
-HP_PAGES["hue-tslot"] = ["hm_time", "clock", hmTimeSlot];
-HP_PAGES["hue-cslot"] = ["hm_scene", "scene", hmCycleSlot];
+HP_PAGES["hue-tslot"] = ["hm_time_title", "clock", hmTimeSlot];
+HP_PAGES["hue-cslot"] = ["hm_scene_title", "scene", hmCycleSlot];
 HP_PAGES["hue-apps"] = ["hm_applications", "lock", hmApps];
 HP_PAGES["hue-routines"] = ["routines_and_automations", "clock", hmRoutines];
 HP_PAGES["hue-end"] = ["hm_when_sync_stops", "target", hmEnd];

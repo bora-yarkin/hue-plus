@@ -82,6 +82,21 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .ptile b{font-weight:500;padding:0 6px}\n" +
   ".sheet .ptile .minus{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;border:0;background:#d8353b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}\n" +
   ".sheet .ptile .minus svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4}\n" +
+  ".sheet .hm-group:empty{display:none}\n" +
+  ".sheet .hm .hm-row.radio.checked .hm-ck{background:var(--acc);border-color:var(--acc)}\n" +
+  ".sheet .hm-group.cards{border:0;margin:0 0 var(--sp)}\n" +
+  ".sheet .hm-group.cards .hm-row{border-radius:var(--r-row)}\n" +
+  ".sheet .hm-title .hm-pen{top:50%;bottom:auto;margin-top:-19px}\n" +
+  ".sheet .hwe-head .hwe-pen{margin-top:-25px}\n" +
+  ".sheet .hwe-lcard{background:none;padding:0}\n" +
+  ".sheet .hwe-lcard .selroom{margin:0 0 var(--sp)}\n" +
+  ".sheet .hwe-lh{padding:var(--sp) 6px}\n" +
+  ".sheet .pgrid.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch;gap:10px}\n" +
+  ".sheet .pgrid.links .ptile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border-radius:var(--r-row);background:var(--f-raise);border:1px solid var(--f-line2);text-align:center;font-size:var(--fs-s);cursor:pointer}\n" +
+  ".sheet .pgrid.links .ptile .ic{width:36px;height:36px;border-radius:50%;background:var(--f-line2);display:flex;align-items:center;justify-content:center}\n" +
+  ".sheet .pfield{margin:0 0 var(--sp)}\n" +
+  ".sheet .pfield input{display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);color:inherit;font:inherit;font-size:var(--fs-l)}\n" +
+  ".sheet .ptile.sm .minus{left:auto;right:4px;top:4px;bottom:auto;transform:none}\n" +
   /* automations: groups of cards */
   ".sheet .agroup{margin-top:var(--sp)}\n" +
   ".sheet .ahead{display:flex;align-items:center;gap:12px;padding:6px 4px 10px}\n" +

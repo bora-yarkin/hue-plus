@@ -422,9 +422,19 @@ function hueAllDayPage(b) {
       var d = mk("div", "rnd pane hn-day" + (HUENEW.days[i] ? " on" : ""));
       d.textContent = _T(key);
       d.setAttribute("role", "button");
-      d.addEventListener("click", function () {
+      d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      d.tabIndex = 0;
+      var flip = function () {
         HUENEW.days[i] = HUENEW.days[i] ? 0 : 1;
         d.classList.toggle("on", !!HUENEW.days[i]);
+        d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      };
+      d.addEventListener("click", flip);
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flip();
+        }
       });
       days.appendChild(d);
     });
@@ -728,4 +738,4 @@ function hueSceneRemove(id) {
 
 /* The styles of these pages. */
 var HUE_NEW_CSS =
-  ".hn-slot{display:flex;align-items:center;gap:10px;padding:8px 12px}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:6px;margin:var(--sp) 0}\n.hn-day{width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card))}\n.hn-swatches{display:flex;gap:8px;margin:var(--sp) 0}\n.hn-sw{flex:1;height:40px;border-radius:var(--r-m);border:1px solid var(--f-line)}";
+  ".hn-slot{display:flex;align-items:center;gap:10px;padding:8px 12px}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:6px;margin:var(--sp) 0}\n.hn-day{width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-days .hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card));border-color:var(--acc)}\n.hn-swatches{display:flex;gap:8px;margin:var(--sp) 0}\n.hn-sw{flex:1;height:40px;border-radius:var(--r-m);border:1px solid var(--f-line)}";

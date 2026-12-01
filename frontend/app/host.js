@@ -1153,6 +1153,8 @@
     },
     /* which lights stand for other lights: Home Control's own question, this panel draws Hue's rooms and zones itself */
     registerGroupCheck: function () {},
+    /* the panel draws its own icons (icons.json and HP_EXTRA_ICONS) */
+    registerIcons: function () {},
     registerPlayback: function (d) {
       REGISTERED.playback.push(d);
     },

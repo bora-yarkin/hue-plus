@@ -170,5 +170,5 @@ Each keeps its design and is done when it is aligned, redraws without reopening 
 - HP-15.1 in_progress (built, seen in the harness; not on the box): Sensors in Settings, Devices; switch settings aligned and redrawn in place; Sync tab removed.
 - HP-15.2 in_progress (switch choice pages and rename aligned, seen in the harness; not on the box): sensor settings still to be seen against the Hue app.
 - HP-15.3 in_progress (the loading state while the colour editor opens is built; Colors is inside the colour editor, the owner's decision): new scene.
-- HP-15.4 planned: Automations and their editors, the other Settings pages.
-- HP-15.5 planned: a pass over every screen in Home Control and the panel for faults not reported.
+- HP-15.4 in_progress (every page rendered in the harness with invented data and its faults fixed; not on the box): Automations and their editors, the other Settings pages.
+- HP-15.5 in_progress (89 pages rendered in Home Control and the panel): open until seen on the owner's bridge and compared with the Hue app.

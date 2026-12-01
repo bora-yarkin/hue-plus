@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ### Fixed
 
+- Opening a sensor's automation, or one of a kind added later, no longer shows an empty screen; the list of routines opens a switch's or sensor's own page.
+- The icons of rooms, sensors and switches show as pictures in Home Control instead of an *i* (needs the Home Control release that goes with this one for the picture in a page's top bar).
+- Brighten and Dim have different pictures in a button's choices.
+- In Home Control: the chosen weekdays of an all-day scene show as chosen; choice marks use the dashboard's colour; the name field of a new entertainment area, the apps to link, the lights of an entertainment area, an automation's selected lights and the pencil beside a name are aligned like the rest; a stray line above *Add a time* and an empty *i* beside some headings are gone.
 - A dimmer's button tiles show the Hue wordmark, and brighten and dim have their own pictures, all on one line.
 - In Home Control, the color shuffle (*Colors*) is inside *Colors and effects*, not on the scene's page; it colors the lights that are on and play no effect, and leaving without saving sets a moving scene moving again (needs the Home Control release that goes with this one).
 - In Home Control, *Colors and effects* shows that it is opening and ignores a second tap; the rows of *Selected lights* and the name field look like the other cards.
