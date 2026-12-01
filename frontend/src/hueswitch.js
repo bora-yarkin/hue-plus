@@ -7,7 +7,7 @@ var HPSW = { sel: {} };
 /* The tiles of the four buttons of a dimmer switch carry the app's names and pictures; any other switch has its buttons by number. */
 function hpButtonLook(acc, btn) {
   var four = (acc.buttons || []).length === 4,
-    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["bright", "app_btn_brighten"], 3: ["bright", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
+    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["btnbright", "app_btn_brighten"], 3: ["btndim", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
   return look ? { icon: look[0], name: _T(look[1]) } : { icon: "power", name: _T("hm_button_label") + " " + btn.number };
 }
 
@@ -102,6 +102,7 @@ function hpSwitchPage(b, id) {
       var look = hpButtonLook(x, btn),
         t = mk("div", "btile" + (btn.number === selected ? " sel" : ""), "<span class='ic'></span><b></b>");
       t.querySelector(".ic").innerHTML = svg(look.icon);
+      t.classList.toggle("wordmark", look.icon === "hue");
       t.querySelector("b").textContent = look.name;
       hpActive(t, function () {
         if (HPSW.sel[id] === btn.number) return;

@@ -1,6 +1,6 @@
 # Philips Hue Plus: project instructions
 
-- Domain `hue_plus`, display name "Philips Hue Plus". Unofficial; never use Signify logos.
+- Domain `hue_plus`, display name "Philips Hue Plus". Unofficial; never use Signify logos, with one exception the owner asked for: the Hue wordmark outline in `frontend/icon.js` (the sidebar icon and the Hue button of a switch), see NOTICE.md.
 - Source of truth for order and status: `docs/roadmap.md`. Decisions: `docs/decisions.md`.
 - Layering: HA-free core (API client, models, payload builders, engine) in plain Python with stdlib tests; a thin Home
   Assistant layer on top (coordinator, entities, config flow, services); see `docs/architecture.md`. Keep the core free of `homeassistant` imports.

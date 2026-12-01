@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+### Fixed
+
+- A dimmer's button tiles show the Hue wordmark, and brighten and dim have their own pictures, all on one line.
+
 ### Changed
 
 - In Home Control, *Sensors* are listed in Settings, Devices; switch settings are aligned and change in place when you choose another button; the Sync tab is gone (syncs are on the dashboard).

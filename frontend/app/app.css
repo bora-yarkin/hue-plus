@@ -688,3 +688,7 @@ body{width:100%;height:100%}
 .pgrid.scrows .sitem{width:94px;height:104px}
 .pgrid.scrows .scpen{flex:none}
 .pg .pgrid:not(.scrows){display:flex;flex-wrap:wrap;gap:12px;padding:4px 16px 12px}
+/* a dimmer's button tiles: the icons on one line whatever the length of the name under them; the wordmark larger, as the app draws it */
+.btile{justify-content:flex-start;padding-top:22px}
+.btile .ic{height:44px;display:flex;align-items:center;justify-content:center}
+.btile.wordmark .ic svg{width:38px;height:38px;stroke:none}

@@ -1,3 +1,5 @@
+var HUE_LOGO_PATH = "M140.996 642.255H188.335V551.582H140.996V642.255ZM313.16 642.255H360.499V551.582H313.16V642.255ZM569.33 551.582C568.878 562.284 566.62 571.646 562.617 579.383C558.071 588.203 551.297 595.037 542.492 599.718C533.717 604.384 522.067 606.763 507.827 606.763C493.618 606.763 481.968 604.384 473.178 599.718C464.372 595.037 457.599 588.203 453.053 579.383C449.065 571.646 446.807 562.284 446.325 551.582H398.927C399.122 570.818 403.126 587.601 410.833 601.464C418.75 615.658 430.852 626.887 446.807 634.789C462.792 642.722 483.323 646.741 507.827 646.741C532.347 646.741 552.878 642.722 568.878 634.789C584.833 626.887 596.92 615.658 604.822 601.464C612.544 587.601 616.548 570.818 616.759 551.582H569.33ZM398.927 514.554H446.25V429.706H398.927V514.554ZM569.435 514.554H616.774V429.706H569.435V514.554ZM704.21 513.034C713.407 482.268 742.126 463.152 779.184 463.152C820.065 463.152 848.197 488.695 851.78 513.38L852.186 516.195H703.277L704.21 513.034ZM660.74 515.502L660.62 516.165H640.059C639.081 521.719 638.569 527.393 638.569 533.038C638.569 538.682 639.081 544.372 640.059 549.941H659.596L659.702 550.634C666.731 608.117 715.725 646.741 781.623 646.741C839.512 646.741 875.502 615.703 889.018 588.76L849.763 574.476C836.201 595.714 810.778 608.388 781.623 608.388C739.974 608.388 708.756 585.825 702.118 550.905L701.938 549.941L895.867 549.64V533.309C895.867 469.895 848.89 425.612 781.623 425.612C719.443 425.612 670.855 461.737 660.74 515.502ZM140.996 379.117V514.554H190.653C197.757 485.082 219.944 468.856 253.178 468.856C284.185 468.856 304.731 485.082 311.143 514.554H360.032C355.697 458.847 321.439 425.612 268.291 425.612C235.838 425.612 207.225 437.247 189.749 457.552L188.319 459.223V351.18C169.143 356.117 152.375 366.006 140.996 379.117Z";
+
 /* Hue Plus in the dashboard: its pages in Settings (the bridge, lights, switches, MotionAware areas, entertainment areas, updates and more), the entertainment areas in the
  area editor, and the Hue effects page's data are Hue Plus's own, not the dashboard's (decision D-25). Home Control loads this file for administrators when Hue Plus is
  installed (`menu` in home_control.json) and it uses the dashboard only through `window.HomeControl` (the plugin API, version 1).
@@ -985,7 +987,8 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .swhead .nm{flex:1;font-size:22px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}\n" +
   ".sheet .btiles{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}\n" +
   ".sheet .btiles::-webkit-scrollbar{display:none}\n" +
-  ".sheet .btile{flex:1 1 0;min-width:76px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}\n" +
+  ".sheet .btile{flex:1 1 0;min-width:76px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:16px;gap:12px;cursor:pointer}\n"
+  + ".sheet .btile.wordmark .ic svg{width:34px;height:34px;stroke:none}\n" +
   ".sheet .btile.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}\n" +
   /* the headings, their round buttons and the rows without a card share the inset of the text in the cards */
   ".sheet .swhead~.lbrow,.sheet .swhead~div .lbrow{padding:0 16px;margin-left:0;margin-right:0}\n" +
@@ -3316,7 +3319,10 @@ var HP_EXTRA_ICONS = {
   switch: "<rect x='7' y='2.5' width='10' height='19' rx='2.4'/><path d='M10 6.5h4M10 10h4M10 13.5h4M10 17h4'/>",
   shuffle: "<path d='M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5'/>",
   sunrise: "<path d='M12 4V2M4.9 7.9 3.5 6.5M19.1 7.9l1.4-1.4M2 17h3M19 17h3M7 17a5 5 0 0 1 10 0M3 21h18'/>",
-  hue: "<text x='1' y='16' font-size='9' font-weight='700' fill='currentColor' stroke='none' font-family='sans-serif'>hue</text>",
+  /* the buttons of a dimmer as the Hue app draws them: the Hue wordmark, a sun with rays to brighten and one with dots to dim */
+  hue: "<g transform='scale(.030769) translate(-128 -109)' fill='currentColor' stroke='none'><path d='" + (typeof HUE_LOGO_PATH === "string" ? HUE_LOGO_PATH : "") + "'/></g>",
+  btnbright: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path d='M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M19.4 4.6l-2.5 2.5M7.1 16.9l-2.5 2.5'/>",
+  btndim: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path stroke-width='2.4' stroke-linecap='round' d='M12 3.5h.01M12 20.5h.01M3.5 12h.01M20.5 12h.01M6 6h.01M18 18h.01M18 6h.01M6 18h.01'/>",
 };
 
 /* How much the browser has zoomed the page, when it reports what it measures (a rectangle, a pointer's place) in zoomed units while a style's px is not zoomed (Safari's page zoom): a measured length
@@ -4650,7 +4656,7 @@ var HPSW = { sel: {} };
 /* The tiles of the four buttons of a dimmer switch carry the app's names and pictures; any other switch has its buttons by number. */
 function hpButtonLook(acc, btn) {
   var four = (acc.buttons || []).length === 4,
-    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["bright", "app_btn_brighten"], 3: ["bright", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
+    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["btnbright", "app_btn_brighten"], 3: ["btndim", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
   return look ? { icon: look[0], name: _T(look[1]) } : { icon: "power", name: _T("hm_button_label") + " " + btn.number };
 }
 
@@ -4745,6 +4751,7 @@ function hpSwitchPage(b, id) {
       var look = hpButtonLook(x, btn),
         t = mk("div", "btile" + (btn.number === selected ? " sel" : ""), "<span class='ic'></span><b></b>");
       t.querySelector(".ic").innerHTML = svg(look.icon);
+      t.classList.toggle("wordmark", look.icon === "hue");
       t.querySelector("b").textContent = look.name;
       hpActive(t, function () {
         if (HPSW.sel[id] === btn.number) return;

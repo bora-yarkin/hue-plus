@@ -26,7 +26,8 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .swhead .nm{flex:1;font-size:22px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}\n" +
   ".sheet .btiles{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}\n" +
   ".sheet .btiles::-webkit-scrollbar{display:none}\n" +
-  ".sheet .btile{flex:1 1 0;min-width:76px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}\n" +
+  ".sheet .btile{flex:1 1 0;min-width:76px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:16px;gap:12px;cursor:pointer}\n"
+  + ".sheet .btile.wordmark .ic svg{width:34px;height:34px;stroke:none}\n" +
   ".sheet .btile.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}\n" +
   /* the headings, their round buttons and the rows without a card share the inset of the text in the cards */
   ".sheet .swhead~.lbrow,.sheet .swhead~div .lbrow{padding:0 16px;margin-left:0;margin-right:0}\n" +

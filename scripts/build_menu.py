@@ -54,8 +54,17 @@ ORDER = (
 )
 
 
+ICON_SCRIPT = ROOT / "custom_components" / "hue_plus" / "frontend" / "icon.js"
+
+
+def _logo() -> str:
+    """The outline of the Hue wordmark, kept once in icon.js (the sidebar's icon), given to the pages for the Hue button of a switch."""
+    path = re.search(r'path: "([^"]*)"', ICON_SCRIPT.read_text(encoding="utf-8")).group(1)
+    return f"var HUE_LOGO_PATH = {json.dumps(path)};\n\n"
+
+
 def build() -> str:
-    return "".join((SOURCES / name).read_text(encoding="utf-8").rstrip("\n") + "\n\n" for name in ORDER).rstrip("\n") + "\n"
+    return _logo() + "".join((SOURCES / name).read_text(encoding="utf-8").rstrip("\n") + "\n\n" for name in ORDER).rstrip("\n") + "\n"
 
 
 # The panel's own tabs run inside the pages' scope (they use the same helpers), just before the registration at the end.
@@ -84,7 +93,7 @@ def build_app() -> str:
     host = (APP_SOURCES / "host.js").read_text(encoding="utf-8").rstrip("\n") + "\n\n"
     plugin = ORDER[:-1]
     parts = [(SOURCES / name) for name in plugin] + [(APP_SOURCES / name) for name in APP_INSIDE] + [SOURCES / ORDER[-1]]
-    return _scaled(head + host + "".join(p.read_text(encoding="utf-8").rstrip("\n") + "\n\n" for p in parts).rstrip("\n") + "\n")
+    return _scaled(head + host + _logo() + "".join(p.read_text(encoding="utf-8").rstrip("\n") + "\n\n" for p in parts).rstrip("\n") + "\n")
 
 
 def _scaled(text: str) -> str:
