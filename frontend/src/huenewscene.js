@@ -422,9 +422,19 @@ function hueAllDayPage(b) {
       var d = mk("div", "rnd pane hn-day" + (HUENEW.days[i] ? " on" : ""));
       d.textContent = _T(key);
       d.setAttribute("role", "button");
-      d.addEventListener("click", function () {
+      d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      d.tabIndex = 0;
+      var flip = function () {
         HUENEW.days[i] = HUENEW.days[i] ? 0 : 1;
         d.classList.toggle("on", !!HUENEW.days[i]);
+        d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      };
+      d.addEventListener("click", flip);
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flip();
+        }
       });
       days.appendChild(d);
     });
@@ -605,9 +615,10 @@ function hueSceneEdit(id) {
   var uid = hueSceneUid(id);
   if (!uid) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
-  hueLoadData().then(
+  /* resolves when the editor is open, or when it was said why it cannot be */
+  return hueLoadData().then(
     function (data) {
       var scene = data.scenes.filter(function (s) {
         return s.id === uid;
@@ -620,7 +631,7 @@ function hueSceneEdit(id) {
       var room = data.groups.filter(function (g) {
         return g.id === scene.group_id;
       })[0];
-      hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
+      return hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
     },
     function () {
       toast(_T("hn_couldn_t_read_the_hue_bridge"));
@@ -632,16 +643,47 @@ function hueEditOpen(id, name, lights, candidates) {
   var uid = hueSceneUid(id);
   if (!uid || !lights.length) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
-  call("scene", "turn_on", { entity_id: id });
+  /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
+  var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id),
+    shuffles = A(id).is_dynamic !== false && hueplus.has(H(), "preview_scene_colors");
+  if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
+  else call("scene", "turn_on", { entity_id: id });
+  var opened;
+  var done = new Promise(function (resolve) {
+    opened = resolve;
+  });
   setTimeout(function () {
+    opened();
     editLights({
       name: name,
       icon: "palette",
       lights: lights,
       candidates: function () {
         return candidates;
+      },
+      /* "Colors" of a moving scene, as in the app's editor: its colours are given out to these lights again, at once; the checkmark keeps them. */
+      actions: shuffles
+        ? [
+            {
+              icon: "shuffle",
+              label: _T("app_colors"),
+              run: function (now) {
+                var ids = now.map(function (e) {
+                  return A(e).hue_light_id;
+                });
+                return serviceResponse("hue_plus", "preview_scene_colors", { scene: uid, lights: ids }).catch(function (e) {
+                  toast(_T("hm_the_bridge_did_not_accept_this"));
+                  throw e;
+                });
+              },
+            },
+          ]
+        : [],
+      /* left without saving, a scene that was moving moves again */
+      onCancel: function () {
+        if (moving) hueSceneStart(id, true);
       },
       /* The lights the editor ends with are the scene's lights, each as it looks now. */
       onSave: function (acts, ended) {
@@ -650,6 +692,7 @@ function hueEditOpen(id, name, lights, candidates) {
         });
         return Promise.resolve(callRaw("hue_plus", "update_scene", { scene: uid, record_current: true, lights: ids })).then(
           function () {
+            if (moving) hueSceneStart(id, true);
             toast(_T("hn_scene_saved") + name);
             return true;
           },
@@ -661,6 +704,7 @@ function hueEditOpen(id, name, lights, candidates) {
       },
     });
   }, 900);
+  return done;
 }
 
 function hueSceneRename(id) {
@@ -694,4 +738,4 @@ function hueSceneRemove(id) {
 
 /* The styles of these pages. */
 var HUE_NEW_CSS =
-  ".hn-slot{display:flex;align-items:center;gap:10px;padding:8px 12px}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:6px;margin:var(--sp) 0}\n.hn-day{width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card))}\n.hn-swatches{display:flex;gap:8px;margin:var(--sp) 0}\n.hn-sw{flex:1;height:40px;border-radius:var(--r-m);border:1px solid var(--f-line)}";
+  ".hn-slot{display:flex;align-items:center;gap:10px;padding:8px 12px}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:6px;margin:var(--sp) 0}\n.hn-day{width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-days .hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card));border-color:var(--acc)}\n.hn-swatches{display:flex;gap:8px;margin:var(--sp) 0}\n.hn-sw{flex:1;height:40px;border-radius:var(--r-m);border:1px solid var(--f-line)}";

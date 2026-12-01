@@ -1,3 +1,5 @@
+var HUE_LOGO_PATH = "M140.996 642.255H188.335V551.582H140.996V642.255ZM313.16 642.255H360.499V551.582H313.16V642.255ZM569.33 551.582C568.878 562.284 566.62 571.646 562.617 579.383C558.071 588.203 551.297 595.037 542.492 599.718C533.717 604.384 522.067 606.763 507.827 606.763C493.618 606.763 481.968 604.384 473.178 599.718C464.372 595.037 457.599 588.203 453.053 579.383C449.065 571.646 446.807 562.284 446.325 551.582H398.927C399.122 570.818 403.126 587.601 410.833 601.464C418.75 615.658 430.852 626.887 446.807 634.789C462.792 642.722 483.323 646.741 507.827 646.741C532.347 646.741 552.878 642.722 568.878 634.789C584.833 626.887 596.92 615.658 604.822 601.464C612.544 587.601 616.548 570.818 616.759 551.582H569.33ZM398.927 514.554H446.25V429.706H398.927V514.554ZM569.435 514.554H616.774V429.706H569.435V514.554ZM704.21 513.034C713.407 482.268 742.126 463.152 779.184 463.152C820.065 463.152 848.197 488.695 851.78 513.38L852.186 516.195H703.277L704.21 513.034ZM660.74 515.502L660.62 516.165H640.059C639.081 521.719 638.569 527.393 638.569 533.038C638.569 538.682 639.081 544.372 640.059 549.941H659.596L659.702 550.634C666.731 608.117 715.725 646.741 781.623 646.741C839.512 646.741 875.502 615.703 889.018 588.76L849.763 574.476C836.201 595.714 810.778 608.388 781.623 608.388C739.974 608.388 708.756 585.825 702.118 550.905L701.938 549.941L895.867 549.64V533.309C895.867 469.895 848.89 425.612 781.623 425.612C719.443 425.612 670.855 461.737 660.74 515.502ZM140.996 379.117V514.554H190.653C197.757 485.082 219.944 468.856 253.178 468.856C284.185 468.856 304.731 485.082 311.143 514.554H360.032C355.697 458.847 321.439 425.612 268.291 425.612C235.838 425.612 207.225 437.247 189.749 457.552L188.319 459.223V351.18C169.143 356.117 152.375 366.006 140.996 379.117Z";
+
 /* Hue Plus in the dashboard: its pages in Settings (the bridge, lights, switches, MotionAware areas, entertainment areas, updates and more), the entertainment areas in the
  area editor, and the Hue effects page's data are Hue Plus's own, not the dashboard's (decision D-25). Home Control loads this file for administrators when Hue Plus is
  installed (`menu` in home_control.json) and it uses the dashboard only through `window.HomeControl` (the plugin API, version 1).
@@ -96,6 +98,89 @@
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
+  "hc_sensors": "Sensors",
+  "dv_syncing": "Syncing",
+  "hrw_icon": "Icon",
+  "hrw_a_living_room": "Living room",
+  "hrw_a_bedroom": "Bedroom",
+  "hrw_a_kitchen": "Kitchen",
+  "hrw_a_dining": "Dining",
+  "hrw_a_bathroom": "Bathroom",
+  "hrw_a_office": "Office",
+  "hrw_a_kids_bedroom": "Kids bedroom",
+  "hrw_a_guest_room": "Guest room",
+  "hrw_a_nursery": "Nursery",
+  "hrw_a_hallway": "Hallway",
+  "hrw_a_front_door": "Front door",
+  "hrw_a_staircase": "Staircase",
+  "hrw_a_toilet": "Toilet",
+  "hrw_a_lounge": "Lounge",
+  "hrw_a_tv": "TV",
+  "hrw_a_recreation": "Recreation",
+  "hrw_a_man_cave": "Man cave",
+  "hrw_a_computer": "Computer",
+  "hrw_a_studio": "Studio",
+  "hrw_a_music": "Music",
+  "hrw_a_reading": "Reading",
+  "hrw_a_gym": "Gym",
+  "hrw_a_closet": "Closet",
+  "hrw_a_storage": "Storage",
+  "hrw_a_laundry_room": "Laundry room",
+  "hrw_a_garage": "Garage",
+  "hrw_a_driveway": "Driveway",
+  "hrw_a_carport": "Carport",
+  "hrw_a_garden": "Garden",
+  "hrw_a_terrace": "Terrace",
+  "hrw_a_balcony": "Balcony",
+  "hrw_a_porch": "Porch",
+  "hrw_a_barbecue": "Barbecue",
+  "hrw_a_pool": "Pool",
+  "hrw_a_home": "Home",
+  "hrw_a_downstairs": "Downstairs",
+  "hrw_a_upstairs": "Upstairs",
+  "hrw_a_top_floor": "Top floor",
+  "hrw_a_attic": "Attic",
+  "hrw_a_other": "Other",
+  "ct_opened": "Sensor opened",
+  "ct_closed": "Sensor closed",
+  "ct_open_hint": "Set the behavior you want to occur when the contact sensor opens.",
+  "ct_what_next": "What happens next?",
+  "ct_after_set_time": "After set time",
+  "ct_after": "After\u2026",
+  "ct_minute": "minute",
+  "ct_minutes": "minutes",
+  "ct_open_timeout": "Open state time-out",
+  "ct_duration": "Duration",
+  "ct_disabled": "Disabled",
+  "ct_timeout_hint": "Set a time-out behavior if the sensor is placed on something that may occasionally stay open. After this duration of time, the lights will go to the Sensor closed setting.",
+  "ct_my_scenes": "My scenes",
+  "ct_suggestions": "Suggestions",
+  "ct_bright": "Bright",
+  "ct_last_on_state": "Last on state",
+  "ct_entire_zone": "Entire Zone",
+  "ct_set_in_app": "This sensor's automation has settings this page does not know, so it is left as it is. Change it in the Hue app.",
+  "dv_device": "Device",
+  "dv_readings": "Readings",
+  "dv_battery": "Battery",
+  "dv_on": "On",
+  "dv_off": "Off",
+  "dv_open": "Open",
+  "dv_closed": "Closed",
+  "dv_motion": "Motion",
+  "dv_no_motion": "No motion",
+  "dv_tampered": "Tampered",
+  "dv_not_tampered": "Not tampered",
+  "dv_unreachable": "Not reachable",
+  "dv_t_contact": "Contact",
+  "dv_t_tamper": "Tamper",
+  "dv_t_motion": "Motion",
+  "dv_t_camera_motion": "Camera motion",
+  "dv_t_temperature": "Temperature",
+  "dv_t_light_level": "Light level",
+  "dv_t_button": "Button",
+  "dv_t_relative_rotary": "Dial",
+  "app_k_contact": "Contact sensors",
+  "app_k_accessory": "Switches",
   "scene_kind_plugin": "Hue scene",
   "scene_source_plugin": "Hue scenes of these lights' areas",
   "scene_source_plugin_sub": "Scenes made on the bridge",
@@ -322,6 +407,8 @@ var PLUGIN_STRINGS = {
   "hm_this_area_is_on_the_bridge": "The bridge's own area: saving writes it to the bridge",
   "hm_this_light_streams": "This light streams for the area",
   "hm_time": "time",
+  "hm_time_title": "Time",
+  "hm_scene_title": "Scene",
   "hm_time_based_light": "Time-based light",
   "hm_time_based_light_sub": "Your lights will mimic natural light based on the time of day or a custom schedule",
   "hm_time_based_note": "The lights show the scene of the latest time that has passed. Pressing again within the time before it restarts goes to the next one.",
@@ -828,10 +915,8 @@ var PLUGIN_STRINGS = {
   "app_colors": "Colors",
   "app_scene_look": "Colors and effects",
   "app_scene_look_sub": "Colour wheel, white and effects for each light",
-  "app_colors_sub": "Give the colors out to the lights again",
-  "app_colors_when_saved": "The colors are given out again when you save",
+  "app_scene_look_opening": "Opening…",
   "app_reset_scene": "Reset scene",
-  "app_reset_when_saved": "The scene is reset when you save",
   "app_scene_brightness": "Scene brightness",
   "app_dynamic_scene": "Dynamic scene",
   "app_dynamic_speed": "Dynamic speed",
@@ -898,16 +983,31 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .hm-row .rend.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9}\n" +
   ".sheet .hm .hm-row.nochev .hm-c{display:none}\n" +
   /* a switch: its name with its picture, the buttons as tiles, the lights it acts on */
-  ".sheet .swhead{display:flex;align-items:center;gap:14px;padding:4px 6px 14px}\n" +
+  ".sheet .swhead{display:flex;align-items:center;gap:14px;padding:4px 16px 14px}\n" +
   ".sheet .swhead .ic{flex:none}\n" +
   ".sheet .swhead .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .swhead .nm{flex:1;font-size:22px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}\n" +
-  ".sheet .btiles{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}\n" +
+  ".sheet .btiles{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}\n" +
   ".sheet .btiles::-webkit-scrollbar{display:none}\n" +
-  ".sheet .btile{flex:none;width:96px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}\n" +
+  ".sheet .btile{flex:1 1 0;min-width:76px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:16px;gap:12px;cursor:pointer}\n"
+  + ".sheet .btile.wordmark .ic svg{width:34px;height:34px;stroke:none}\n" +
   ".sheet .btile.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}\n" +
+  /* the headings, their round buttons and the rows without a card share the inset of the text in the cards */
+  ".sheet .swhead~.lbrow,.sheet .swhead~div .lbrow{padding:0 16px;margin-left:0;margin-right:0}\n" +
+  ".sheet .swhead~.hm-label,.sheet .swhead~div .hm-label{padding-left:16px;margin-left:0}\n" +
+  ".sheet .swhead~.hm-row,.sheet .swhead~div>.hm-row{padding-left:16px;padding-right:16px}\n" +
   ".sheet .btile .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}\n" +
   ".sheet .btile b{font-size:var(--fs-s);font-weight:500;text-align:center;padding:0 6px}\n" +
+  ".sheet .hm-row.busy{pointer-events:none}\n" +
+  ".sheet .hm-row.busy .hm-i{position:relative}\n" +
+  ".sheet .hm-row.busy .hm-i svg{visibility:hidden}\n" +
+  ".sheet .hm-row.busy .hm-i:after{content:'';position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--f-line2);border-top-color:var(--ink);animation:hpbusy .8s linear infinite}\n" +
+  "@keyframes hpbusy{to{transform:rotate(360deg)}}\n" +
+  "@media(prefers-reduced-motion:reduce){.sheet .hm-row.busy .hm-i:after{animation:none}}\n" +
+  ".sheet .hpk-list{margin:0 0 var(--sp);border-radius:var(--r-m);background:var(--f-raise);border:1px solid var(--f-line2);overflow:hidden}\n" +
+  ".sheet .hpk-n{font-size:var(--fs-l);font-weight:500}\n" +
+  ".sheet .hpk-s{font-size:var(--fs-s)}\n" +
+  ".sheet .rnname{width:100%;margin:0 0 var(--sp);padding:16px;border:1px solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);font-size:var(--fs-l)}\n" +
   ".sheet .selroom{display:flex;align-items:center;gap:12px;margin:0 0 var(--sp);padding:12px 14px;border-radius:var(--r-row);background:var(--f-raise);border:1px solid var(--f-line2)}\n" +
   ".sheet .selroom .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .selroom b{display:block;font-size:var(--fs-m);font-weight:600}\n" +
@@ -929,7 +1029,7 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .lightsbar{margin:var(--sp-head)}\n" +
   ".sheet .colorsbtn,.sheet .resetbtn,.sheet .deletebtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--f-line2);border-radius:999px;background:var(--f-raise);color:var(--ink);padding:10px 18px;font-size:var(--fs-m);font-weight:600;cursor:pointer}\n" +
   ".sheet .colorsbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n" +
-  ".sheet .resetbtn,.sheet .deletebtn{display:flex;margin:12px auto}\n" +
+  ".sheet .resetbtn,.sheet .deletebtn{display:flex;width:100%;margin:12px 0}\n" +
   ".sheet .deletebtn{border-color:#c0504e;color:#ff9b97}\n" +
   ".sheet .spsheet{padding:20px 16px 8px;text-align:center}\n" +
   ".sheet .spcap{display:block;font-size:var(--fs-xs);letter-spacing:.14em;color:var(--ink2)}\n" +
@@ -945,6 +1045,21 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .ptile b{font-weight:500;padding:0 6px}\n" +
   ".sheet .ptile .minus{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;border:0;background:#d8353b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}\n" +
   ".sheet .ptile .minus svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4}\n" +
+  ".sheet .hm-group:empty{display:none}\n" +
+  ".sheet .hm .hm-row.radio.checked .hm-ck{background:var(--acc);border-color:var(--acc)}\n" +
+  ".sheet .hm-group.cards{border:0;margin:0 0 var(--sp)}\n" +
+  ".sheet .hm-group.cards .hm-row{border-radius:var(--r-row)}\n" +
+  ".sheet .hm-title .hm-pen{top:50%;bottom:auto;margin-top:-19px}\n" +
+  ".sheet .hwe-head .hwe-pen{margin-top:-25px}\n" +
+  ".sheet .hwe-lcard{background:none;padding:0}\n" +
+  ".sheet .hwe-lcard .selroom{margin:0 0 var(--sp)}\n" +
+  ".sheet .hwe-lh{padding:var(--sp) 6px}\n" +
+  ".sheet .pgrid.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch;gap:10px}\n" +
+  ".sheet .pgrid.links .ptile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border-radius:var(--r-row);background:var(--f-raise);border:1px solid var(--f-line2);text-align:center;font-size:var(--fs-s);cursor:pointer}\n" +
+  ".sheet .pgrid.links .ptile .ic{width:36px;height:36px;border-radius:50%;background:var(--f-line2);display:flex;align-items:center;justify-content:center}\n" +
+  ".sheet .pfield{margin:0 0 var(--sp)}\n" +
+  ".sheet .pfield input{display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);color:inherit;font:inherit;font-size:var(--fs-l)}\n" +
+  ".sheet .ptile.sm .minus{left:auto;right:4px;top:4px;bottom:auto;transform:none}\n" +
   /* automations: groups of cards */
   ".sheet .agroup{margin-top:var(--sp)}\n" +
   ".sheet .ahead{display:flex;align-items:center;gap:12px;padding:6px 4px 10px}\n" +
@@ -1535,7 +1650,7 @@ function hpSaveBridge(leave) {
 /* What the bridge said, by kind of resource. Everything the menu shows is read once, when the menu opens (one loading screen); after that every page draws at once from here.
    The edits of a device are not written here but kept as a draft (hmdraft.js) until that device is saved. */
 var HM = {};
-var HM_KINDS = ["accessories", "scenes", "rooms", "zones", "entertainment_areas", "motion_areas", "automations", "apps", "bridge", "devices", "home_and_away"];
+var HM_KINDS = ["accessories", "scenes", "rooms", "zones", "entertainment_areas", "motion_areas", "automations", "apps", "bridge", "devices", "home_and_away", "controls"];
 var HM_READY = false;
 var HM_READING = null;
 
@@ -1606,6 +1721,7 @@ function hmBox(b) {
 /* The big heading under the popup's title bar: an icon, a name and, when given, a second line. `name` may be a function (read again whenever the page refreshes). */
 function hmTitle(icon, name, sub) {
   var t = mk("div", "hm-title", "<span class='hm-bigi'>" + svg(icon) + "</span><span class='hm-tt'><b></b><i></i></span>");
+  if (!icon) t.removeChild(t.firstChild);
   var nm = t.querySelector("b"),
     sb = t.querySelector("i");
   t.refresh = function () {
@@ -2382,7 +2498,7 @@ function hmRoutines(b) {
               title: x.name,
               sub: x.script || "",
               val: x.enabled ? _T("on_2") : _T("off"),
-              tap: "hue-routine:" + x.id,
+              tap: hpAutoPage(x),
             });
           })
         )
@@ -2974,8 +3090,8 @@ HP_PAGES["hue-or"] = ["mounting_direction", "axis", hmPick("hue-or")];
 HP_PAGES["hue-od"] = ["segment_order", "swap", hmPick("hue-od")];
 HP_PAGES["hue-switches"] = ["hm_switches", "cog", hmSwitches];
 HP_PAGES["hue-time"] = ["hm_time_based_light", "clock", hmTimePage];
-HP_PAGES["hue-tslot"] = ["hm_time", "clock", hmTimeSlot];
-HP_PAGES["hue-cslot"] = ["hm_scene", "scene", hmCycleSlot];
+HP_PAGES["hue-tslot"] = ["hm_time_title", "clock", hmTimeSlot];
+HP_PAGES["hue-cslot"] = ["hm_scene_title", "scene", hmCycleSlot];
 HP_PAGES["hue-apps"] = ["hm_applications", "lock", hmApps];
 HP_PAGES["hue-routines"] = ["routines_and_automations", "clock", hmRoutines];
 HP_PAGES["hue-end"] = ["hm_when_sync_stops", "target", hmEnd];
@@ -3100,10 +3216,15 @@ function hpRenamePage(b, id) {
   hmBox(b);
   hpRoot(b).classList.add("shortpg");
   var hue = A(id).hue_light_id,
-    st = HPRENAME[id] || (HPRENAME[id] = { name: hpName(id), type: null, read: false }),
+    device = hmList("controls")
+      .concat(hmList("accessories"))
+      .filter(function (x) {
+        return x.id === id;
+      })[0],
+    st = HPRENAME[id] || (HPRENAME[id] = { name: device ? device.name : hpName(id), type: null, read: false }),
     big = mk("div", "rnbig");
   function paintBig() {
-    var icon = hpArchetypeIcon(st.type) || "lamp";
+    var icon = device ? hpdvIcon(device) : hpArchetypeIcon(st.type) || "lamp";
     big.innerHTML = svg(icon);
   }
   /* the light's type now, from the bridge */
@@ -3132,7 +3253,7 @@ function hpRenamePage(b, id) {
     st.name = field.value;
   });
   b.appendChild(field);
-  HP_ARCHETYPES.forEach(function (g) {
+  (device ? [] : HP_ARCHETYPES).forEach(function (g) {
     b.appendChild(hmLabel(_T(g[0])));
     var grid = mk("div", "rngrid");
     g[2].forEach(function (type) {
@@ -3160,8 +3281,8 @@ function hpRenamePage(b, id) {
       toast(_T("app_name_needed"));
       return;
     }
-    var data = { resource: "light", id: hue, name: name };
-    if (st.type) data.archetype = st.type;
+    var data = { resource: device ? "device" : "light", id: device ? id : hue, name: name };
+    if (st.type && !device) data.archetype = st.type;
     hpCall("hue_plus", "set_name", data).then(
       function () {
         delete HPRENAME[id];
@@ -3222,11 +3343,24 @@ HP_PAGES["app-btnlights"] = ["app_selected_lights", "home", hpButtonLightsPage];
 
 /* Icons Home Control's set does not have (the panel's own table has them too: see HOST_ICONS in shell.js). */
 var HP_EXTRA_ICONS = {
+  /* sensors and the icons of rooms (the panel's table has the same ones) */
+  contact: "<rect x='6' y='3' width='7' height='18' rx='1.5'/><circle cx='9.5' cy='8' r='1.6'/><rect x='15.5' y='3' width='3.5' height='6' rx='1'/>",
+  kitchen: "<path d='M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z'/><path d='M3 10h18M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3'/>",
+  dining: "<path d='M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 3c-2 0-3 3-3 6s1 4 3 4v8'/>",
+  door: "<path d='M6 21V3h12v18'/><path d='M4 21h16'/><circle cx='14.5' cy='12' r='.9'/>",
+  stairs: "<path d='M4 20h4v-4h4v-4h4V8h4'/>",
+  tree: "<path d='M12 3l6 8h-3l4 5H5l4-5H6z'/><path d='M12 16v5'/>",
+  car: "<path d='M4 16v-4l2-5h12l2 5v4z'/><path d='M4 12h16'/><circle cx='8' cy='17' r='1.6'/><circle cx='16' cy='17' r='1.6'/>",
+  closet: "<rect x='5' y='3' width='14' height='18' rx='1'/><path d='M12 3v18M10 11v2M14 11v2'/>",
+  computer: "<rect x='3' y='5' width='18' height='11' rx='1.5'/><path d='M9 20h6M12 16v4'/>",
   headphones: "<path d='M4 15v-3a8 8 0 0 1 16 0v3'/><rect x='3' y='14' width='4.5' height='7' rx='1.6'/><rect x='16.5' y='14' width='4.5' height='7' rx='1.6'/>",
   switch: "<rect x='7' y='2.5' width='10' height='19' rx='2.4'/><path d='M10 6.5h4M10 10h4M10 13.5h4M10 17h4'/>",
   shuffle: "<path d='M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5'/>",
   sunrise: "<path d='M12 4V2M4.9 7.9 3.5 6.5M19.1 7.9l1.4-1.4M2 17h3M19 17h3M7 17a5 5 0 0 1 10 0M3 21h18'/>",
-  hue: "<text x='1' y='16' font-size='9' font-weight='700' fill='currentColor' stroke='none' font-family='sans-serif'>hue</text>",
+  /* the buttons of a dimmer as the Hue app draws them: the Hue wordmark, a sun with rays to brighten and one with dots to dim */
+  hue: "<g transform='scale(.030769) translate(-128 -109)' fill='currentColor' stroke='none'><path d='" + (typeof HUE_LOGO_PATH === "string" ? HUE_LOGO_PATH : "") + "'/></g>",
+  btnbright: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path d='M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M19.4 4.6l-2.5 2.5M7.1 16.9l-2.5 2.5'/>",
+  btndim: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path stroke-width='2.4' stroke-linecap='round' d='M12 3.5h.01M12 20.5h.01M3.5 12h.01M20.5 12h.01M6 6h.01M18 18h.01M18 6h.01M6 18h.01'/>",
 };
 
 /* How much the browser has zoomed the page, when it reports what it measures (a rectangle, a pointer's place) in zoomed units while a style's px is not zoomed (Safari's page zoom): a measured length
@@ -3345,6 +3479,19 @@ function hpScenePage(body, key) {
   root.style.setProperty("--sc1", cols[0] || "#8a7a4a");
   root.style.setProperty("--sc2", cols[1] || cols[0] || "#2a2a2c");
   root.style.setProperty("--sc3", cols[2] || cols[1] || cols[0] || "#2a2a2c");
+  /* "Colors" and "Reset scene" show at once, as in the app: the bridge gives the colours to the lights without changing the scene; SAVE keeps what is shown, leaving puts the scene back. */
+  function recolour(mode) {
+    return serviceResponse("hue_plus", "preview_scene_colors", { scene: hueSceneUid(sid), mode: mode }).then(
+      function (res) {
+        draft.actions = res.actions;
+        draft.changed = true;
+        refresh();
+      },
+      function () {
+        toast(_T("hm_the_bridge_did_not_accept_this"));
+      }
+    );
+  }
   /* What is changed on this page is kept until SAVE, also while a page opened from it (the speed) is shown and this one is drawn again. */
   var dyn = hpIsDynamic(sid),
     draft = HPSCN[sid] || (HPSCN[sid] = {});
@@ -3448,14 +3595,17 @@ function hpScenePage(body, key) {
       );
       guardUnsaved({
         dirty: function () {
-          return !!draft.changed || !!draft.recolor;
+          return !!draft.changed;
         },
         discard: function () {
+          /* the lights show colours the scene does not have: it is shown again as it is kept */
+          if (draft.actions && P.active(H(), sid)) hueSceneStart(sid, true);
+          else if (draft.actions) call("scene", "turn_on", { entity_id: sid });
           delete HPSCN[sid];
         },
         save: function (leave) {
           var change = { scene: hueSceneUid(sid), speed: draft.speed, auto_dynamic: draft.auto };
-          if (draft.recolor) change.recolor = draft.recolor;
+          if (draft.actions) change.actions = draft.actions;
           return hpCall("hue_plus", "update_scene", change).then(
             function () {
               delete HPSCN[sid];
@@ -3477,28 +3627,31 @@ function hpScenePage(body, key) {
   if (!panel) {
     /* Home Control: the scene's own popup has playing, brightness and speed; this page has what changes the scene. */
     if (canEdit) {
-      var rows = [
-        hmRow({
+      /* The editor opens only after the bridge is read and the scene is shown on its lights: the row says so meanwhile, and a second tap does nothing. */
+      var opening = false,
+        busy = function (on) {
+          opening = on;
+          look.classList.toggle("busy", on);
+          look.setAttribute("aria-busy", on ? "true" : "false");
+          look.refresh();
+        },
+        look = hmRow({
           icon: "palette",
           title: _T("app_scene_look"),
-          sub: _T("app_scene_look_sub"),
+          sub: function () {
+            return _T(opening ? "app_scene_look_opening" : "app_scene_look_sub");
+          },
           tap: function () {
-            hueSceneEdit(sid);
+            if (opening) return;
+            busy(true);
+            var done = function () {
+              busy(false);
+            };
+            hueSceneEdit(sid).then(done, done);
           },
         }),
-      ];
-      if (dyn)
-        rows.push(
-          hmRow({
-            icon: "shuffle",
-            title: _T("app_colors"),
-            sub: _T("app_colors_sub"),
-            tap: function () {
-              draft.recolor = "shuffle";
-              toast(_T("app_colors_when_saved"));
-            },
-          })
-        );
+        rows = [look];
+      look.refresh();
       body.appendChild(hmGroup(rows));
     }
   } else if (lights.length || canEdit) {
@@ -3507,13 +3660,12 @@ function hpScenePage(body, key) {
     var title = mk("div", "lbtitle");
     title.textContent = _T("lights");
     bar.appendChild(title);
-    if (dyn && hueplus.has(H(), "update_scene")) {
+    if (dyn && hueplus.has(H(), "preview_scene_colors")) {
       var shuffle = mk("button", "colorsbtn", svg("shuffle") + "<span></span>");
       shuffle.type = "button";
       shuffle.querySelector("span").textContent = _T("app_colors");
       shuffle.addEventListener("click", function () {
-        draft.recolor = "shuffle";
-        toast(_T("app_colors_when_saved"));
+        recolour("shuffle");
       });
       bar.appendChild(shuffle);
     }
@@ -3538,8 +3690,7 @@ function hpScenePage(body, key) {
   if (dyn && hueplus.has(H(), "update_scene")) {
     var reset = panel ? mk("button", "resetbtn") : null;
     var doReset = function () {
-      draft.recolor = "reset";
-      toast(_T("app_reset_when_saved"));
+      recolour("reset");
     };
     if (panel) {
       reset.type = "button";
@@ -3926,6 +4077,15 @@ function hpDevicesPage(b) {
         tap: "hue-switches",
         chev: true,
       }),
+      hmRow({
+        icon: "motion",
+        title: _T("hc_sensors"),
+        val: function () {
+          return HM.controls ? hpCount(hpdvSensors(HM).length) : "";
+        },
+        tap: "hue-sensors",
+        chev: true,
+      }),
     ])
   );
   if (E.search) b.dataset.search = "1";
@@ -4151,7 +4311,7 @@ function hpSmartHomePage(b) {
 function hpLinkPage(b) {
   hmBox(b);
   b.appendChild(hmTitle("", _T("app_what_to_link")));
-  var grid = mk("div", "pgrid");
+  var grid = mk("div", "pgrid links");
   HP_LINK_APPS.concat([_T("app_other_apps")]).forEach(function (name) {
     var t = mk("div", "ptile", "<span class='ic'></span><b></b>");
     t.querySelector(".ic").textContent = name.charAt(0);
@@ -4538,7 +4698,7 @@ var HPSW = { sel: {} };
 /* The tiles of the four buttons of a dimmer switch carry the app's names and pictures; any other switch has its buttons by number. */
 function hpButtonLook(acc, btn) {
   var four = (acc.buttons || []).length === 4,
-    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["bright", "app_btn_brighten"], 3: ["bright", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
+    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["btnbright", "app_btn_brighten"], 3: ["btndim", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
   return look ? { icon: look[0], name: _T(look[1]) } : { icon: "power", name: _T("hm_button_label") + " " + btn.number };
 }
 
@@ -4560,7 +4720,7 @@ function hpDiscOf(colours) {
 }
 
 function hpKindIcon(kind) {
-  return { time: "clock", cycle: "swap", scene: "palette", brighten: "bright", dim: "bright", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
+  return { time: "clock", cycle: "swap", scene: "palette", brighten: "btnbright", dim: "btndim", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
 }
 
 function hpKindTitle(kind) {
@@ -4633,19 +4793,31 @@ function hpSwitchPage(b, id) {
       var look = hpButtonLook(x, btn),
         t = mk("div", "btile" + (btn.number === selected ? " sel" : ""), "<span class='ic'></span><b></b>");
       t.querySelector(".ic").innerHTML = svg(look.icon);
+      t.classList.toggle("wordmark", look.icon === "hue");
       t.querySelector("b").textContent = look.name;
       hpActive(t, function () {
+        if (HPSW.sel[id] === btn.number) return;
         HPSW.sel[id] = btn.number;
-        showPopup("hue-switch:" + id, false);
+        selected = btn.number;
+        Array.prototype.forEach.call(tiles.children, function (other) {
+          other.classList.toggle("sel", other === t);
+        });
+        draw();
+        refresh();
       });
       tiles.appendChild(t);
     });
     box.appendChild(tiles);
+    /* what the chosen button does, drawn again where it is: the page is not opened again */
+    var part = mk("div");
+    box.appendChild(part);
+    function draw() {
+    part.innerHTML = "";
     var btn = buttons.filter(function (y) {
       return y.number === selected;
     })[0];
     if (!btn) return;
-    box.appendChild(
+    part.appendChild(
       hpDiscRow({
         title: _T("app_button_controls"),
         val: _T("lights"),
@@ -4664,14 +4836,14 @@ function hpSwitchPage(b, id) {
     lt.textContent = _T("app_selected_lights");
     lights.appendChild(lt);
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
-    box.appendChild(lights);
+    part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
     sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
-    box.appendChild(sel);
-    box.appendChild(hmLabel(_T("hm_behavior")));
-    box.appendChild(
+    part.appendChild(sel);
+    part.appendChild(hmLabel(_T("hm_behavior")));
+    part.appendChild(
       hmGroup(
         HM_PRESSES.map(function (p) {
           var spec = function () {
@@ -4695,6 +4867,8 @@ function hpSwitchPage(b, id) {
         })
       )
     );
+    }
+    draw();
     box.appendChild(
       hmActions([
         hmButton(_T("hm_delete"), "danger", function () {
@@ -5041,6 +5215,700 @@ function hpButtonControlsPage(b, id) {
 
 HP_PAGES["app-btnctl"] = ["app_button_controls", "lights", hpButtonControlsPage];
 
+/* The bridge's devices that are not lights: contact and motion sensors, and whatever Hue adds next. Everything shown comes from the services each device reports (get_resources "controls"),
+ so a new kind of device appears without new code: its types are listed by name, with a reading where hpdvValue knows how to say it. */
+
+var HPDV_ICON = { contact: "contact", motion: "motion", camera_motion: "motion", convenience_area_motion: "motion", security_area_motion: "motion", temperature: "thermo", light_level: "bright", button: "switch", relative_rotary: "switch", tamper: "alert" };
+
+/* The devices that are not lights and have no buttons or dial: sensors and what Hue adds next. */
+function hpdvSensors(r) {
+  var switches = {};
+  (r.accessories || []).forEach(function (x) {
+    switches[x.id] = true;
+  });
+  return (r.controls || []).filter(function (x) {
+    return !switches[x.id];
+  });
+}
+
+/* Settings, Devices, Sensors: listed as the switches are. */
+function hpSensorsPage(b) {
+  hmBox(b);
+  hmLoad(b, ["controls", "accessories", "rooms", "zones"], function (box, r) {
+    var list = hpdvSensors(r);
+    if (!list.length) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    box.appendChild(
+      hmGroup(
+        list.map(function (x) {
+          var room = hpRoomOfDevice(r, x.id);
+          return hmRow({
+            icon: "motion",
+            title: x.name,
+            sub: [room ? room.name : "", hpdvLine(x)].filter(Boolean).join(" · "),
+            tap: "hue-device:" + x.id,
+          });
+        })
+      )
+    );
+  });
+}
+
+function hpdvFind(r, id) {
+  return (r.controls || []).filter(function (d) {
+    return d.id === id;
+  })[0];
+}
+
+/* What the device is mostly for: contact or motion when it has one, else its first service. */
+function hpdvMain(d) {
+  var order = ["contact", "motion", "camera_motion", "button"];
+  for (var i = 0; i < order.length; i++) {
+    var s = (d.services || []).filter(function (x) {
+      return x.type === order[i];
+    })[0];
+    if (s) return s;
+  }
+  return (d.services || [])[0] || null;
+}
+
+/* The picture of a device: a switch for what has buttons, else by what it is mostly for. */
+function hpdvIcon(d) {
+  return d.buttons ? "switch" : HPDV_ICON[(hpdvMain(d) || {}).type] || "info";
+}
+
+function hpdvTypeName(type) {
+  var key = "dv_t_" + type,
+    text = _T(key);
+  return text === key ? String(type).replace(/_/g, " ") : text;
+}
+
+function hpdvValue(s) {
+  var v = s && s.value;
+  if (v === null || v === undefined) return "";
+  if (s.type === "contact") return _T(v === "contact" ? "dv_closed" : "dv_open");
+  if (/motion$/.test(s.type)) return _T(v ? "dv_motion" : "dv_no_motion");
+  if (s.type === "tamper") return _T(v === "tampered" ? "dv_tampered" : "dv_not_tampered");
+  if (s.type === "temperature") return Math.round(v * 10) / 10 + " °C";
+  /* the bridge's light level is 10000 * log10(lux) + 1 */
+  if (s.type === "light_level") return Math.round(Math.pow(10, (v - 1) / 10000)) + " lx";
+  return String(v).replace(/_/g, " ");
+}
+
+function hpdvTime(iso) {
+  var t = Date.parse(iso || "");
+  return t ? new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
+}
+
+/* "Nov 30, 11:24 - Closed", as under a tile in the Hue app. */
+function hpdvLine(d) {
+  var s = hpdvMain(d);
+  if (d.reachable === false) return _T("dv_unreachable");
+  return s ? [hpdvTime(s.changed), hpdvValue(s)].filter(Boolean).join(" - ") : "";
+}
+
+/* Switches a sense of a device on or off, shown at once and read again from the bridge if it refuses. */
+function hpdvSwitch(s, d, again) {
+  s.enabled = !s.enabled;
+  hpDo(again, "set_sensor_enabled", { device: d.id, service: s.type, enabled: s.enabled });
+  refresh();
+}
+
+/* A device's tile among a room's controls: its picture, a switch where it can be switched off, its name and what it last said. */
+function hpdvTile(d) {
+  var main = hpdvMain(d),
+    c = mk("div", "ctile", "<div class='ctop'><span class='ic'></span></div><div><b></b><i></i></div>");
+  var look = hpdvIcon(d);
+  c.querySelector(".ic").innerHTML = svg(look);
+  c.querySelector("b").textContent = d.name;
+  c.querySelector("i").textContent = hpdvLine(d);
+  c.dataset.acc = d.id;
+  c.dataset.name = d.name;
+  if (main && typeof main.enabled === "boolean" && isAdmin() && hueplus.has(H(), "set_sensor_enabled"))
+    c.querySelector(".ctop").appendChild(
+      hpToggle(
+        d.name,
+        function () {
+          return main.enabled;
+        },
+        function () {
+          hpdvSwitch(main, d);
+        }
+      )
+    );
+  hpActive(c, function () {
+    showPopup("hue-device:" + d.id, true);
+  });
+  return c;
+}
+
+/* The bridge automations that are about a device. */
+function hpdvAutomations(r, id) {
+  return (r.automations || []).filter(function (a) {
+    var c = a.configuration || {};
+    return (c.device && c.device.rid === id) || (c.source && c.source.rid === id);
+  });
+}
+
+function hpDevicePage(b, id) {
+  hmBox(b);
+  hmLoad(b, ["controls", "rooms", "zones", "automations", "scenes"], function (box, r, again) {
+    var d = hpdvFind(r, id);
+    if (!d) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    var look = hpdvIcon(d),
+      room = hpRoomOfDevice(r, id),
+      head = mk("div", "swhead named", "<span class='ic'></span><div class='nm'></div>");
+    head.querySelector(".ic").innerHTML = svg(look);
+    head.querySelector(".nm").textContent = d.name;
+    if (hueplus.has(H(), "set_name"))
+      head.appendChild(
+        hpRound("edit", _T("app_edit_name_and_type"), function () {
+          delete HPRENAME[id];
+          showPopup("app-rename:" + id, true);
+        })
+      );
+    box.appendChild(head);
+    box.appendChild(
+      hmGroup([
+        hmRow({
+          title: _T("app_room"),
+          val: room ? room.name : _T("hm_the_whole_home"),
+          tap: room
+            ? function () {
+                hrwStart(room.type === "zone" ? "zone" : "room", room);
+              }
+            : null,
+        }),
+      ])
+    );
+    if (d.reachable === false) box.appendChild(hmCallout(_T("dv_unreachable")));
+    var contact = (d.services || []).some(function (s) {
+      return s.type === "contact";
+    });
+    if (contact) hpctSection(box, r, d);
+    box.appendChild(hmLabel(_T("dv_readings")));
+    box.appendChild(
+      hmGroup(
+        (d.services || [])
+          .map(function (s) {
+            var row = hmRow({ title: hpdvTypeName(s.type), sub: hpdvTime(s.changed), val: hpdvValue(s) || "-" });
+            return row;
+          })
+          .concat(d.battery === null || d.battery === undefined ? [] : [hmRow({ title: _T("dv_battery"), val: d.battery + "%" })])
+      )
+    );
+    var switchable = (d.services || []).filter(function (s) {
+      return typeof s.enabled === "boolean";
+    });
+    if (switchable.length && hueplus.has(H(), "set_sensor_enabled"))
+      box.appendChild(
+        hmGroup(
+          switchable.map(function (s) {
+            return hmRow({
+              title: hpdvTypeName(s.type) + ": " + _T("hm_enabled").toLowerCase(),
+              toggle: {
+                get: function () {
+                  return s.enabled;
+                },
+                set: function () {
+                  hpdvSwitch(s, d, again);
+                },
+              },
+            });
+          })
+        )
+      );
+    /* a contact sensor's own automation is set above; it can be deleted here, and any other is listed */
+    var autos = hpdvAutomations(r, id).filter(function (a) {
+      return !(contact && a.script === HPCT_SCRIPT);
+    });
+    if (autos.length) {
+      box.appendChild(hmLabel(_T("automations")));
+      box.appendChild(
+        hmGroup(
+          autos.map(function (a) {
+            return hmRow({
+              title: a.name,
+              sub: a.script || "",
+              val: a.enabled ? _T("dv_on") : _T("dv_off"),
+              tap: "hue-routine:" + a.id,
+            });
+          })
+        )
+      );
+    }
+    var own = contact
+      ? hpdvAutomations(r, id).filter(function (a) {
+          return a.script === HPCT_SCRIPT;
+        })[0]
+      : null;
+    if (own && isAdmin() && hueplus.has(H(), "delete_automation"))
+      box.appendChild(
+        hmActions([
+          hmButton(_T("hm_delete"), "danger", function () {
+            confirmDlg(_T("delete_this_routine_from_the_bridge"), function () {
+              delete HPCT[id];
+              hpCall("hue_plus", "delete_automation", { automation: own.id, confirm: true }).then(function () {
+                return hmReread("automations", own.id).then(popBack);
+              }, function () {});
+            });
+          }),
+        ])
+      );
+  });
+}
+
+HP_PAGES["hue-device"] = ["dv_device", "info", hpDevicePage];
+HP_PAGES["hue-sensors"] = ["hc_sensors", "motion", hpSensorsPage];
+
+/* The Contact Sensor automation, set as the Hue app sets it (its Sensor settings screens): the lights it acts on, what happens when the sensor opens and when it closes, closing or after a set
+ time, and the time-out for something left open. What the bridge keeps (read from a bridge the app wrote to):
+ {device, where: [{group}], when: {always: {on_open: {recall_single: [{action}]}, on_close: {recall_single: [{action}], timer?: {duration: {minutes}, type: "after_a_set_time" | "time_out_after"}}}}}
+ where an action is a scene to recall, "all_off", "do_nothing" or "previous_state" (Last on state). Bright is a scene of that name, made when it is first chosen.
+ An automation set up in any other way is left alone here: it is shown as set in the Hue app, so that saving never loses what this page does not know. */
+
+var HPCT = {};
+var HPCT_SCRIPT = "Contact Sensor";
+var HPCT_AFTER = [1, 2, 5, 10, 30];
+var HPCT_TIMEOUT = [0, 1, 2, 3, 4, 5, 10, 15, 20, 30, 45, 60];
+
+function hpctKey(id) {
+  return "contact:" + id;
+}
+
+/* What the editor holds for an automation's configuration; null when it has something the editor does not know. */
+function hpctRead(conf) {
+  var always = conf && conf.when && conf.when.always,
+    open = always && always.on_open,
+    close = always && always.on_close,
+    where = (conf && conf.where) || [];
+  function only(o, names) {
+    return !!o && Object.keys(o).every(function (k) {
+      return names.indexOf(k) >= 0;
+    });
+  }
+  function single(part) {
+    var list = part && part.recall_single;
+    if (!list || list.length !== 1 || !only(list[0], ["action"])) return null;
+    var a = list[0].action;
+    if (a === "all_off" || a === "do_nothing" || a === "previous_state") return a;
+    return a && a.recall && a.recall.rid ? a.recall.rid : null;
+  }
+  if (!only(conf && conf.when, ["always"]) || !only(always, ["on_open", "on_close"]) || !only(open, ["recall_single"]) || !only(close, ["recall_single", "timer"]) || where.length !== 1) return null;
+  var d = {
+    group: where[0].group.rid,
+    kind: where[0].group.rtype,
+    open: single(open),
+    close: single(close),
+    mode: "closed",
+    after: 5,
+    timeout: 0,
+  };
+  var t = close.timer;
+  if (t) {
+    var minutes = t.duration && t.duration.minutes;
+    if (!minutes || !only(t.duration, ["minutes"])) return null;
+    if (t.type === "after_a_set_time") {
+      d.mode = "after";
+      d.after = minutes;
+    } else if (t.type === "time_out_after") d.timeout = minutes;
+    else return null;
+  }
+  return d.open === null || d.close === null ? null : d;
+}
+
+function hpctAction(value) {
+  return value === "all_off" || value === "do_nothing" || value === "previous_state" ? value : { recall: { rid: value, rtype: "scene" } };
+}
+
+/* The configuration to write: the one there was, with the parts the editor sets replaced. */
+function hpctConfig(d, device, was) {
+  var close = { recall_single: [{ action: hpctAction(d.close) }] };
+  if (d.mode === "after") close.timer = { duration: { minutes: d.after }, type: "after_a_set_time" };
+  else if (d.timeout) close.timer = { duration: { minutes: d.timeout }, type: "time_out_after" };
+  return Object.assign({}, was || {}, {
+    device: { rid: device, rtype: "device" },
+    where: [{ group: { rid: d.group, rtype: d.kind } }],
+    when: { always: { on_open: { recall_single: [{ action: hpctAction(d.open) }] }, on_close: close } },
+  });
+}
+
+function hpctGroups(r) {
+  return (r.rooms || [])
+    .map(function (g) {
+      return { id: g.id, kind: "room", name: g.name, lights: g.lights || [] };
+    })
+    .concat(
+      (r.zones || []).map(function (g) {
+        return { id: g.id, kind: "zone", name: g.name, lights: g.lights || [] };
+      })
+    );
+}
+
+function hpctGroup(r, id) {
+  return hpctGroups(r).filter(function (g) {
+    return g.id === id;
+  })[0];
+}
+
+function hpctScenes(r, group) {
+  return (r.scenes || []).filter(function (s) {
+    return s.group_id === group;
+  });
+}
+
+function hpctBright(r, group) {
+  return hpctScenes(r, group).filter(function (s) {
+    return s.name === "Bright";
+  })[0];
+}
+
+function hpctActionName(r, value) {
+  if (value === "all_off") return _T("dv_off");
+  if (value === "do_nothing") return _T("hm_do_nothing");
+  if (value === "previous_state") return _T("ct_last_on_state");
+  if (value === "bright") return _T("ct_bright");
+  var s = (r.scenes || []).filter(function (x) {
+    return x.id === value;
+  })[0];
+  return s ? s.name : _T("hm_scene");
+}
+
+function hpctDisc(r, value) {
+  var s = (r.scenes || []).filter(function (x) {
+    return x.id === value;
+  })[0];
+  if (s) return { disc: hpDiscOf(s.colours) };
+  return { icon: { all_off: "power", do_nothing: "minus", previous_state: "back", bright: "bright" }[value] || "palette" };
+}
+
+function hpctRow(r, title, value, tap) {
+  return hpDiscRow(Object.assign({ title: title, val: hpctActionName(r, value), tap: tap }, hpctDisc(r, value)));
+}
+
+/* The draft of a sensor's automation, started from the bridge's unless it holds changes. Null when the automation cannot be edited here. */
+function hpctState(r, d) {
+  var auto = hpdvAutomations(r, d.id).filter(function (a) {
+      return a.script === HPCT_SCRIPT;
+    })[0],
+    held = HPCT[d.id];
+  if (held && held.autoId === (auto ? auto.id : null) && JSON.stringify(held.draft) !== held.base) return held;
+  var draft = null;
+  if (auto) draft = hpctRead(auto.configuration);
+  else {
+    var room = hpRoomOfDevice(r, d.id) || hpctGroups(r)[0];
+    if (room) {
+      var group = hpctGroup(r, room.id),
+        bright = hpctBright(r, group.id);
+      draft = { group: group.id, kind: group.kind, open: bright ? bright.id : "bright", close: "all_off", mode: "closed", after: 5, timeout: 0 };
+    }
+  }
+  if (!draft) {
+    delete HPCT[d.id];
+    return null;
+  }
+  return (HPCT[d.id] = { draft: draft, base: auto ? JSON.stringify(draft) : "", autoId: auto ? auto.id : null, was: auto ? auto.configuration : null, name: d.name });
+}
+
+/* The Bright scene of the group: the one there is, else made as the Hue app makes it (full brightness, 370 mirek where a light has white temperatures). */
+function hpctEnsureBright(r, st) {
+  if (st.draft.open !== "bright" && st.draft.close !== "bright") return Promise.resolve();
+  function use(id) {
+    if (st.draft.open === "bright") st.draft.open = id;
+    if (st.draft.close === "bright") st.draft.close = id;
+  }
+  var there = hpctBright(r, st.draft.group);
+  if (there) {
+    use(there.id);
+    return Promise.resolve();
+  }
+  var actions = (hpctGroup(r, st.draft.group).lights || []).map(function (lid) {
+    var ent = hpEntityOf(lid),
+      modes = (ent && A(ent).supported_color_modes) || [],
+      action = { on: { on: true } };
+    if (!(modes.length === 1 && modes[0] === "onoff")) action.dimming = { brightness: 100 };
+    if (modes.indexOf("color_temp") >= 0) action.color_temperature = { mirek: 370 };
+    return { target: { rid: lid, rtype: "light" }, action: action };
+  });
+  return serviceResponse("hue_plus", "create_scene", { name: "Bright", group: st.draft.group, group_type: st.draft.kind, actions: actions }).then(function (res) {
+    use(res.id);
+  });
+}
+
+function hpctSave(r, d) {
+  var st = HPCT[d.id];
+  return hpctEnsureBright(r, st)
+    .then(function () {
+      var configuration = hpctConfig(st.draft, d.id, st.was);
+      return st.autoId
+        ? hpCall("hue_plus", "update_automation", { automation: st.autoId, configuration: configuration })
+        : hpCall("hue_plus", "create_automation", { template: HPCT_SCRIPT, name: d.name, configuration: configuration });
+    })
+    .then(
+      function () {
+        delete HPCT[d.id];
+        return hmReread("automations", st.autoId);
+      },
+      function (e) {
+        toast(_T("hm_the_bridge_did_not_accept_this"));
+        throw e;
+      }
+    );
+}
+
+/* The panel keeps the pages under a choice as they were drawn: each says what it was drawn from, and one that comes back on top is drawn again when the draft has changed meanwhile (hpctResume,
+ called by the panel). Home Control builds a page again when going back to it. */
+var HPCT_DRAWN = {};
+
+function hpctFollow(key, draft) {
+  HPCT_DRAWN[key] = { draft: draft, as: JSON.stringify(draft) };
+}
+
+function hpctResume(key) {
+  var page = HPCT_DRAWN[key];
+  if (page && JSON.stringify(page.draft) !== page.as) showPopup(key, false);
+}
+
+/* The part of a contact sensor's page the Hue app calls its settings. */
+function hpctSection(box, r, d) {
+  var st = hpctState(r, d);
+  if (!st) {
+    box.appendChild(hmCallout(_T("ct_set_in_app")));
+    return;
+  }
+  if (!isAdmin() || !hueplus.has(H(), "update_automation")) return;
+  var draft = st.draft,
+    group = hpctGroup(r, draft.group),
+    title = mk("div", "lbrow"),
+    name = mk("div", "lbtitle");
+  name.textContent = _T("app_selected_lights");
+  title.appendChild(name);
+  title.appendChild(
+    hpRound("edit", _T("app_selected_lights"), function () {
+      showPopup("hue-ct-lights:" + d.id, true);
+    })
+  );
+  box.appendChild(title);
+  var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
+  var look = group && group.kind === "zone" ? "target" : "home";
+  sel.querySelector(".ic").innerHTML = svg(look);
+  sel.querySelector("b").textContent = group ? group.name : _T("nothing_found");
+  sel.querySelector("i").textContent = _T(group && group.kind === "zone" ? "ct_entire_zone" : "app_entire_room");
+  box.appendChild(sel);
+  box.appendChild(hmLabel(_T("hm_behavior")));
+  box.appendChild(
+    hmGroup([
+      hpctRow(r, _T("ct_opened"), draft.open, "hue-ct-open:" + d.id),
+      hpctRow(r, _T("ct_closed"), draft.close, "hue-ct-close:" + d.id),
+    ])
+  );
+  guardUnsaved({
+    inner: false,
+    dirty: function () {
+      return !!HPCT[d.id] && JSON.stringify(HPCT[d.id].draft) !== HPCT[d.id].base;
+    },
+    save: function (leave) {
+      return hpctSave(r, d).then(leave, function () {});
+    },
+    discard: function () {
+      delete HPCT[d.id];
+    },
+  });
+  hpctFollow("hue-device:" + d.id, draft);
+}
+
+/* A page of the editor: it draws from the bridge's lists and the sensor's draft. */
+function hpctPage(b, id, draw) {
+  hmBox(b);
+  hmLoad(b, ["controls", "rooms", "zones", "automations", "scenes"], function (box, r) {
+    var d = hpdvFind(r, id),
+      st = d && (HPCT[id] || hpctState(r, d));
+    if (!st) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    draw(box, r, st.draft, d);
+  });
+}
+
+function hpctChoice(title, on, pick) {
+  return hmRow({ title: title, radio: true, check: on, tap: pick });
+}
+
+function hpctLightsPage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    box.appendChild(
+      hmGroup(
+        hpctGroups(r).map(function (g) {
+          return hpctChoice(
+            g.name,
+            function () {
+              return draft.group === g.id;
+            },
+            function () {
+              if (draft.group !== g.id) {
+                /* a scene belongs to its own room or zone: what recalled one of the old lights recalls Bright of the new */
+                var bright = hpctBright(r, g.id);
+                ["open", "close"].forEach(function (k) {
+                  if (["all_off", "do_nothing", "previous_state"].indexOf(draft[k]) < 0) draft[k] = bright ? bright.id : "bright";
+                });
+                draft.group = g.id;
+                draft.kind = g.kind;
+              }
+              popBack();
+            }
+          );
+        })
+      )
+    );
+  });
+}
+
+function hpctOpenPage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    hpctFollow("hue-ct-open:" + id, draft);
+    box.appendChild(hmCallout(_T("ct_open_hint")));
+    box.appendChild(hmLabel(_T("hm_behavior")));
+    var group = hpctGroup(r, draft.group);
+    box.appendChild(hmGroup([hpctRow(r, group ? group.name : "", draft.open, "hue-ct-act:" + id + "|open")]));
+  });
+}
+
+function hpctMinutes(n) {
+  return n + " " + _T(n === 1 ? "ct_minute" : "ct_minutes");
+}
+
+function hpctClosePage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    hpctFollow("hue-ct-close:" + id, draft);
+    var group = hpctGroup(r, draft.group);
+    box.appendChild(hmLabel(_T("ct_what_next")));
+    box.appendChild(
+      hmGroup([
+        hpctChoice(
+          _T("dv_closed"),
+          function () {
+            return draft.mode === "closed";
+          },
+          function () {
+            draft.mode = "closed";
+            showPopup("hue-ct-close:" + id, false);
+          }
+        ),
+        hmRow({
+          title: _T("ct_after_set_time"),
+          val: draft.mode === "after" ? hpctMinutes(draft.after) : "",
+          radio: true,
+          check: function () {
+            return draft.mode === "after";
+          },
+          tap: function () {
+            showPopup("hue-ct-after:" + id, true);
+          },
+        }),
+      ])
+    );
+    box.appendChild(hmLabel(_T("hm_behavior")));
+    box.appendChild(hmGroup([hpctRow(r, group ? group.name : "", draft.close, "hue-ct-act:" + id + "|close")]));
+    if (draft.mode !== "closed") return;
+    box.appendChild(hmLabel(_T("ct_open_timeout")));
+    box.appendChild(hmGroup([hmRow({ title: _T("ct_duration"), val: draft.timeout ? hpctMinutes(draft.timeout) : _T("ct_disabled"), tap: "hue-ct-timeout:" + id })]));
+    box.appendChild(hmCallout(_T("ct_timeout_hint")));
+  });
+}
+
+function hpctAfterPage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    box.appendChild(
+      hmGroup(
+        HPCT_AFTER.map(function (n) {
+          return hpctChoice(
+            hpctMinutes(n),
+            function () {
+              return draft.mode === "after" && draft.after === n;
+            },
+            function () {
+              draft.mode = "after";
+              draft.after = n;
+              popBack();
+            }
+          );
+        })
+      )
+    );
+  });
+}
+
+function hpctTimeoutPage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    box.appendChild(
+      hmGroup(
+        HPCT_TIMEOUT.map(function (n) {
+          return hpctChoice(
+            n ? hpctMinutes(n) : _T("ct_disabled"),
+            function () {
+              return draft.timeout === n;
+            },
+            function () {
+              draft.timeout = n;
+              popBack();
+            }
+          );
+        })
+      )
+    );
+  });
+}
+
+function hpctActPage(b, key) {
+  var p = String(key).split("|"),
+    id = p[0],
+    part = p[1] === "close" ? "close" : "open";
+  hpctPage(b, id, function (box, r, draft) {
+    function choice(title, value, look) {
+      var row = hpDiscRow(Object.assign({ title: title, tap: function () {
+        draft[part] = value;
+        popBack();
+      } }, look || hpctDisc(r, value)));
+      row.classList.toggle("chosen", draft[part] === value);
+      return row;
+    }
+    var scenes = hpctScenes(r, draft.group);
+    if (scenes.length) {
+      box.appendChild(hmLabel(_T("ct_my_scenes")));
+      box.appendChild(
+        hmGroup(
+          scenes.map(function (s) {
+            return choice(s.name, s.id);
+          })
+        )
+      );
+    }
+    box.appendChild(hmLabel(_T("ct_suggestions")));
+    box.appendChild(
+      hmGroup(
+        (hpctBright(r, draft.group) ? [] : [choice(_T("ct_bright"), "bright")]).concat([
+          choice(_T("dv_off"), "all_off"),
+          choice(_T("hm_do_nothing"), "do_nothing"),
+          choice(_T("ct_last_on_state"), "previous_state"),
+        ])
+      )
+    );
+  });
+}
+
+HP_PAGES["hue-ct-lights"] = ["app_selected_lights", "home", hpctLightsPage];
+HP_PAGES["hue-ct-open"] = ["ct_opened", "contact", hpctOpenPage];
+HP_PAGES["hue-ct-close"] = ["ct_closed", "contact", hpctClosePage];
+HP_PAGES["hue-ct-after"] = ["ct_after", "clock", hpctAfterPage];
+HP_PAGES["hue-ct-timeout"] = ["ct_duration", "clock", hpctTimeoutPage];
+HP_PAGES["hue-ct-act"] = ["hm_behavior", "palette", hpctActPage];
+
 /* A scene cycle, as the app lays it out: the kind of press on top, then BEHAVIOR with the presses in order (each with the picture of its scene, and a blue plus that adds one), a line saying the rows
  can be dragged, and ADVANCED. DONE keeps the cycle (it is staged and written when the switch is saved). The draft is the menu's (HM_CYCLE); only the page is the app's. */
 
@@ -5207,7 +6075,7 @@ function hpBridgesPage(b) {
 HP_PAGES["app-bridges"] = ["hm_bridges", "plug", hpBridgesPage];
 HP_PAGES["hue-bridge"] = ["app_bridge_settings", "plug", hmBridge];
 
-/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and the bridge's automations in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
+/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and every automation of the bridge in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
  its time and name, the days it repeats, and a switch. A card opens the automation's own page (the Hue Plus menu's); the plus is the new-automation wizard. */
 
 var HP_AUTO_KINDS = [
@@ -5262,6 +6130,15 @@ function hpAutoDays(x) {
     .join(", ");
 }
 
+/* A switch's or sensor's automation is set on its device's page; any other on its own. */
+function hpAutoPage(x) {
+  var c = x.configuration || {},
+    device = c.device && c.device.rid;
+  if (device && c.buttons) return "hue-switch:" + device;
+  if (device) return "hue-device:" + device;
+  return "hue-routine:" + x.id;
+}
+
 function hpAutoCard(x, again) {
   var card = mk("div", "acard", "<div class='tx'><b></b><i></i></div>"),
     time = hpAutoTime(x);
@@ -5280,7 +6157,7 @@ function hpAutoCard(x, again) {
   );
   card.appendChild(tg);
   hpActive(card, function () {
-    showPopup("hue-routine:" + x.id, true);
+    showPopup(hpAutoPage(x), true);
   });
   return card;
 }
@@ -5299,9 +6176,19 @@ function hpAutomationsTab(box) {
       inner.appendChild(mk("div", "empty")).textContent = _T("nothing_found");
       return;
     }
-    HP_AUTO_KINDS.forEach(function (k) {
+    /* Every automation of the bridge is listed: the app's kinds first, then one group for each other template it has. */
+    var kinds = HP_AUTO_KINDS.slice(),
+      seen = {};
+    list.forEach(function (x) {
+      var script = x.script || "?";
+      if (hwKindOf(x) || seen[script]) return;
+      seen[script] = true;
+      var named = { "Contact Sensor": ["app_k_contact", "contact"], "Hue Accessories": ["app_k_accessory", "switch"], "Tap Switch": ["app_k_accessory", "switch"] }[script];
+      kinds.push(["script:" + script, named ? named[0] : script, named ? named[1] : "tune"]);
+    });
+    kinds.forEach(function (k) {
       var mine = list.filter(function (x) {
-        return hwKindOf(x) === k[0];
+        return k[0].indexOf("script:") === 0 ? !hwKindOf(x) && "script:" + (x.script || "?") === k[0] : hwKindOf(x) === k[0];
       });
       if (!mine.length) return;
       var g = mk("div", "agroup"),
@@ -5324,41 +6211,17 @@ function hpAutomationsTab(box) {
       g.appendChild(cards);
       inner.appendChild(g);
     });
-    /* The bridge's own automations (its dimmer switches, the light state after streaming) are not in the app's list. */
   });
 }
 
-/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's tabs, Automations, Sync and Settings (Home is the dashboard's own, with its own lights and colour wheel), each drawn by the
+/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's Automations and Settings tabs (Home and the syncs are the dashboard's own: its lights, lights master, rows and popups), each drawn by the
  panel's own page builder in Home Control's theme. */
 
 var HP_ROOT_TAB = "settings";
 
-/* Sync: the Spotify sync and the HDMI sync box, which open their own pages (the same ones the Lights section opens). */
-function hpSyncMenuTab(box) {
-  var inner = mk("div");
-  box.appendChild(inner);
-  hmBox(inner);
-  var sync = hpSyncEntities(function (h, id) {
-      return HUESYNC.isSync(h, id);
-    }),
-    boxes = hpSyncEntities(function (h, id) {
-      return HUESYNCBOX.isBox(h, id);
-    });
-  inner.appendChild(hmLabel(_T("app_music")));
-  if (sync.length) inner.appendChild(hsyncRow({ id: sync[0], name: _T("spotify_sync"), icon: "syncring" }));
-  else inner.appendChild(hmCallout(_T("app_no_spotify_sync")));
-  inner.appendChild(hmLabel(_T("app_tv_and_games")));
-  if (boxes.length)
-    boxes.forEach(function (id) {
-      inner.appendChild(hsboxRow({ id: id, name: _T("hue_play_hdmi_sync_box"), icon: "syncring" }));
-    });
-  else inner.appendChild(hmCallout(_T("app_no_sync_box")));
-}
-
 function hpRootTabs() {
   return [
     { id: "automations", title: _T("automations"), build: hpAutomationsTab },
-    { id: "sync", title: _T("app_sync"), build: hpSyncMenuTab },
     { id: "settings", title: _T("app_settings"), build: hpSettingsTab },
   ];
 }
@@ -6700,14 +7563,14 @@ function hwKindOf(x) {
 
 HP_PAGES["hue-newauto"] = ["hw_new_automation", "plus", hwNewAutomation];
 HP_PAGES["hue-wz-lights"] = ["hn_choose_your_lights", "lamp", hwLightsPage];
-HP_PAGES["hue-wz-when"] = ["hm_time", "clock", hwWhenPage];
+HP_PAGES["hue-wz-when"] = ["hm_time_title", "clock", hwWhenPage];
 HP_PAGES["hue-wz-settings"] = ["hw_choose_your_settings", "tune", hwSettingsPage];
 HP_PAGES["hue-wz-start"] = ["hw_go_to_sleep", "moon", hwStartPage];
 HP_PAGES["hue-wz-whenhome"] = ["hw_coming_home", "home", hwHomeWhenPage];
 HP_PAGES["hue-wz-mimic"] = ["hw_mimic_presence", "home", hwMimicPage];
 HP_PAGES["hue-wz-mimicintro"] = ["hw_mimic_presence", "home", hwMimicIntroPage];
 HP_PAGES["hue-wz-summary"] = ["hw_mimic_presence", "home", hwSummaryPage];
-HP_PAGES["hue-wz-scene"] = ["hm_scene", "scene", hwScenePage];
+HP_PAGES["hue-wz-scene"] = ["hm_scene_title", "scene", hwScenePage];
 HP_PAGES["hue-wz-length"] = ["hw_timer", "clock", hwLengthPage];
 HP_PAGES["hue-wz-name"] = ["hw_name_your_automation", "edit", hwNamePage];
 HP_PAGES["hue-wz-point"] = ["hw_start_at", "clock", hwPointPage];
@@ -6791,7 +7654,7 @@ function hweLights(box, groups) {
     first = groups.filter(function (g) {
       return (HW.lights.picked[g.id] || []).length;
     })[0],
-    icon = HW.lights.home || !first ? "home" : first.type === "zone" ? "target" : (typeof HP_ROOM_ICONS !== "undefined" && HP_ROOM_ICONS[first.archetype]) || "home";
+    icon = HW.lights.home || !first ? "home" : first.type === "zone" ? "target" : hrwIconOf(first.archetype);
   tile.querySelector(".ic").innerHTML = svg(icon);
   tile.querySelector("b").textContent = hwGroupName() || _T("hn_choose_a_room");
   var n = hweLightCount(groups);
@@ -6881,19 +7744,23 @@ function hwEditPage(b, id) {
       return;
     }
     var kind = hwKindOf(x),
-      groups = hpkGroups(r);
-    /* Back from a page opened over this screen: the answers are the ones in progress, not the bridge's. */
-    if (!(HW && HW.edit === x.id && HW.editing)) {
-      hwBegin(hwAutomationState(kind, x));
-      HW.depth = 1;
-      HW.editing = true;
-      HW.groups = groups;
-      HW.lights = hpkStateOf(((x.configuration || {}).where) || [], groups);
-      HW.targets = hpkTargets(HW.lights, groups);
-      HW.first = hweSnapshot();
+      groups = hpkGroups(r),
+      editable = hwEditable(x);
+    /* An automation this screen cannot set (a sensor's, or a kind the app added later) has its name, its switch and Delete, and no draft. */
+    if (!editable) box.appendChild(hmTitle("clock", x.name, x.script || ""));
+    else {
+      /* Back from a page opened over this screen: the answers are the ones in progress, not the bridge's. */
+      if (!(HW && HW.edit === x.id && HW.editing)) {
+        hwBegin(hwAutomationState(kind, x));
+        HW.depth = 1;
+        HW.editing = true;
+        HW.groups = groups;
+        HW.lights = hpkStateOf(((x.configuration || {}).where) || [], groups);
+        HW.targets = hpkTargets(HW.lights, groups);
+        HW.first = hweSnapshot();
+      }
+      hweBody(box, r, kind, groups);
     }
-    var editable = hwEditable(x);
-    if (editable) hweBody(box, r, kind, groups);
     box.appendChild(
       hmGroup([
         hmRow({
@@ -8474,7 +9341,7 @@ HP_PAGES["hue-mw-choice"] = ["hmw_what_should_your_area_do", "motion", hmwChoice
 HP_PAGES["hue-mw-groups"] = ["hmw_which_lights", "lamp", hmwGroupsPage];
 HP_PAGES["hue-mw-done"] = ["hmw_success", "check", hmwDonePage];
 HP_PAGES["hue-mslots"] = ["hmw_control_lights", "clock", hmwSlotsPage];
-HP_PAGES["hue-mslot"] = ["hm_time", "clock", hmwSlotPage];
+HP_PAGES["hue-mslot"] = ["hm_time_title", "clock", hmwSlotPage];
 HP_PAGES["hue-mname"] = ["hmw_name", "edit", hmwRename];
 HP_PAGES["hue-mdev"] = ["hmw_motion_sensitive_devices", "motion", hmwDevices];
 HP_PAGES["hue-msens"] = ["hmw_motion_sensitivity", "walk", hmwSensitivity];
@@ -8547,6 +9414,59 @@ function hrwList(b) {
   });
 }
 
+/* The icon types the bridge knows for a room or zone, each with the picture the panel draws for it. */
+var HRW_ICONS = [
+  ["living_room", "sofa"], ["bedroom", "bed"], ["kitchen", "kitchen"], ["dining", "dining"], ["bathroom", "drop"], ["office", "computer"], ["kids_bedroom", "bedsingle"], ["guest_room", "bed"],
+  ["nursery", "bedsingle"], ["hallway", "door"], ["front_door", "door"], ["staircase", "stairs"], ["toilet", "drop"], ["lounge", "sofa"], ["tv", "tv"], ["recreation", "tv"], ["man_cave", "tv"],
+  ["computer", "computer"], ["studio", "lamp"], ["music", "speaker"], ["reading", "lamp"], ["gym", "walk"], ["closet", "closet"], ["storage", "closet"], ["laundry_room", "drop"],
+  ["garage", "car"], ["driveway", "car"], ["carport", "car"], ["garden", "tree"], ["terrace", "tree"], ["balcony", "tree"], ["porch", "tree"], ["barbecue", "tree"], ["pool", "drop"],
+  ["home", "home"], ["downstairs", "stairs"], ["upstairs", "stairs"], ["top_floor", "stairs"], ["attic", "home"], ["other", "target"],
+];
+
+function hrwIconOf(archetype) {
+  var hit = HRW_ICONS.filter(function (x) {
+    return x[0] === archetype;
+  })[0];
+  return hit ? hit[1] : "home";
+}
+
+function hrwGroupNow() {
+  return hmList(HW.type === "zone" ? "zones" : "rooms").filter(function (g) {
+    return g.id === HW.id;
+  })[0];
+}
+
+/* Choosing the icon: a tap writes it to the bridge. */
+function hrwIconPage(b) {
+  if (!HW || HW.kind !== "group" || !HW.id) return;
+  hmBox(b);
+  hmLoad(b, ["rooms", "zones"], function (box) {
+    var now = hrwGroupNow(),
+      grid = mk("div", "rngrid");
+    HRW_ICONS.forEach(function (x) {
+      var t = mk("button", "rntype" + (now && now.archetype === x[0] ? " on" : ""), "<span class='ic'></span><b></b>"),
+        look = x[1];
+      t.type = "button";
+      t.querySelector(".ic").innerHTML = svg(look);
+      t.querySelector("b").textContent = _T("hrw_a_" + x[0]);
+      t.addEventListener("click", function () {
+        hpCall("hue_plus", "set_name", { resource: HW.type, id: HW.id, name: now.name, archetype: x[0] }).then(
+          function () {
+            now.archetype = x[0];
+            if (window.HueHost && window.HueHost.onRenamed) window.HueHost.onRenamed();
+            popBack();
+          },
+          function () {
+            toast(_T("hrw_couldn_t_save"));
+          }
+        );
+      });
+      grid.appendChild(t);
+    });
+    box.appendChild(grid);
+  });
+}
+
 function hrwEditor(b) {
   if (!hwOpen(b) || HW.kind !== "group") return;
   var zone = HW.type === "zone";
@@ -8565,6 +9485,16 @@ function hrwEditor(b) {
           },
           tap: "hue-gname",
         }),
+        HW.id && hueplus.has(H(), "set_name")
+          ? hmRow({
+              title: _T("hrw_icon"),
+              val: function () {
+                var g = hrwGroupNow();
+                return g && g.archetype ? _T("hrw_a_" + g.archetype) : "";
+              },
+              tap: "hue-gicon",
+            })
+          : null,
       ])
     );
     box.appendChild(hmLabel(_T(zone ? "hrw_lights" : "hrw_devices")));
@@ -8765,6 +9695,7 @@ function hrwSetHomeLocation() {
 HP_PAGES["hue-groups"] = ["hrw_rooms_and_zones", "home", hrwList];
 HP_PAGES["hue-group"] = ["hrw_rooms_and_zones", "home", hrwEditor];
 HP_PAGES["hue-gname"] = ["hw_name", "edit", hrwNamePage];
+HP_PAGES["hue-gicon"] = ["hrw_icon", "home", hrwIconPage];
 HP_PAGES["hue-bname"] = ["hw_name", "edit", hrwBridgeName];
 HP_PAGES["hue-zch"] = ["zigbee_channel", "plug", hrwZigbeeChannel];
 
@@ -9019,6 +9950,16 @@ function lightSyncPlays(id, seen) {
     if (!found && !seen[m]) found = lightSyncPlays(m, seen);
   });
   return found;
+}
+
+/* Whether anything streams to the light or to a light of it: the bridge says so for every source (a TV's sync app, the Hue Sync desktop app, a sync box, this integration). */
+function lightStreaming(id, seen) {
+  if (A(id).mode === "streaming") return true;
+  seen = seen || {};
+  seen[id] = 1;
+  return (lightMembers(id) || []).some(function (m) {
+    return !seen[m] && lightStreaming(m, seen);
+  });
 }
 
 /* The brightness the Spotify sync `sw` plays at, for a light row that shows it. */
@@ -10423,9 +11364,19 @@ function hueAllDayPage(b) {
       var d = mk("div", "rnd pane hn-day" + (HUENEW.days[i] ? " on" : ""));
       d.textContent = _T(key);
       d.setAttribute("role", "button");
-      d.addEventListener("click", function () {
+      d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      d.tabIndex = 0;
+      var flip = function () {
         HUENEW.days[i] = HUENEW.days[i] ? 0 : 1;
         d.classList.toggle("on", !!HUENEW.days[i]);
+        d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      };
+      d.addEventListener("click", flip);
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flip();
+        }
       });
       days.appendChild(d);
     });
@@ -10606,9 +11557,10 @@ function hueSceneEdit(id) {
   var uid = hueSceneUid(id);
   if (!uid) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
-  hueLoadData().then(
+  /* resolves when the editor is open, or when it was said why it cannot be */
+  return hueLoadData().then(
     function (data) {
       var scene = data.scenes.filter(function (s) {
         return s.id === uid;
@@ -10621,7 +11573,7 @@ function hueSceneEdit(id) {
       var room = data.groups.filter(function (g) {
         return g.id === scene.group_id;
       })[0];
-      hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
+      return hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
     },
     function () {
       toast(_T("hn_couldn_t_read_the_hue_bridge"));
@@ -10633,16 +11585,47 @@ function hueEditOpen(id, name, lights, candidates) {
   var uid = hueSceneUid(id);
   if (!uid || !lights.length) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
-  call("scene", "turn_on", { entity_id: id });
+  /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
+  var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id),
+    shuffles = A(id).is_dynamic !== false && hueplus.has(H(), "preview_scene_colors");
+  if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
+  else call("scene", "turn_on", { entity_id: id });
+  var opened;
+  var done = new Promise(function (resolve) {
+    opened = resolve;
+  });
   setTimeout(function () {
+    opened();
     editLights({
       name: name,
       icon: "palette",
       lights: lights,
       candidates: function () {
         return candidates;
+      },
+      /* "Colors" of a moving scene, as in the app's editor: its colours are given out to these lights again, at once; the checkmark keeps them. */
+      actions: shuffles
+        ? [
+            {
+              icon: "shuffle",
+              label: _T("app_colors"),
+              run: function (now) {
+                var ids = now.map(function (e) {
+                  return A(e).hue_light_id;
+                });
+                return serviceResponse("hue_plus", "preview_scene_colors", { scene: uid, lights: ids }).catch(function (e) {
+                  toast(_T("hm_the_bridge_did_not_accept_this"));
+                  throw e;
+                });
+              },
+            },
+          ]
+        : [],
+      /* left without saving, a scene that was moving moves again */
+      onCancel: function () {
+        if (moving) hueSceneStart(id, true);
       },
       /* The lights the editor ends with are the scene's lights, each as it looks now. */
       onSave: function (acts, ended) {
@@ -10651,6 +11634,7 @@ function hueEditOpen(id, name, lights, candidates) {
         });
         return Promise.resolve(callRaw("hue_plus", "update_scene", { scene: uid, record_current: true, lights: ids })).then(
           function () {
+            if (moving) hueSceneStart(id, true);
             toast(_T("hn_scene_saved") + name);
             return true;
           },
@@ -10662,6 +11646,7 @@ function hueEditOpen(id, name, lights, candidates) {
       },
     });
   }, 900);
+  return done;
 }
 
 function hueSceneRename(id) {
@@ -10695,7 +11680,7 @@ function hueSceneRemove(id) {
 
 /* The styles of these pages. */
 var HUE_NEW_CSS =
-  ".hn-slot{display:flex;align-items:center;gap:10px;padding:8px 12px}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:6px;margin:var(--sp) 0}\n.hn-day{width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card))}\n.hn-swatches{display:flex;gap:8px;margin:var(--sp) 0}\n.hn-sw{flex:1;height:40px;border-radius:var(--r-m);border:1px solid var(--f-line)}";
+  ".hn-slot{display:flex;align-items:center;gap:10px;padding:8px 12px}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:6px;margin:var(--sp) 0}\n.hn-day{width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-days .hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card));border-color:var(--acc)}\n.hn-swatches{display:flex;gap:8px;margin:var(--sp) 0}\n.hn-sw{flex:1;height:40px;border-radius:var(--r-m);border:1px solid var(--f-line)}";
 
 /* The styles of a Hue light made of zones (a gradient tube or strip), as in the Hue app: pins with a smooth blend (Linear, Mirrored) or colours of their own
  (Scattered, Segmented). The dashboard shows a Style button on a light panel when a registered light style applies to the light (see epilogue.js). */
@@ -10772,6 +11757,8 @@ function lpStylePopup(b, id) {
 
   /* Registration with the dashboard. */
   HC.addStrings(PLUGIN_STRINGS);
+  /* the dashboard draws the picture in a page's top bar itself, so it is told the ones only this plugin has */
+  if (HC.registerIcons) HC.registerIcons(HP_EXTRA_ICONS);
   Object.keys(HP_PAGES).forEach(function (key) {
     HC.registerPage(key, HP_PAGES[key][0], HP_PAGES[key][1], HP_PAGES[key][2]);
   });
@@ -10825,6 +11812,14 @@ function lpStylePopup(b, id) {
   HC.registerPlayback({
     plays: function (id) {
       var sw = lightSyncPlays(id);
+      if (!sw && lightStreaming(id))
+        return {
+          entity: "",
+          label: _T("dv_syncing"),
+          pct: function () {
+            return Math.round((A(id).brightness || 0) / 2.55);
+          },
+        };
       return sw
         ? {
             entity: sw,

@@ -5,7 +5,7 @@
 /* What the bridge said, by kind of resource. Everything the menu shows is read once, when the menu opens (one loading screen); after that every page draws at once from here.
    The edits of a device are not written here but kept as a draft (hmdraft.js) until that device is saved. */
 var HM = {};
-var HM_KINDS = ["accessories", "scenes", "rooms", "zones", "entertainment_areas", "motion_areas", "automations", "apps", "bridge", "devices", "home_and_away"];
+var HM_KINDS = ["accessories", "scenes", "rooms", "zones", "entertainment_areas", "motion_areas", "automations", "apps", "bridge", "devices", "home_and_away", "controls"];
 var HM_READY = false;
 var HM_READING = null;
 
@@ -76,6 +76,7 @@ function hmBox(b) {
 /* The big heading under the popup's title bar: an icon, a name and, when given, a second line. `name` may be a function (read again whenever the page refreshes). */
 function hmTitle(icon, name, sub) {
   var t = mk("div", "hm-title", "<span class='hm-bigi'>" + svg(icon) + "</span><span class='hm-tt'><b></b><i></i></span>");
+  if (!icon) t.removeChild(t.firstChild);
   var nm = t.querySelector("b"),
     sb = t.querySelector("i");
   t.refresh = function () {
@@ -852,7 +853,7 @@ function hmRoutines(b) {
               title: x.name,
               sub: x.script || "",
               val: x.enabled ? _T("on_2") : _T("off"),
-              tap: "hue-routine:" + x.id,
+              tap: hpAutoPage(x),
             });
           })
         )
@@ -1444,8 +1445,8 @@ HP_PAGES["hue-or"] = ["mounting_direction", "axis", hmPick("hue-or")];
 HP_PAGES["hue-od"] = ["segment_order", "swap", hmPick("hue-od")];
 HP_PAGES["hue-switches"] = ["hm_switches", "cog", hmSwitches];
 HP_PAGES["hue-time"] = ["hm_time_based_light", "clock", hmTimePage];
-HP_PAGES["hue-tslot"] = ["hm_time", "clock", hmTimeSlot];
-HP_PAGES["hue-cslot"] = ["hm_scene", "scene", hmCycleSlot];
+HP_PAGES["hue-tslot"] = ["hm_time_title", "clock", hmTimeSlot];
+HP_PAGES["hue-cslot"] = ["hm_scene_title", "scene", hmCycleSlot];
 HP_PAGES["hue-apps"] = ["hm_applications", "lock", hmApps];
 HP_PAGES["hue-routines"] = ["routines_and_automations", "clock", hmRoutines];
 HP_PAGES["hue-end"] = ["hm_when_sync_stops", "target", hmEnd];
@@ -1570,10 +1571,15 @@ function hpRenamePage(b, id) {
   hmBox(b);
   hpRoot(b).classList.add("shortpg");
   var hue = A(id).hue_light_id,
-    st = HPRENAME[id] || (HPRENAME[id] = { name: hpName(id), type: null, read: false }),
+    device = hmList("controls")
+      .concat(hmList("accessories"))
+      .filter(function (x) {
+        return x.id === id;
+      })[0],
+    st = HPRENAME[id] || (HPRENAME[id] = { name: device ? device.name : hpName(id), type: null, read: false }),
     big = mk("div", "rnbig");
   function paintBig() {
-    var icon = hpArchetypeIcon(st.type) || "lamp";
+    var icon = device ? hpdvIcon(device) : hpArchetypeIcon(st.type) || "lamp";
     big.innerHTML = svg(icon);
   }
   /* the light's type now, from the bridge */
@@ -1602,7 +1608,7 @@ function hpRenamePage(b, id) {
     st.name = field.value;
   });
   b.appendChild(field);
-  HP_ARCHETYPES.forEach(function (g) {
+  (device ? [] : HP_ARCHETYPES).forEach(function (g) {
     b.appendChild(hmLabel(_T(g[0])));
     var grid = mk("div", "rngrid");
     g[2].forEach(function (type) {
@@ -1630,8 +1636,8 @@ function hpRenamePage(b, id) {
       toast(_T("app_name_needed"));
       return;
     }
-    var data = { resource: "light", id: hue, name: name };
-    if (st.type) data.archetype = st.type;
+    var data = { resource: device ? "device" : "light", id: device ? id : hue, name: name };
+    if (st.type && !device) data.archetype = st.type;
     hpCall("hue_plus", "set_name", data).then(
       function () {
         delete HPRENAME[id];

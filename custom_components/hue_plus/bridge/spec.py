@@ -168,6 +168,16 @@ SPEC: dict[str, dict[str, Any]] = {
             "auto_dynamic": f("bool", "Whether it starts moving when recalled."),
         },
     },
+    "preview_scene_colors": {
+        "description": "Gives a moving scene's colours out to its lights again at once, without changing the scene.",
+        "fields": {
+            "scene": f("text", "The scene (id or name).", True),
+            "mode": f("select", "Mix them, or the palette's own order.", default="shuffle", options=list(_actions.payloads.RECOLOR_MODES)),
+            "lights": f(
+                "list", "Only these lights (names or ids), mixed: those that are on and play no effect get a colour, nothing else changes."
+            ),
+        },
+    },
     "update_scene": {
         "description": "Changes a scene: its name, speed, whether it starts moving, or its actions.",
         "fields": {
@@ -474,6 +484,14 @@ SPEC: dict[str, dict[str, Any]] = {
             "sensor": f("text", "The motion sensor (id or the name of its device).", True),
             "enabled": f("bool", "On or off."),
             "sensitivity": f("int", "How sensitive, from 0 up to the sensor's maximum.", min=0, max=10),
+        },
+    },
+    "set_sensor_enabled": {
+        "description": "Turns what a device senses (contact, motion, temperature and so on) on or off, as the switch on its tile in the Hue app does.",
+        "fields": {
+            "device": f("text", "The device (id or name).", True),
+            "enabled": f("bool", "On or off.", True),
+            "service": f("select", "Which of its senses; its main one when empty.", options=list(_actions.SWITCHABLE)),
         },
     },
     "remove_matter_fabric": {

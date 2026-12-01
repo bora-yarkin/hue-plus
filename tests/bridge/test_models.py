@@ -346,6 +346,40 @@ class ModelTests(unittest.TestCase):
         self.assertIsNone(models.search_status(snap()))
 
 
+class Controls(unittest.TestCase):
+    """Every device that is not a light, a sync box or the bridge is listed with what its services report, whatever they are."""
+
+    def test_devices_are_built_from_their_services(self):
+        def device(did, name):
+            return {"id": did, "type": "device", "metadata": {"name": name}, "product_data": {"product_name": "Thing"}}
+
+        def service(sid, kind, did, **data):
+            return {"id": sid, "type": kind, "owner": {"rid": did, "rtype": "device"}, **data}
+
+        resources = [
+            device("d1", "Wardrobe"),
+            service("c1", "contact", "d1", enabled=True, contact_report={"state": "contact", "changed": "2026-01-01T10:00:00Z"}),
+            service("t1", "tamper", "d1", tamper_reports=[{"state": "not_tampered", "changed": "2025-12-01T00:00:00Z"}]),
+            service("p1", "device_power", "d1", power_state={"battery_level": 90}),
+            service("z1", "zigbee_connectivity", "d1", status="connected"),
+            device("d2", "Lamp"),
+            service("l1", "light", "d2"),
+            device("d3", "Future thing"),
+            service("f1", "something_new", "d3"),
+            device("d4", "Nothing to sense"),
+            service("z4", "zigbee_connectivity", "d4", status="connected"),
+        ]
+        found = models.controls(resources)
+        self.assertEqual([d["name"] for d in found], ["Wardrobe", "Future thing"])
+        wardrobe = found[0]
+        self.assertEqual((wardrobe["battery"], wardrobe["reachable"]), (90, True))
+        self.assertEqual(
+            [(s["type"], s["value"], s.get("enabled")) for s in wardrobe["services"]],
+            [("contact", "contact", True), ("tamper", "not_tampered", None)],
+        )
+        self.assertEqual([(s["type"], s["value"]) for s in found[1]["services"]], [("something_new", None)])
+
+
 if __name__ == "__main__":
     unittest.main()
 

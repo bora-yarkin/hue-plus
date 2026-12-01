@@ -43,7 +43,7 @@ Backlog proposal (not scheduled, needs approval and a new dependency): local Ent
   registration (link button, options flow), a DTLS 1.2 pre-shared-key client over the OpenSSL library Python uses (`streaming/dtls.py`),
   the HueStream v2 message (`streaming/protocol.py`), services `stream_colors` and `stop_streaming`. Checked against `openssl s_server`
   (handshake, a wrong key failing, frames arriving); NOT tried on a real bridge (the Spotify sync was running; an area cannot do both).
-- GF-5 blocked on hardware: Hue Secure (cameras, contact sensors, alarm).
+- GF-5 blocked on hardware: Hue Secure (cameras, alarm). Contact sensors: HP-14.
 
 ## HP-11 Own connection (2026-11-05, owner's decision D-23)
 
@@ -157,3 +157,18 @@ Status: HP-15.6 built; HP-15.1 in progress.
 
 - HP-13.1 complete (0.25.0): the light panel's code is Hue Plus's own, the sync is removed, the plugin API names are listed and tested.
 - HP-13.2 planned: trim `frontend/lights/` to what the light panel and the placement view use. Acceptance: the panel's colour, white, effects, brightness, save, style and placement screens behave as before, and no file or function is left that they cannot reach.
+
+## HP-14 Every Hue device (D-32)
+
+- HP-14.1 in_progress (built and tested in the harness; not released): device list from services, room tiles with their switch, device page, every automation listed.
+- HP-14.2 in_progress (built and tested in the harness; not saved to a real sensor yet): the Contact Sensor editor (selected lights, one room or zone; opened and closed behaviour: scene, Bright, Off, Do nothing, Last on state; closed or after a set time; open-state time-out). Not copied from the app: its preview switch, making a new scene from the list, and "Custom behaviors" (AI).
+
+## HP-15 Home Control's Hue screens finished (D-35)
+
+Each keeps its design and is done when it is aligned, redraws without reopening its popup, shows loading where it waits, and has been looked at in the harness.
+
+- HP-15.1 in_progress (built, seen in the harness; not on the box): Sensors in Settings, Devices; switch settings aligned and redrawn in place; Sync tab removed.
+- HP-15.2 in_progress (switch choice pages and rename aligned, seen in the harness; not on the box): sensor settings still to be seen against the Hue app.
+- HP-15.3 in_progress (the loading state while the colour editor opens is built; Colors is inside the colour editor, the owner's decision): new scene.
+- HP-15.4 in_progress (every page rendered in the harness with invented data and its faults fixed; not on the box): Automations and their editors, the other Settings pages.
+- HP-15.5 in_progress (89 pages rendered in Home Control and the panel): open until seen on the owner's bridge and compared with the Hue app.

@@ -163,6 +163,7 @@ window.HueHost.onSceneChanged = function () {
 
 window.HueHost.onRenamed = function () {
   hpLoadLightStates();
+  hpLoadArchetypes();
 };
 
 /* Every page that is drawn takes the frame away; a light screen puts it back. */
@@ -171,6 +172,7 @@ window.HueHost.onRender = function () {
 };
 /* Coming back to a colour screen (from a page opened over it) puts the frame back. */
 window.HueHost.onResume = function (key) {
+  hpctResume(key);
   if (/^(app-lights|app-edit|app-place)\b/.test(String(key))) hpFrameShow(true);
 };
 

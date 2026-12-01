@@ -282,5 +282,49 @@ class PayloadTests(unittest.TestCase):
                 bad()
 
 
+class SceneRecording(unittest.TestCase):
+    """What a light shows is what the scene keeps: its effect, else its gradient, else its colour (the formats of a bridge's own scenes)."""
+
+    def test_effects_and_gradients_are_recorded(self):
+        points = [{"color": {"xy": {"x": 0.1, "y": 0.2}}}, {"color": {"xy": {"x": 0.3, "y": 0.4}}}]
+        lights = [
+            {
+                "id": "fx",
+                "on": {"on": True},
+                "dimming": {"brightness": 26},
+                "color": {"xy": {"x": 0.5, "y": 0.4}},
+                "effects_v2": {"status": {"effect": "candle", "parameters": {"speed": 0, "color": {"xy": {"x": 0.49, "y": 0.41}}}}},
+            },
+            {
+                "id": "grad",
+                "on": {"on": True},
+                "color": {"xy": {"x": 0.5, "y": 0.4}},
+                "gradient": {"mode": "interpolated_palette", "points": points},
+                "effects_v2": {"status": {"effect": "no_effect"}},
+            },
+            {"id": "plain", "on": {"on": True}, "color": {"xy": {"x": 0.5, "y": 0.4}}, "gradient": {"points": []}},
+        ]
+        fx, grad, plain = [a["action"] for a in p.scene_actions_from_lights(lights)]
+        self.assertEqual(
+            fx["effects_v2"], {"action": {"effect": "candle", "parameters": {"speed": 0, "color": {"xy": {"x": 0.49, "y": 0.41}}}}}
+        )
+        self.assertNotIn("color", fx)
+        self.assertEqual(grad["gradient"], {"points": points, "mode": "interpolated_palette"})
+        self.assertNotIn("color", grad)
+        self.assertEqual(plain["color"], {"xy": {"x": 0.5, "y": 0.4}})
+
+    def test_shuffling_keeps_effects_and_gives_gradient_lights_a_gradient(self):
+        effect = {"on": {"on": True}, "effects_v2": {"action": {"effect": "fire"}}}
+        scene = {
+            "palette": {"color": [{"color": {"xy": {"x": 0.1, "y": 0.1}}}, {"color": {"xy": {"x": 0.2, "y": 0.2}}}]},
+            "actions": [{"target": {"rid": "a", "rtype": "light"}, "action": effect}],
+        }
+        out = {a["target"]["rid"]: a["action"] for a in p.scene_recolor(scene, ["a", "b", "c"], "reset", gradient=frozenset({"c"}))}
+        self.assertEqual(out["a"], effect)
+        self.assertIn("color", out["b"])
+        self.assertEqual(len(out["c"]["gradient"]["points"]), 2)
+        self.assertEqual(p.palette_with_effects(scene["palette"], scene["actions"])["effects_v2"], [{"action": {"effect": "fire"}}])
+
+
 if __name__ == "__main__":
     unittest.main()

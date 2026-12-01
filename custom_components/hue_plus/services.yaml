@@ -3,7 +3,7 @@ get_resources:
     "kinds":
       selector:
         select:
-          options: ["apps", "automations", "automation_templates", "rooms", "zones", "scenes", "lights", "smart_scenes", "entertainment_areas", "matter_fabrics", "accessories", "home_and_away", "motion_sensors", "motion_areas", "supported_resources", "devices", "firmware", "bridge"]
+          options: ["apps", "automations", "automation_templates", "rooms", "zones", "scenes", "lights", "smart_scenes", "entertainment_areas", "matter_fabrics", "accessories", "home_and_away", "motion_sensors", "motion_areas", "supported_resources", "devices", "firmware", "bridge", "controls"]
           multiple: true
 
 timed_effect:
@@ -247,6 +247,21 @@ create_scene:
     "auto_dynamic":
       selector:
         boolean: {}
+
+preview_scene_colors:
+  fields:
+    "scene":
+      required: true
+      selector:
+        text: {}
+    "mode":
+      default: "shuffle"
+      selector:
+        select:
+          options: ["shuffle", "reset"]
+    "lights":
+      selector:
+        object: {}
 
 update_scene:
   fields:
@@ -964,6 +979,21 @@ configure_sensor:
           min: 0
           max: 10
           step: 1
+
+set_sensor_enabled:
+  fields:
+    "device":
+      required: true
+      selector:
+        text: {}
+    "enabled":
+      required: true
+      selector:
+        boolean: {}
+    "service":
+      selector:
+        select:
+          options: ["contact", "motion", "camera_motion", "temperature", "light_level", "button", "relative_rotary", "bell_button", "tamper"]
 
 remove_matter_fabric:
   fields:

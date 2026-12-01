@@ -2,6 +2,41 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.26.0] - 2026-12-01
+
+### Fixed
+
+- Opening a sensor's automation, or one of a kind added later, no longer shows an empty screen; the list of routines opens a switch's or sensor's own page.
+- The icons of rooms, sensors and switches show as pictures in Home Control instead of an *i* (needs the Home Control release that goes with this one for the picture in a page's top bar).
+- Brighten and Dim have different pictures in a button's choices.
+- In Home Control: the chosen weekdays of an all-day scene show as chosen; choice marks use the dashboard's colour; the name field of a new entertainment area, the apps to link, the lights of an entertainment area, an automation's selected lights and the pencil beside a name are aligned like the rest; a stray line above *Add a time* and an empty *i* beside some headings are gone.
+- A dimmer's button tiles show the Hue wordmark, and brighten and dim have their own pictures, all on one line.
+- In Home Control, the color shuffle (*Colors*) is inside *Colors and effects*, not on the scene's page; it colors the lights that are on and play no effect, and leaving without saving sets a moving scene moving again (needs the Home Control release that goes with this one).
+- In Home Control, *Colors and effects* shows that it is opening and ignores a second tap; the rows of *Selected lights* and the name field look like the other cards.
+
+### Changed
+
+- In Home Control, *Sensors* are listed in Settings, Devices; switch settings are aligned and change in place when you choose another button; the Sync tab is gone (syncs are on the dashboard).
+
+### Added
+
+- Contact sensor settings as in the Hue app: which room or zone it acts on, what happens when it opens and closes, after a set time, and the time-out for something left open.
+- Contact and motion sensors, and any other Hue device that isn't a light, show among their room's controls, with a switch to turn sensing off and a page with readings, battery and automations.
+- The Automations tab lists every automation on the bridge, not only the seven kinds it knew.
+- A service to switch what a device senses on or off (`hue_plus.set_sensor_enabled`).
+
+### Fixed
+
+- Lights streamed to by a TV or computer sync app show as syncing in Home Control, not only during Spotify sync.
+- Renaming a switch from its page.
+- Saving a scene keeps each light's effect and gradient, not only its colour; a moving scene is shown still while you edit it, so it can't overwrite what you choose.
+- *Colors* and *Reset scene* show on the lights at once and are kept when you save, as in the Hue app.
+- A scene playing outside the folders has the edit and more buttons.
+- New scenes are no longer sorted into a folder by themselves.
+- The icon of a room or zone can be chosen (*Edit room*, then the pencil, *Icon*).
+
 ## [0.25.0] - 2026-11-30
 
 ### Changed

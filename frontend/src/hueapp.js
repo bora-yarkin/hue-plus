@@ -3,11 +3,24 @@
 
 /* Icons Home Control's set does not have (the panel's own table has them too: see HOST_ICONS in shell.js). */
 var HP_EXTRA_ICONS = {
+  /* sensors and the icons of rooms (the panel's table has the same ones) */
+  contact: "<rect x='6' y='3' width='7' height='18' rx='1.5'/><circle cx='9.5' cy='8' r='1.6'/><rect x='15.5' y='3' width='3.5' height='6' rx='1'/>",
+  kitchen: "<path d='M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z'/><path d='M3 10h18M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3'/>",
+  dining: "<path d='M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 3c-2 0-3 3-3 6s1 4 3 4v8'/>",
+  door: "<path d='M6 21V3h12v18'/><path d='M4 21h16'/><circle cx='14.5' cy='12' r='.9'/>",
+  stairs: "<path d='M4 20h4v-4h4v-4h4V8h4'/>",
+  tree: "<path d='M12 3l6 8h-3l4 5H5l4-5H6z'/><path d='M12 16v5'/>",
+  car: "<path d='M4 16v-4l2-5h12l2 5v4z'/><path d='M4 12h16'/><circle cx='8' cy='17' r='1.6'/><circle cx='16' cy='17' r='1.6'/>",
+  closet: "<rect x='5' y='3' width='14' height='18' rx='1'/><path d='M12 3v18M10 11v2M14 11v2'/>",
+  computer: "<rect x='3' y='5' width='18' height='11' rx='1.5'/><path d='M9 20h6M12 16v4'/>",
   headphones: "<path d='M4 15v-3a8 8 0 0 1 16 0v3'/><rect x='3' y='14' width='4.5' height='7' rx='1.6'/><rect x='16.5' y='14' width='4.5' height='7' rx='1.6'/>",
   switch: "<rect x='7' y='2.5' width='10' height='19' rx='2.4'/><path d='M10 6.5h4M10 10h4M10 13.5h4M10 17h4'/>",
   shuffle: "<path d='M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5'/>",
   sunrise: "<path d='M12 4V2M4.9 7.9 3.5 6.5M19.1 7.9l1.4-1.4M2 17h3M19 17h3M7 17a5 5 0 0 1 10 0M3 21h18'/>",
-  hue: "<text x='1' y='16' font-size='9' font-weight='700' fill='currentColor' stroke='none' font-family='sans-serif'>hue</text>",
+  /* the buttons of a dimmer as the Hue app draws them: the Hue wordmark, a sun with rays to brighten and one with dots to dim */
+  hue: "<g transform='scale(.030769) translate(-128 -109)' fill='currentColor' stroke='none'><path d='" + (typeof HUE_LOGO_PATH === "string" ? HUE_LOGO_PATH : "") + "'/></g>",
+  btnbright: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path d='M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M19.4 4.6l-2.5 2.5M7.1 16.9l-2.5 2.5'/>",
+  btndim: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path stroke-width='2.4' stroke-linecap='round' d='M12 3.5h.01M12 20.5h.01M3.5 12h.01M20.5 12h.01M6 6h.01M18 18h.01M18 6h.01M6 18h.01'/>",
 };
 
 /* How much the browser has zoomed the page, when it reports what it measures (a rectangle, a pointer's place) in zoomed units while a style's px is not zoomed (Safari's page zoom): a measured length
@@ -126,6 +139,19 @@ function hpScenePage(body, key) {
   root.style.setProperty("--sc1", cols[0] || "#8a7a4a");
   root.style.setProperty("--sc2", cols[1] || cols[0] || "#2a2a2c");
   root.style.setProperty("--sc3", cols[2] || cols[1] || cols[0] || "#2a2a2c");
+  /* "Colors" and "Reset scene" show at once, as in the app: the bridge gives the colours to the lights without changing the scene; SAVE keeps what is shown, leaving puts the scene back. */
+  function recolour(mode) {
+    return serviceResponse("hue_plus", "preview_scene_colors", { scene: hueSceneUid(sid), mode: mode }).then(
+      function (res) {
+        draft.actions = res.actions;
+        draft.changed = true;
+        refresh();
+      },
+      function () {
+        toast(_T("hm_the_bridge_did_not_accept_this"));
+      }
+    );
+  }
   /* What is changed on this page is kept until SAVE, also while a page opened from it (the speed) is shown and this one is drawn again. */
   var dyn = hpIsDynamic(sid),
     draft = HPSCN[sid] || (HPSCN[sid] = {});
@@ -229,14 +255,17 @@ function hpScenePage(body, key) {
       );
       guardUnsaved({
         dirty: function () {
-          return !!draft.changed || !!draft.recolor;
+          return !!draft.changed;
         },
         discard: function () {
+          /* the lights show colours the scene does not have: it is shown again as it is kept */
+          if (draft.actions && P.active(H(), sid)) hueSceneStart(sid, true);
+          else if (draft.actions) call("scene", "turn_on", { entity_id: sid });
           delete HPSCN[sid];
         },
         save: function (leave) {
           var change = { scene: hueSceneUid(sid), speed: draft.speed, auto_dynamic: draft.auto };
-          if (draft.recolor) change.recolor = draft.recolor;
+          if (draft.actions) change.actions = draft.actions;
           return hpCall("hue_plus", "update_scene", change).then(
             function () {
               delete HPSCN[sid];
@@ -258,28 +287,31 @@ function hpScenePage(body, key) {
   if (!panel) {
     /* Home Control: the scene's own popup has playing, brightness and speed; this page has what changes the scene. */
     if (canEdit) {
-      var rows = [
-        hmRow({
+      /* The editor opens only after the bridge is read and the scene is shown on its lights: the row says so meanwhile, and a second tap does nothing. */
+      var opening = false,
+        busy = function (on) {
+          opening = on;
+          look.classList.toggle("busy", on);
+          look.setAttribute("aria-busy", on ? "true" : "false");
+          look.refresh();
+        },
+        look = hmRow({
           icon: "palette",
           title: _T("app_scene_look"),
-          sub: _T("app_scene_look_sub"),
+          sub: function () {
+            return _T(opening ? "app_scene_look_opening" : "app_scene_look_sub");
+          },
           tap: function () {
-            hueSceneEdit(sid);
+            if (opening) return;
+            busy(true);
+            var done = function () {
+              busy(false);
+            };
+            hueSceneEdit(sid).then(done, done);
           },
         }),
-      ];
-      if (dyn)
-        rows.push(
-          hmRow({
-            icon: "shuffle",
-            title: _T("app_colors"),
-            sub: _T("app_colors_sub"),
-            tap: function () {
-              draft.recolor = "shuffle";
-              toast(_T("app_colors_when_saved"));
-            },
-          })
-        );
+        rows = [look];
+      look.refresh();
       body.appendChild(hmGroup(rows));
     }
   } else if (lights.length || canEdit) {
@@ -288,13 +320,12 @@ function hpScenePage(body, key) {
     var title = mk("div", "lbtitle");
     title.textContent = _T("lights");
     bar.appendChild(title);
-    if (dyn && hueplus.has(H(), "update_scene")) {
+    if (dyn && hueplus.has(H(), "preview_scene_colors")) {
       var shuffle = mk("button", "colorsbtn", svg("shuffle") + "<span></span>");
       shuffle.type = "button";
       shuffle.querySelector("span").textContent = _T("app_colors");
       shuffle.addEventListener("click", function () {
-        draft.recolor = "shuffle";
-        toast(_T("app_colors_when_saved"));
+        recolour("shuffle");
       });
       bar.appendChild(shuffle);
     }
@@ -319,8 +350,7 @@ function hpScenePage(body, key) {
   if (dyn && hueplus.has(H(), "update_scene")) {
     var reset = panel ? mk("button", "resetbtn") : null;
     var doReset = function () {
-      draft.recolor = "reset";
-      toast(_T("app_reset_when_saved"));
+      recolour("reset");
     };
     if (panel) {
       reset.type = "button";

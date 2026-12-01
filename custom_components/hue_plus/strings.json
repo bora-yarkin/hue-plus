@@ -587,6 +587,24 @@
         }
       }
     },
+    "preview_scene_colors": {
+      "name": "Preview scene colors",
+      "description": "Gives a moving scene's colours out to its lights again at once, without changing the scene.",
+      "fields": {
+        "scene": {
+          "name": "Scene",
+          "description": "The scene (id or name)."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Mix them, or the palette's own order."
+        },
+        "lights": {
+          "name": "Lights",
+          "description": "Only these lights (names or ids), mixed: those that are on and play no effect get a colour, nothing else changes."
+        }
+      }
+    },
     "update_scene": {
       "name": "Update scene",
       "description": "Changes a scene: its name, speed, whether it starts moving, or its actions.",
@@ -1391,6 +1409,24 @@
         "sensitivity": {
           "name": "Sensitivity",
           "description": "How sensitive, from 0 up to the sensor's maximum."
+        }
+      }
+    },
+    "set_sensor_enabled": {
+      "name": "Set sensor enabled",
+      "description": "Turns what a device senses (contact, motion, temperature and so on) on or off, as the switch on its tile in the Hue app does.",
+      "fields": {
+        "device": {
+          "name": "Device",
+          "description": "The device (id or name)."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "On or off."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which of its senses; its main one when empty."
         }
       }
     },

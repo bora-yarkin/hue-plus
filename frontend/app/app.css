@@ -79,8 +79,15 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .ltile.gone{opacity:.5}
 .ltile:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ctiles{display:flex;flex-wrap:wrap;gap:12px}
-.ctile{width:calc(50% - 6px);max-width:150px;min-height:104px;border-radius:var(--r-m);background:var(--tile);padding:12px 12px 12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff}
+.ctile{width:calc(50% - 6px);max-width:176px;min-height:104px;border-radius:var(--r-m);background:var(--tile);padding:12px 12px 12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff}
 .ctile .ic{justify-content:flex-start}
+.ctile .ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ftile.loose{position:relative}
+.ftile .lside{display:none;position:absolute;right:4px;top:4px;flex-direction:column;gap:4px;z-index:1}
+.ftile.loose.lit .lside{display:flex}
+.ftile .lside .rbt{width:28px;height:28px;background:rgba(0,0,0,.35);color:#fff}
+.ftile .lside .rbt svg{width:15px;height:15px}
+.hm-group .chosen{box-shadow:inset 0 0 0 2px #2e68f7}
 .ctile .ic svg{width:26px;height:26px}
 .ctile b{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctile i{display:block;font-style:normal;font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -681,3 +688,7 @@ body{width:100%;height:100%}
 .pgrid.scrows .sitem{width:94px;height:104px}
 .pgrid.scrows .scpen{flex:none}
 .pg .pgrid:not(.scrows){display:flex;flex-wrap:wrap;gap:12px;padding:4px 16px 12px}
+/* a dimmer's button tiles: the icons on one line whatever the length of the name under them; the wordmark larger, as the app draws it */
+.btile{justify-content:flex-start;padding-top:22px}
+.btile .ic{height:44px;display:flex;align-items:center;justify-content:center}
+.btile.wordmark .ic svg{width:38px;height:38px;stroke:none}

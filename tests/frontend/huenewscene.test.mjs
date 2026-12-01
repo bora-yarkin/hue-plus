@@ -46,7 +46,9 @@ function page(h = hass(), extra = {}) {
     hueplus: {
       lights: () => ["light.l1", "light.l2", "light.l3", "light.far"],
       resources: () => Promise.resolve(plain(RESOURCES)),
+      has: () => true,
     },
+    HUESCENES: { active: () => false },
     callRaw: (domain, service, data) => (log.raw.push([domain, service, plain(data)]), Promise.resolve()),
     call: (domain, service, data) => log.calls.push([domain, service, plain(data)]),
     serviceResponse: (domain, service, data) => (log.responses.push([domain, service, plain(data)]), Promise.resolve({})),
@@ -146,7 +148,7 @@ test("changing a scene opens the light popup on the scene's own lights at once, 
   await new Promise((r) => setImmediate(r));
   assert.deepEqual(log.opened, []);
   await new Promise((r) => setTimeout(r, 1000));
-  assert.deepEqual(log.calls, [["scene", "turn_on", { entity_id: "scene.a" }]]);
+  assert.deepEqual(log.calls, [["hue_plus", "activate_scene", { entity_id: "scene.a", dynamic: false }]], "shown still, so that nothing moves under the choices");
   assert.deepEqual(plain(log.editors[0].lights), ["light.l1", "light.l2"]);
   assert.deepEqual(plain(log.editors[0].candidates()), ["light.l1", "light.l2", "light.l3"], "the lights of the scene's own room can be added");
   assert.equal(await log.editors[0].onSave([], ["light.l1", "light.l3"]), true);

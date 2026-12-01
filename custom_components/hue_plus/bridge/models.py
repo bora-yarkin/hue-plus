@@ -512,6 +512,74 @@ def accessories(snap: Snapshot) -> list[dict[str, Any]]:
     return out
 
 
+# Services every device may have that say nothing about what it is for.
+HOUSEKEEPING = {"zigbee_connectivity", "zgp_connectivity", "device_software_update", "device_power"}
+# A device with one of these is a light (or plug), a sync box or the bridge: it has its own pages.
+NOT_A_CONTROL = {"light", "entertainment", "bridge"}
+
+
+def _reading(service: dict[str, Any]) -> tuple[Any, str | None]:
+    """What a service reports now and when it last changed; (None, None) for a type this does not know how to read."""
+    kind = service.get("type")
+    if kind == "contact":
+        report = service.get("contact_report") or {}
+        return report.get("state"), report.get("changed")
+    if kind == "tamper":
+        report = max(service.get("tamper_reports") or [{}], key=lambda r: r.get("changed") or "")
+        return report.get("state"), report.get("changed")
+    if kind in ("motion", "camera_motion", "convenience_area_motion", "security_area_motion"):
+        report = (service.get("motion") or {}).get("motion_report") or {}
+        return report.get("motion"), report.get("changed")
+    if kind == "temperature":
+        report = (service.get("temperature") or {}).get("temperature_report") or {}
+        return report.get("temperature"), report.get("changed")
+    if kind == "light_level":
+        report = (service.get("light") or {}).get("light_level_report") or {}
+        return report.get("light_level"), report.get("changed")
+    if kind == "button":
+        report = (service.get("button") or {}).get("button_report") or {}
+        return report.get("event"), report.get("updated")
+    return None, None
+
+
+def controls(resources: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every device that is not a light, a sync box or the bridge, with each of its services as it is: whatever Hue adds next is listed too,
+    without a value until its type is read in ``_reading``."""
+    owned: dict[str, list[dict[str, Any]]] = {}
+    for resource in resources:
+        owner = resource.get("owner") or {}
+        if owner.get("rtype") == "device":
+            owned.setdefault(owner["rid"], []).append(resource)
+    out = []
+    for device in (r for r in resources if r.get("type") == "device"):
+        mine = owned.get(device["id"], [])
+        types = {s.get("type") for s in mine}
+        if types & NOT_A_CONTROL or not types - HOUSEKEEPING:
+            continue
+        services = []
+        for service in sorted((s for s in mine if s.get("type") not in HOUSEKEEPING), key=lambda s: (s.get("type", ""), s["id"])):
+            value, changed = _reading(service)
+            entry = {"id": service["id"], "type": service.get("type"), "value": value, "changed": changed}
+            if isinstance(service.get("enabled"), bool):
+                entry["enabled"] = service["enabled"]
+            services.append(entry)
+        product = device.get("product_data") or {}
+        battery = next((s.get("power_state") or {} for s in mine if s.get("type") == "device_power"), {})
+        link = next((s.get("status") for s in mine if s.get("type") == "zigbee_connectivity"), None)
+        out.append(
+            {
+                "id": device["id"],
+                "name": _name(device),
+                "model": product.get("product_name"),
+                "model_id": product.get("model_id"),
+                "battery": battery.get("battery_level"),
+                "reachable": None if link is None else link == "connected",
+                "services": services,
+            }
+        )
+    return out
+
+
 def home_and_away(snap: Snapshot) -> dict[str, Any]:
     """Whether the bridge's Home and Away is set up, and the phones (Hue app installations) it tracks."""
     return {"configured": any(g.get("is_configured") for g in snap.geolocation), "clients": [_name(c) for c in snap.geofence_client]}

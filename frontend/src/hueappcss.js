@@ -20,16 +20,31 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .hm-row .rend.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9}\n" +
   ".sheet .hm .hm-row.nochev .hm-c{display:none}\n" +
   /* a switch: its name with its picture, the buttons as tiles, the lights it acts on */
-  ".sheet .swhead{display:flex;align-items:center;gap:14px;padding:4px 6px 14px}\n" +
+  ".sheet .swhead{display:flex;align-items:center;gap:14px;padding:4px 16px 14px}\n" +
   ".sheet .swhead .ic{flex:none}\n" +
   ".sheet .swhead .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .swhead .nm{flex:1;font-size:22px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}\n" +
-  ".sheet .btiles{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}\n" +
+  ".sheet .btiles{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}\n" +
   ".sheet .btiles::-webkit-scrollbar{display:none}\n" +
-  ".sheet .btile{flex:none;width:96px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}\n" +
+  ".sheet .btile{flex:1 1 0;min-width:76px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:16px;gap:12px;cursor:pointer}\n"
+  + ".sheet .btile.wordmark .ic svg{width:34px;height:34px;stroke:none}\n" +
   ".sheet .btile.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}\n" +
+  /* the headings, their round buttons and the rows without a card share the inset of the text in the cards */
+  ".sheet .swhead~.lbrow,.sheet .swhead~div .lbrow{padding:0 16px;margin-left:0;margin-right:0}\n" +
+  ".sheet .swhead~.hm-label,.sheet .swhead~div .hm-label{padding-left:16px;margin-left:0}\n" +
+  ".sheet .swhead~.hm-row,.sheet .swhead~div>.hm-row{padding-left:16px;padding-right:16px}\n" +
   ".sheet .btile .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}\n" +
   ".sheet .btile b{font-size:var(--fs-s);font-weight:500;text-align:center;padding:0 6px}\n" +
+  ".sheet .hm-row.busy{pointer-events:none}\n" +
+  ".sheet .hm-row.busy .hm-i{position:relative}\n" +
+  ".sheet .hm-row.busy .hm-i svg{visibility:hidden}\n" +
+  ".sheet .hm-row.busy .hm-i:after{content:'';position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--f-line2);border-top-color:var(--ink);animation:hpbusy .8s linear infinite}\n" +
+  "@keyframes hpbusy{to{transform:rotate(360deg)}}\n" +
+  "@media(prefers-reduced-motion:reduce){.sheet .hm-row.busy .hm-i:after{animation:none}}\n" +
+  ".sheet .hpk-list{margin:0 0 var(--sp);border-radius:var(--r-m);background:var(--f-raise);border:1px solid var(--f-line2);overflow:hidden}\n" +
+  ".sheet .hpk-n{font-size:var(--fs-l);font-weight:500}\n" +
+  ".sheet .hpk-s{font-size:var(--fs-s)}\n" +
+  ".sheet .rnname{width:100%;margin:0 0 var(--sp);padding:16px;border:1px solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);font-size:var(--fs-l)}\n" +
   ".sheet .selroom{display:flex;align-items:center;gap:12px;margin:0 0 var(--sp);padding:12px 14px;border-radius:var(--r-row);background:var(--f-raise);border:1px solid var(--f-line2)}\n" +
   ".sheet .selroom .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .selroom b{display:block;font-size:var(--fs-m);font-weight:600}\n" +
@@ -51,7 +66,7 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .lightsbar{margin:var(--sp-head)}\n" +
   ".sheet .colorsbtn,.sheet .resetbtn,.sheet .deletebtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--f-line2);border-radius:999px;background:var(--f-raise);color:var(--ink);padding:10px 18px;font-size:var(--fs-m);font-weight:600;cursor:pointer}\n" +
   ".sheet .colorsbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n" +
-  ".sheet .resetbtn,.sheet .deletebtn{display:flex;margin:12px auto}\n" +
+  ".sheet .resetbtn,.sheet .deletebtn{display:flex;width:100%;margin:12px 0}\n" +
   ".sheet .deletebtn{border-color:#c0504e;color:#ff9b97}\n" +
   ".sheet .spsheet{padding:20px 16px 8px;text-align:center}\n" +
   ".sheet .spcap{display:block;font-size:var(--fs-xs);letter-spacing:.14em;color:var(--ink2)}\n" +
@@ -67,6 +82,21 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .ptile b{font-weight:500;padding:0 6px}\n" +
   ".sheet .ptile .minus{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;border:0;background:#d8353b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}\n" +
   ".sheet .ptile .minus svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4}\n" +
+  ".sheet .hm-group:empty{display:none}\n" +
+  ".sheet .hm .hm-row.radio.checked .hm-ck{background:var(--acc);border-color:var(--acc)}\n" +
+  ".sheet .hm-group.cards{border:0;margin:0 0 var(--sp)}\n" +
+  ".sheet .hm-group.cards .hm-row{border-radius:var(--r-row)}\n" +
+  ".sheet .hm-title .hm-pen{top:50%;bottom:auto;margin-top:-19px}\n" +
+  ".sheet .hwe-head .hwe-pen{margin-top:-25px}\n" +
+  ".sheet .hwe-lcard{background:none;padding:0}\n" +
+  ".sheet .hwe-lcard .selroom{margin:0 0 var(--sp)}\n" +
+  ".sheet .hwe-lh{padding:var(--sp) 6px}\n" +
+  ".sheet .pgrid.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch;gap:10px}\n" +
+  ".sheet .pgrid.links .ptile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border-radius:var(--r-row);background:var(--f-raise);border:1px solid var(--f-line2);text-align:center;font-size:var(--fs-s);cursor:pointer}\n" +
+  ".sheet .pgrid.links .ptile .ic{width:36px;height:36px;border-radius:50%;background:var(--f-line2);display:flex;align-items:center;justify-content:center}\n" +
+  ".sheet .pfield{margin:0 0 var(--sp)}\n" +
+  ".sheet .pfield input{display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);color:inherit;font:inherit;font-size:var(--fs-l)}\n" +
+  ".sheet .ptile.sm .minus{left:auto;right:4px;top:4px;bottom:auto;transform:none}\n" +
   /* automations: groups of cards */
   ".sheet .agroup{margin-top:var(--sp)}\n" +
   ".sheet .ahead{display:flex;align-items:center;gap:12px;padding:6px 4px 10px}\n" +

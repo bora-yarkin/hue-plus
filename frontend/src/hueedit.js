@@ -76,7 +76,7 @@ function hweLights(box, groups) {
     first = groups.filter(function (g) {
       return (HW.lights.picked[g.id] || []).length;
     })[0],
-    icon = HW.lights.home || !first ? "home" : first.type === "zone" ? "target" : (typeof HP_ROOM_ICONS !== "undefined" && HP_ROOM_ICONS[first.archetype]) || "home";
+    icon = HW.lights.home || !first ? "home" : first.type === "zone" ? "target" : hrwIconOf(first.archetype);
   tile.querySelector(".ic").innerHTML = svg(icon);
   tile.querySelector("b").textContent = hwGroupName() || _T("hn_choose_a_room");
   var n = hweLightCount(groups);
@@ -166,19 +166,23 @@ function hwEditPage(b, id) {
       return;
     }
     var kind = hwKindOf(x),
-      groups = hpkGroups(r);
-    /* Back from a page opened over this screen: the answers are the ones in progress, not the bridge's. */
-    if (!(HW && HW.edit === x.id && HW.editing)) {
-      hwBegin(hwAutomationState(kind, x));
-      HW.depth = 1;
-      HW.editing = true;
-      HW.groups = groups;
-      HW.lights = hpkStateOf(((x.configuration || {}).where) || [], groups);
-      HW.targets = hpkTargets(HW.lights, groups);
-      HW.first = hweSnapshot();
+      groups = hpkGroups(r),
+      editable = hwEditable(x);
+    /* An automation this screen cannot set (a sensor's, or a kind the app added later) has its name, its switch and Delete, and no draft. */
+    if (!editable) box.appendChild(hmTitle("clock", x.name, x.script || ""));
+    else {
+      /* Back from a page opened over this screen: the answers are the ones in progress, not the bridge's. */
+      if (!(HW && HW.edit === x.id && HW.editing)) {
+        hwBegin(hwAutomationState(kind, x));
+        HW.depth = 1;
+        HW.editing = true;
+        HW.groups = groups;
+        HW.lights = hpkStateOf(((x.configuration || {}).where) || [], groups);
+        HW.targets = hpkTargets(HW.lights, groups);
+        HW.first = hweSnapshot();
+      }
+      hweBody(box, r, kind, groups);
     }
-    var editable = hwEditable(x);
-    if (editable) hweBody(box, r, kind, groups);
     box.appendChild(
       hmGroup([
         hmRow({

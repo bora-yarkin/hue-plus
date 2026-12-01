@@ -2,21 +2,6 @@
  its coloured header, its scenes, its lights and its controls. The scenes are played, stopped and adjusted with the functions the dashboard's scene rows use (huescenes.js); making one is the app's "Add a scene"
  (huenewscene.js); a light opens as the colour screen (light.js). Everything shown is what the bridge says; nothing is kept in Home Assistant. */
 
-var HP_ROOM_ICONS = {
-  bedroom: "bed",
-  kids_bedroom: "bed",
-  guest_room: "bed",
-  living_room: "sofa",
-  lounge: "sofa",
-  family_room: "sofa",
-  bathroom: "drop",
-  toilet: "drop",
-  media_room: "tv",
-  home_theater: "tv",
-  recreation: "tv",
-  garage: "home",
-};
-
 /* The Hue lights that stand for a room or a zone: one entity each. When Hue Plus hides the Hue integration's own, the visible one is used; with both visible, Hue Plus's. */
 function hpGroups() {
   var h = H(),
@@ -87,7 +72,8 @@ function hpLightsByName(id) {
 
 function hpGroupIcon(id) {
   var kind = HP_ROOM_ARCHETYPES[A(id).hue_type + "|" + A(id).friendly_name];
-  return A(id).hue_type === "zone" ? "target" : HP_ROOM_ICONS[kind] || "home";
+  if (kind) return hrwIconOf(kind);
+  return A(id).hue_type === "zone" ? "target" : "home";
 }
 
 /* The icon type of each room and zone, read from the bridge once. */
@@ -367,7 +353,7 @@ function hpLastUsed(deviceName) {
   return newest ? new Date(newest).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
 }
 
-/* The switches and dials the bridge has in this room: the app lists them under Controls. */
+/* The switches, dials, sensors and other devices the bridge has in this room: the app lists them under Controls. */
 function hpControls(box, id) {
   if (!hueplus.has(H(), "get_resources")) return;
   /* Read before the room opens (hpStart asks for it), so the controls are there when the page is, not after. */
@@ -382,9 +368,17 @@ function hpControls(box, id) {
         inside[c.id] = true;
       });
     var list = (HM.accessories || []).filter(function (x) {
-      return inside[x.id];
+        return inside[x.id];
+      }),
+      switches = {};
+    (HM.accessories || []).forEach(function (x) {
+      switches[x.id] = true;
     });
-    if (!list.length) return;
+    /* every other device of the room that is not a light: sensors and what Hue adds next */
+    var others = (HM.controls || []).filter(function (x) {
+      return inside[x.id] && !switches[x.id];
+    });
+    if (!list.length && !others.length) return;
     box.appendChild(mk("div", "lb")).textContent = _T("app_controls");
     var tiles = mk("div", "ctiles");
     list.forEach(function (x) {
@@ -398,6 +392,9 @@ function hpControls(box, id) {
         showPopup("hue-switch:" + x.id, true);
       });
       tiles.appendChild(c);
+    });
+    others.forEach(function (x) {
+      tiles.appendChild(hpdvTile(x));
     });
     box.appendChild(tiles);
   }

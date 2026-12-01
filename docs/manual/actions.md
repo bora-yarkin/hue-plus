@@ -60,6 +60,8 @@ data:
 | `hue_plus.create_daily_smart_scene` | Create daily smart scene |
 | `hue_plus.light_step` | Light step |
 | `hue_plus.configure_sensor` | Configure sensor |
+| `hue_plus.set_sensor_enabled` | Set sensor enabled |
+| `hue_plus.preview_scene_colors` | Preview scene colors |
 | `hue_plus.remove_matter_fabric` | Remove matter fabric |
 | `hue_plus.raw_request` | Raw request |
 | `hue_plus.set_style` | Set style |

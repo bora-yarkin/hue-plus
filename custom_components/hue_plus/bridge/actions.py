@@ -139,6 +139,7 @@ KINDS = (
     "devices",
     "firmware",
     "bridge",
+    "controls",
 )
 
 
@@ -186,7 +187,9 @@ async def get_resources(api: BridgeApi, snap: models.Snapshot, data: dict[str, A
         },
     }
     result = {kind: sources[kind]() for kind in kinds if kind in sources}
-    # These two are not in the periodic read: the bridge is asked now.
+    # These are not in the periodic read: the bridge is asked now.
+    if "controls" in kinds:
+        result["controls"] = models.controls(await api.all())
     if "motion_areas" in kinds:
         result["motion_areas"] = {
             "candidates": await api.list("motion_area_candidate"),
@@ -474,10 +477,53 @@ async def update_scene(api, snap, data):
                 (a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("target") or {}).get("rtype") == "light"
             ]
             every = data["recolor"] == "reset" and data.get("lights") is None
-            actions = payloads.scene_recolor(scene, group["lights"] if every else own, data["recolor"])
+            actions = payloads.scene_recolor(scene, group["lights"] if every else own, data["recolor"], gradient=_gradient_lights(snap))
     elif data.get("actions") is not None:
         actions = _json(data["actions"], "actions")
-    await api.put("scene", scene["id"], payloads.scene_put(data.get("name"), data.get("speed"), data.get("auto_dynamic"), actions))
+    # A moving scene's palette names the effects its lights play.
+    palette = None
+    if actions is not None and (scene.get("palette") or {}).get("color") is not None:
+        palette = payloads.palette_with_effects(scene["palette"], actions)
+        if palette == scene["palette"]:
+            palette = None
+    await api.put("scene", scene["id"], payloads.scene_put(data.get("name"), data.get("speed"), data.get("auto_dynamic"), actions, palette))
+
+
+def _gradient_lights(snap: models.Snapshot) -> frozenset[str]:
+    return frozenset(light["id"] for light in snap.light if light.get("gradient"))
+
+
+@action("preview_scene_colors", response=True)
+async def preview_scene_colors(api, snap, data):
+    """The "Colors" and "Reset scene" of the Hue app before Save: the scene's palette is given out to the lights at once, and the scene is not
+    changed. Returns the actions shown, for update_scene to keep.
+
+    With ``lights`` it is the shuffle of the colour editor: of those lights, the ones that are on and play no effect get a colour of the palette.
+    Their brightness, the lights that are off and the effects are what the person has chosen there, and are left as they are."""
+    scene = resolve(snap.scene, data["scene"], "scene")
+    kind = scene.get("group", {}).get("rtype")
+    group = next((g for g in models.groups(snap, kind) if g["id"] == scene["group"]["rid"]), None) if kind in ("room", "zone") else None
+    if group is None:
+        raise ValueError("This scene's room or zone was not found")
+    own = [(a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("target") or {}).get("rtype") == "light"]
+    mode = data.get("mode", "shuffle")
+    if data.get("lights"):
+        wanted = [_light(snap, ref) for ref in data["lights"]]
+        free = [
+            light["id"]
+            for light in wanted
+            if light["id"] in group["lights"] and (light.get("on") or {}).get("on") and not payloads.light_effect(light)
+        ]
+        if not free:
+            raise ValueError("No light that is on and without an effect to give a colour to")
+        actions = payloads.scene_recolor({**scene, "actions": []}, free, "shuffle", gradient=_gradient_lights(snap))
+        for item in actions:
+            item["action"].pop("dimming", None)
+    else:
+        actions = payloads.scene_recolor(scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap))
+    for item in actions:
+        await api.put("light", item["target"]["rid"], item["action"])
+    return {"actions": actions}
 
 
 @action("delete_scene", destructive=True)
@@ -954,6 +1000,32 @@ async def configure_sensor(api, snap, data):
     """Turns a motion sensor on or off and sets how sensitive it is. Not tried on a real sensor."""
     sensor = resolve(models.motion_sensors(snap), data["sensor"], "motion sensor", lambda m: m["name"])
     await api.put("motion", sensor["id"], payloads.motion_put(data.get("enabled"), data.get("sensitivity")))
+
+
+# Services that can be switched on and off by their ``enabled``.
+SWITCHABLE = ("contact", "motion", "camera_motion", "temperature", "light_level", "button", "relative_rotary", "bell_button", "tamper")
+
+
+@action("set_sensor_enabled")
+async def set_sensor_enabled(api, snap, data):
+    """Switches what a device senses on or off, as the switch on its tile in the Hue app does."""
+    device = _device(snap, data["device"])
+    kind = data.get("service")
+    if kind is not None and kind not in SWITCHABLE:
+        raise ValueError(f"The service is one of {', '.join(SWITCHABLE)}")
+    found = [
+        (t, s)
+        for t in ([kind] if kind else SWITCHABLE)
+        for s in await api.list(t)
+        if (s.get("owner") or {}).get("rid") == device["id"] and isinstance(s.get("enabled"), bool)
+    ]
+    if kind is None:
+        # Without a type, the first the device has in the order above: its main sense.
+        found = found[:1]
+    if not found:
+        raise ValueError("That device has nothing that can be switched")
+    for t, service in found:
+        await api.put(t, service["id"], {"enabled": bool(data["enabled"])})
 
 
 @action("light_step")

@@ -1,6 +1,6 @@
 /* The Hue dashboard panel. Built by scripts/build_menu.py from frontend/app and frontend/src; edit those files, not this one. */
-var HOST_ICONS = {"ac":"<path d='M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9'/>","alert":"<path d='M12 4l9 16H3z'/><path d='M12 10v4M12 17v.5'/>","apple":"<g transform='translate(2.4 2.4) scale(.8)' stroke-width='2'><path d='M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'/></g>","apps":"<rect x='4' y='4' width='6.500' height='6.500' rx='1.500'/><rect x='13.500' y='4' width='6.500' height='6.500' rx='1.500'/><rect x='4' y='13.500' width='6.500' height='6.500' rx='1.500'/><rect x='13.500' y='13.500' width='6.500' height='6.500' rx='1.500'/>","axis":"<path d='M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'/>","back":"<path d='M19 12H5M11 6l-6 6 6 6'/>","battery":"<rect x='7' y='6' width='10' height='15' rx='2'/><path d='M10 3h4v3h-4z'/>","bed":"<path d='M3 18V8M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6'/>","bedking":"<path d='M3 19V6M21 19V6M3 14h18M6 14v-3h5v3M13 14v-3h5v3'/>","bedsingle":"<path d='M4 19V7M4 14h16v5M20 14v-2a3 3 0 0 0-3-3H9v5'/>","bell":"<path d='M6 17h12l-1.500-2V11a4.500 4.500 0 0 0-9 0v4z'/><path d='M10 20a2 2 0 0 0 4 0'/>","bright":"<circle cx='12' cy='12' r='4'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'/>","broom":"<path d='M14 4l6 6M12 6l6 6-8 8H4v-6z'/>","cam":"<rect x='3' y='7' width='13' height='10' rx='2'/><path d='M16 11l5-3v8l-5-3'/>","camoff":"<path d='M4 7h11v10H4zM15 11l5-3v8l-5-3M3 3l18 18'/>","cctv":"<path d='M3 8l12-3 2 6-12 3zM17 10l4-1M9 15v4h6'/>","ceiling":"<path d='M12 3v4'/><path d='M4 14l3-7h10l3 7z'/><path d='M9 18v1M12 18v2M15 18v1'/>","chdown":"<path d='M6 9l6 6 6-6'/>","check":"<path d='M5 12l5 5 9-10'/>","chev":"<path d='M6 9l6 6 6-6'/>","chup":"<path d='M6 15l6-6 6 6'/>","clock":"<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>","close":"<path d='M6 6l12 12M18 6L6 18'/>","cog":"<circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/>","down":"<path d='M12 5v14M6 13l6 6 6-6'/>","drag":"<path d='M5 8h14M5 12h14M5 16h14'/>","drop":"<path d='M12 3s6 6 6 10a6 6 0 0 1-12 0c0-4 6-10 6-10z'/>","edit":"<path d='M4 20l4-1 11-11-3-3L5 16z'/><path d='M14 6l3 3'/>","eq":"<path d='M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4'/>","expand":"<path d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/>","eye":"<path d='M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>","eyeoff":"<path d='M3 3l18 18'/><path d='M10.6 6.2A9.5 9.5 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.4 7.9A16.6 16.6 0 0 0 2 12s3.5 6 10 6a9.7 9.7 0 0 0 4-.9'/><path d='M9.9 9.9a3 3 0 0 0 4.2 4.2'/>","fan":"<circle cx='12' cy='12' r='1.8'/><path d='M12 10.2C12 6 14.5 4 17 5.2c-.8 2.6-2.4 4-5 5zM13.8 12c4.2 0 6 2.5 4.8 5-2.6-.8-4-2.4-4.8-5zM12 13.8c0 4.2-2.5 6-5 4.8.8-2.6 2.4-4 5-4.8zM10.2 12c-4.2 0-6-2.5-4.8-5 2.6.8 4 2.4 4.8 5z'/>","filter":"<path d='M4 6h16l-6 7v6l-4-2v-4z'/>","flood":"<path d='M4 6h16v4H4zM8 14l-2 6M12 14v6M16 14l2 6'/>","floor":"<path d='M12 21v-9M9 21h6'/><path d='M7 12l2-8h6l2 8z'/>","home":"<path d='M4 11l8-7 8 7v9H4z'/>","info":"<circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.500v.5'/>","keyboard":"<rect x='2' y='6' width='20' height='12' rx='2'/><path d='M6 10h1M10 10h1M14 10h1M18 10h1M7 14h10'/>","lamp":"<path d='M8 21h8M12 21v-6'/><path d='M7 15h10l-2-9H9z'/>","leave":"<path d='M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10'/>","left":"<path d='M19 12H5M11 6l-6 6 6 6'/>","light":"<path d='M9 18h6M10 21h4'/><path d='M8 14a6 6 0 1 1 8 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z'/>","lights":"<path d='M9 18h6M10 21h4'/><path d='M8 14a6 6 0 1 1 8 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z'/>","lock":"<rect x='5' y='11' width='14' height='9' rx='2'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/>","media":"<rect x='3' y='5' width='18' height='12' rx='2'/><path d='M8 21h8'/>","mic":"<rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/>","minus":"<path d='M5 12h14'/>","moon":"<path d='M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10z'/>","motion":"<circle cx='12' cy='12' r='2'/><path d='M6 12a6 6 0 0 1 12 0M3 12a9 9 0 0 1 18 0'/>","movie":"<rect x='3' y='6' width='18' height='12' rx='2'/><path d='M3 10h18M8 6l-2 4M13 6l-2 4M18 6l-2 4'/>","mute":"<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M17 9l5 6M22 9l-5 6'/>","next":"<path d='M18 5v14M6 5l10 7-10 7z'/>","note":"<path d='M9 18V5l11-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='17' cy='16' r='3'/>","padlock":"<path class='shk' d='M8 11V8a4 4 0 0 1 8 0v3'/><rect x='5' y='11' width='14' height='9' rx='2'/><circle class='key' cx='12' cy='15.500' r='1' fill='currentColor' stroke='none'/>","palette":"<path d='M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2s0-2 1.500-2h2a4 4 0 0 0 4-4c0-5-4-10-9-10z'/><circle cx='8' cy='10' r='1'/><circle cx='12' cy='7' r='1'/><circle cx='16' cy='10' r='1'/>","pause":"<path d='M8 5v14M16 5v14'/>","person":"<circle cx='12' cy='8' r='4'/><path d='M4 20c1-4 4-6 8-6s7 2 8 6'/>","phone":"<path d='M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z'/>","pin":"<circle cx='12' cy='10' r='3'/><path d='M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z'/>","play":"<path d='M7 5l12 7-12 7z'/>","playc":"<circle cx='12' cy='12' r='9'/><path d='M10 8l6 4-6 4z'/>","playpause":"<path d='M4 5l6 7-6 7zM14 5v14M19 5v14'/>","plug":"<rect x='6' y='5' width='12' height='14' rx='3'/><path d='M10 9v2M14 9v2M10 15h4'/>","plus":"<path d='M12 5v14M5 12h14'/>","power":"<path d='M12 3v8'/><path d='M7 6.500a8 8 0 1 0 10 0'/>","powerset":"<path d='M12 3v8'/><path d='M7 6.500a8 8 0 1 0 10 0'/>","prev":"<path d='M6 5v14M18 5L8 12l10 7z'/>","printer":"<rect x='5' y='9' width='14' height='8' rx='2'/><path d='M8 9V4h8v5M8 17v3h8v-3'/>","pulsebars":"<path d='M4 12h.01M8 9v6M12 12h.01M16 6v12M20 12h.01'/>","purifier":"<rect x='5' y='3' width='14' height='18' rx='3'/><circle cx='12' cy='12' r='3'/>","rec":"<circle cx='12' cy='12' r='6'/>","repeat":"<path d='M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4'/>","restart":"<path d='M20 12a8 8 0 1 1-3-6.200M20 4v5h-5'/>","right":"<path d='M5 12h14M13 6l6 6-6 6'/>","rug":"<rect x='3' y='7' width='18' height='10' rx='1'/><path d='M3 10h18M3 14h18'/>","scene":"<circle cx='12' cy='12' r='9'/><circle cx='9' cy='10' r='1.4'/><circle cx='14.5' cy='8.8' r='1.4'/><circle cx='15.5' cy='14.5' r='1.4'/>","sd":"<path d='M7 3h8l4 4v14H7z'/><path d='M10 7v3M13 7v3'/>","search":"<circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/>","sofa":"<path d='M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 12h18v6H3z'/>","sparkle":"<path d='M9 3l1.8 4.7L15.5 9.5l-4.7 1.8L9 16l-1.8-4.7L2.5 9.5l4.7-1.8z'/><path d='M18 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z'/>","speaker":"<rect x='6' y='3' width='12' height='18' rx='3'/><circle cx='12' cy='14' r='3'/><path d='M10 7h4'/>","stop":"<rect x='6' y='6' width='12' height='12' rx='1'/>","strip":"<path d='M3 8h18v8H3z'/><path d='M6 11v2M10 11v2M14 11v2M18 11v2'/>","swap":"<path d='M7 7h12l-3-3M17 17H5l3 3'/>","syncring":"<path d='M17.500 6.500a8 8 0 1 0 2.300 5.500'/><circle cx='12' cy='12' r='3'/>","target":"<circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/>","thermo":"<path d='M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z'/>","trash":"<path d='M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13'/>","tune":"<path d='M4 7h10M18 7h2M4 17h4M12 17h8'/><circle cx='16' cy='7' r='2'/><circle cx='10' cy='17' r='2'/>","tv":"<rect x='3' y='5' width='18' height='12' rx='2'/><path d='M8 21h8'/>","undo":"<path d='M9 14 4 9l5-5'/><path d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/>","up":"<path d='M12 19V5M6 11l6-6 6 6'/>","vac":"<circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/>","voldown":"<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16 9a4 4 0 0 1 0 6'/>","volup":"<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11'/>","walk":"<circle cx='13' cy='5' r='2'/><path d='M12 21l2-7-3-3 2-3 3 3h3M9 14l-2 7'/>","wave1":"<path d='M2 12c2.500-1.500 4.500-1.500 7 0s4.500 1.500 7 0 4.500-1.500 6 0'/>","wave2":"<path d='M2 12c2.500-3 4.500-3 7 0s4.500 3 7 0 4.500-3 6 0'/>","wave3":"<path d='M2 12c2.500-5 4.500-5 7 0s4.500 5 7 0 4.500-5 6 0'/>","wave4":"<path d='M2 12c1.200-8 2.300-8 3.500 0s2.300 8 3.500 0 2.300-8 3.500 0 2.300 8 3.500 0 2.300-8 3.500 0'/>","wrench":"<path d='M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z'/>"};
-var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#232429;--row:#25262a;--row-hi:#2d2e33;--tile:#3a3b3e;--tile-low:#2c2d30;--line:#33343a;--ink:#f4f4f6;--ink2:#a9a9af;--label:#8f8f95;--acc:#2e68f7;--gold1:#fbdb90;--gold2:#d6ab5b;--gold-ink:#2a2116;--f-card:var(--row);--f-raise:var(--row-hi);--f-line:var(--line);--f-line2:#45464d;--ckfg:#fff;--warm:#f6cd72;--r-s:0.625rem;--r-m:0.875rem;--r-l:1.125rem;--r-xl:1.375rem;--r-row:0.75rem;--sp:0.625rem;--sp-s:0.5rem;--sp-l:0.75rem;--sp-head:0.875rem 0.375rem 0.5rem;--fs-xs:0.6875rem;--fs-s:0.8125rem;--fs-m:0.875rem;--fs-l:1rem;--sab:max(var(--safe-area-inset-bottom,0rem),env(safe-area-inset-bottom,0rem));--sat:max(var(--safe-area-inset-top,0rem),env(safe-area-inset-top,0rem));--tabs:3.625rem}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font:0.9375rem/1.35 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}hue-plus-panel{display:block;height:100vh}button{font:inherit;color:inherit}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ic{display:flex;align-items:center;justify-content:center;flex:none}.ic svg{width:1.5rem;height:1.5rem}#hp{position:fixed;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg-warm) 0,var(--bg) 26.25rem)}#hp .view{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--sat) + 0.875rem) 1rem calc(var(--tabs) + var(--sab) + 1.75rem)}#hp .view>.in{max-width:47.5rem;margin:0 auto}#hp nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:var(--bar);padding-bottom:var(--sab)}#hp nav.tabs .in{display:flex;width:100%;max-width:47.5rem}#hp nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.25rem;padding:0.5625rem 0.125rem 0.5rem;background:none;border:0;color:#5d5e66;cursor:pointer;font-size:0.59375rem;letter-spacing:.03em;text-transform:uppercase}#hp nav.tabs button svg{width:1.5625rem;height:1.5625rem}#hp nav.tabs button.on{color:#fff}#hp nav.tabs button:focus-visible{outline:0.125rem solid var(--acc);outline-offset:-0.1875rem;border-radius:0.625rem}.hd{display:flex;flex-direction:column;gap:0.875rem;margin:0 0 0.25rem}.hd .acts{display:flex;align-items:center;gap:0.625rem;justify-content:flex-end;min-height:2rem;order:-1}.hd h1{margin:0;font-size:1.9375rem;font-weight:700;letter-spacing:.01em;line-height:1.1;font-family:\"Avenir Next\",\"Montserrat\",\"Century Gothic\",Futura,\"Segoe UI\",system-ui,sans-serif}.top{display:flex;justify-content:flex-end;gap:0.625rem;min-height:1.875rem;margin-bottom:0.625rem}.lb{font-size:0.625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--label);margin:1.625rem 0.25rem 0.625rem}.empty{color:var(--ink2);text-align:center;padding:2.25rem 0.75rem;font-size:var(--fs-l)}.rbt{width:1.875rem;height:1.875rem;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}.rbt svg{width:1.0625rem;height:1.0625rem}.rbt.dk{background:var(--tile)}.rbt:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.tg{width:3.25rem;height:1.875rem;border-radius:0.9375rem;flex:none;background:#56575c;position:relative;cursor:pointer;border:0;padding:0;transition:background .2s}.tg i{position:absolute;left:0.1875rem;top:0.1875rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.1875rem rgba(0,0,0,.4);transition:transform .2s}.tg.on{background:var(--acc)}.tg.on i{transform:translateX(1.375rem)}.tg:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.sl{position:relative;height:1.125rem;touch-action:pan-y;cursor:pointer;display:flex;align-items:center}.sl:before{content:\"\";position:absolute;left:0;right:0;height:0.5rem;border-radius:0.25rem;background:rgba(255,255,255,.16)}.sl .kn{position:absolute;top:0;width:1.125rem;height:1.125rem;margin-left:-0.5625rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.25rem rgba(0,0,0,.45);left:0}.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(19.375rem,1fr));gap:0.75rem}.room{position:relative;background:var(--tile);border-radius:0.875rem;padding:1rem 1rem 0.875rem;display:flex;flex-direction:column;gap:0.875rem;cursor:pointer;min-height:5.75rem;transition:background .25s;color:#fff}.room .rh{display:flex;align-items:center;gap:1.375rem}.room .rh .ic svg{width:1.75rem;height:1.75rem}.room .rn{flex:1;min-width:0;font-size:0.84375rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.room:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.on-gold{color:var(--gold-ink)}.on-gold .tg{background:rgba(70,52,12,.38)}.on-gold .tg.on{background:rgba(70,52,12,.38)}.on-gold .sl:before{background:rgba(70,52,12,.22)}.rhead{padding:calc(var(--sat) + 0.625rem) 1rem 1rem;border-radius:0 0 1.375rem 1.375rem;background:linear-gradient(180deg,var(--tile) 0,var(--tile-low) 100%);color:#fff;transition:background .25s}.rhead.on-gold{box-shadow:0 0.5rem 1.5rem rgba(0,0,0,.35)}.rhead .rr{display:flex;align-items:center;gap:0.625rem}.rhead .rr .nm{flex:1;min-width:0;font-size:1.0625rem;font-weight:500;margin-left:0.375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rhead .rr .tg{margin-left:0.25rem}.rhead .sl{margin-top:1.25rem}.rhead.on-gold .rbt{background:rgba(255,255,255,.34);color:#fff}.rbody{padding:0.25rem 1rem calc(var(--sab) + 2.5rem);max-width:47.5rem;margin:0 auto}.ltiles{display:flex;gap:0.75rem;overflow-x:auto;padding:0 0 0.375rem;margin:0 -1rem;padding-left:1rem;padding-right:1rem;scrollbar-width:none}.ltiles::-webkit-scrollbar{display:none}.ltile{position:relative;flex:none;width:6.375rem;height:9.875rem;border-radius:0.75rem;background:var(--tile);color:#fff;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:background .25s}.ltile .up{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;padding:0.5rem 0.375rem 0.25rem;min-height:0}.ltile .up .ic svg{width:1.75rem;height:1.75rem}.ltile .up b{font-size:0.75rem;font-weight:500;line-height:1.2;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ltile .dn{height:3.25rem;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.14)}.ltile.gone{opacity:.5}.ltile:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.ctiles{display:flex;flex-wrap:wrap;gap:0.75rem}.ctile{width:calc(50% - 0.375rem);max-width:9.375rem;min-height:6.5rem;border-radius:var(--r-m);background:var(--tile);padding:0.75rem 0.75rem 0.75rem;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff}.ctile .ic{justify-content:flex-start}.ctile .ic svg{width:1.625rem;height:1.625rem}.ctile b{display:block;font-size:0.875rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctile i{display:block;font-style:normal;font-size:0.8125rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctile:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.addgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;padding:0.375rem 1rem 1.5rem}.addgrid .atile{aspect-ratio:1.5;border-radius:var(--r-m);background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;cursor:pointer;font-size:0.875rem;font-weight:500;color:#fff}.atile .ci{width:3rem;height:3rem;border-radius:50%;background:#101114;display:flex;align-items:center;justify-content:center}.atile .ci svg{width:1.5rem;height:1.5rem}.atile:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.lightframe{position:fixed;left:0;right:0;bottom:0;top:0;z-index:55;border:0;width:100%;background:transparent;visibility:hidden;pointer-events:none}.lightframe.show{visibility:visible;pointer-events:auto}.pg{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);transform:translateX(100%);transition:transform .42s cubic-bezier(.2,.9,.25,1),box-shadow .42s,opacity .25s}.pg.in{transform:none}.pg.under{transform:translateX(-26%)}.pg .pbar{display:flex;align-items:center;gap:0.875rem;background:var(--head);padding:calc(var(--sat) + 0.625rem) 1rem 0.75rem;flex:none}.pg .pbar .rbt{background:var(--tile);width:2rem;height:2rem}.pg .pbar .rbt svg{width:1.0625rem;height:1.0625rem;stroke-width:2.2}.pg .pbar .ttl{flex:1;min-width:0;font-size:0.71875rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pg .pbar .ttl .ic{display:none}.pg .pbar .act{border:0;background:var(--tile);color:#fff;border-radius:1rem;padding:0.5rem 0.875rem;font-size:0.625rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;cursor:pointer}.pg .pbar .act:disabled{opacity:.5;cursor:default}.pg .pbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 0 calc(var(--sab) + 2rem)}.pg .pbody>*{max-width:47.5rem;margin-left:auto;margin-right:auto}.pg.bare .pbar{background:transparent}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.pill{position:relative;display:flex;align-items:center;gap:0.875rem;min-height:3.875rem;padding:0.625rem 1.125rem;background:var(--row);cursor:pointer;overflow:hidden}.pill+.pill{border-top:0.0625rem solid var(--line)}.pill.static{cursor:default}.pill .tx{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;z-index:1}.pill .nm{font-size:0.875rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill .sb{font-size:0.6875rem;color:var(--ink2);margin-top:0.125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill .vl{font-size:0.75rem;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;position:relative;z-index:1}.pill>.ic{position:relative;z-index:1;width:2.5rem;height:2.5rem;border-radius:50%;background:#101114;color:#fff}.pill>.ic svg{width:1.3125rem;height:1.3125rem}.pill.on>.ic{background:var(--gold1);color:var(--gold-ink)}.pill .ck{width:1.375rem;height:1.375rem;flex:none;color:var(--acc);opacity:0;display:flex}.pill .ck svg{width:1.375rem;height:1.375rem;stroke-width:2.4}.pill.checked .ck{opacity:1}.pill:focus-visible{outline:0.125rem solid var(--acc);outline-offset:-0.125rem}.pill.slide{touch-action:pan-y;flex-wrap:wrap;padding-bottom:1.25rem;row-gap:0.375rem}.pill.slide .tx{flex:1}.pill.slide .trk{order:9;flex:0 0 100%;position:relative;height:1.125rem}.pill.slide .trk:before{content:\"\";position:absolute;left:0;right:0;top:0.375rem;height:0.375rem;border-radius:0.1875rem;background:rgba(255,255,255,.16)}.pill.slide .fill{position:absolute;left:0;top:0.375rem;height:0.375rem;width:0;border-radius:0.1875rem;background:rgba(255,255,255,.55)}.pill.slide .kn{position:absolute;top:0;left:0;width:1.125rem;height:1.125rem;margin-left:-0.5625rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.25rem rgba(0,0,0,.45)}.sep{display:flex;align-items:center;gap:0.5rem;font-size:0.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--label);margin:1.625rem 1.125rem 0.625rem}.sep svg{display:none}.hint{font-size:var(--fs-s);color:var(--ink2);margin:0.625rem 1.125rem}.notec.pane.dim{font-size:var(--fs-m);color:var(--ink2);line-height:1.45;padding:0.875rem 1.125rem}.sqw.pane{background:var(--row);padding:0.25rem 1.125rem}.sq{width:100%;min-height:3.25rem;background:none;border:0;color:var(--ink);font:inherit;font-size:var(--fs-l);outline:none}.gridl{display:grid;gap:var(--sp);padding:0 1rem}.gridl.g2{grid-template-columns:1fr 1fr}.chev{display:flex}.pane{position:relative}.scrim{position:fixed;inset:0;opacity:0;transition:opacity .25s;z-index:80;background:rgba(0,0,0,.6)}.scrim.in{opacity:1}.dlg{position:fixed;left:0.5rem;right:0.5rem;bottom:calc(var(--sab) + 0.5rem);z-index:90;max-width:32.5rem;margin:0 auto;border-radius:var(--r-xl);padding:1.375rem;text-align:center;background:var(--head);box-shadow:0 1.25rem 3.125rem rgba(0,0,0,.5)}.dlg,.asheet{transform:translateY(calc(100% + 1.5rem));transition:transform .32s cubic-bezier(.2,.8,.2,1)}.dlg.in,.asheet.in{transform:none}@media(prefers-reduced-motion:reduce){.dlg,.asheet{transition:none}}.dlg p{margin:0 0 1.25rem;font-size:var(--fs-l);line-height:1.4}.dlg .rrow{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp)}.rbtn{min-height:2.875rem;display:flex;align-items:center;justify-content:center;border-radius:62.4375rem;background:var(--tile);cursor:pointer;font-weight:600;user-select:none}.rbtn.go{background:var(--acc);color:#fff}.toast{position:fixed;left:50%;bottom:calc(var(--tabs) + var(--sab) + 1.125rem);transform:translate(-50%,0.625rem);padding:0.6875rem 1.125rem;border-radius:62.4375rem;font-size:var(--fs-m);z-index:95;opacity:0;transition:opacity .25s,transform .25s;background:var(--tile);max-width:90vw;text-align:center}.toast.in{opacity:1;transform:translate(-50%,0)}.hm{padding:0 0 1.5rem}.hm .hm-bigi{width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.hm .hm-bigi svg{width:2.125rem;height:2.125rem}.hm .hm-title{padding:1.125rem 1.125rem 0.5rem}.hm .hm-tt{min-width:0;display:block;margin-top:0.375rem}.hm .hm-tt b{display:block;font-size:1.625rem;font-weight:700;line-height:1.1;overflow-wrap:anywhere}.hm .hm-tt i{display:block;font-style:normal;font-size:var(--fs-m);color:var(--ink2);margin-top:0.375rem}.hm .hm-label{font-size:0.46875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--label);padding:1.5rem 1rem 0.625rem}.hm .hm-group{background:var(--row);margin:0;border:0;border-radius:0}.hm .hm-row{position:relative;display:flex;align-items:center;gap:1rem;min-height:4.125rem;padding:0.625rem 1rem;transition:background .2s}.hm .hm-row+.hm-row:before{content:\"\";position:absolute;left:1rem;right:0;top:0;height:0.0625rem;background:var(--line)}.hm .hm-row+.hm-row:has(>.hm-i):before{left:4.125rem}.hm .hm-row.tap{cursor:pointer;user-select:none}.hm .hm-row.tap:active{background:var(--row-hi)}.hm .hm-row:focus-visible{outline:0.125rem solid var(--acc);outline-offset:-0.125rem}.hm .hm-i{width:2.125rem;height:2.125rem;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.hm .hm-i svg,.hm .hm-c svg,.hm .hm-ck svg,.hm .hm-ni svg,.hm .hm-ti svg,.hm .hm-gear svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hm .hm-i svg{width:1.5rem;height:1.5rem}.hm .hm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:0.125rem}.hm .hm-n{font-size:0.6875rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hm .hm-s{font-size:0.575rem;color:var(--ink2);overflow-wrap:anywhere}.hm .hm-v{font-size:0.6rem;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}.hm .hm-c{width:1rem;height:1rem;flex:none;color:var(--ink2);display:flex;align-items:center}.hm .hm-row:has(.hm-v:not(:empty)) .hm-c{display:none}.hm .hm-c svg{width:0.9375rem;height:0.9375rem;transform:rotate(-90deg)}.hm .hm-row.stack{min-height:3.625rem}.hm .hm-row.good .hm-s{color:#6dd58c}.hm .hm-row.danger .hm-n{color:#ff6b62}.hm .hm-ck{width:1.375rem;height:1.375rem;flex:none;color:var(--acc);opacity:0;transition:opacity .2s}.hm .hm-ck svg{width:1.375rem;height:1.375rem;stroke-width:2.4}.hm .hm-row.checked .hm-ck,.hm .hm-row.good .hm-ck{opacity:1}.hm .hm-row.good .hm-ck{color:#6dd58c}.hm .hm-sw{width:2.9375rem;height:1.8125rem;border-radius:0.9375rem;flex:none;background:#56575c;position:relative;transition:background .2s}.hm .hm-sw i{position:absolute;left:0.125rem;top:0.125rem;width:1.5625rem;height:1.5625rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.1875rem rgba(0,0,0,.4);transition:transform .2s}.hm .hm-row.on .hm-sw{background:var(--acc)}.hm .hm-row.on .hm-sw i{transform:translateX(1.125rem)}.hm .hm-group.card{margin:0 1rem;border-radius:0.875rem;overflow:hidden}.pg.wizpg .hm .hm-tt b{font-size:1.25rem;line-height:1.2}.hm .hm-row.blueic .hm-i{width:1.875rem;height:1.875rem;margin:0 0.125rem;border-radius:50%;background:var(--acc)}.hm .hm-row.blueic .hm-i svg{width:1.125rem;height:1.125rem}.hm .hm-note{display:flex;align-items:flex-start;gap:0.75rem;padding:0.875rem 1rem;margin:1rem 1rem;border-radius:var(--r-row);font-size:var(--fs-m);line-height:1.4;color:var(--ink2);background:rgba(46,104,247,.1);border:0.0625rem solid rgba(46,104,247,.4)}.hm .hm-ni{width:1.25rem;height:1.25rem;flex:none;color:var(--acc);margin-top:0.0625rem}.hm .hm-ni svg{width:1.25rem;height:1.25rem}.hm .hm-actions{display:flex;flex-direction:column;align-items:center;gap:0.75rem;padding:1.625rem 0 0.375rem}.hm .hm-btn{min-width:7.5rem;padding:0.625rem 1.625rem;border-radius:62.4375rem;border:0.0625rem solid transparent;font:inherit;font-size:var(--fs-m);font-weight:600;cursor:pointer;color:#fff;transition:transform .1s,filter .2s}.hm .hm-btn:active{transform:scale(.97)}.hm .hm-btn:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.hm .hm-btn.primary{background:var(--acc)}.hm .hm-btn.ghost{background:var(--tile)}.hm .hm-btn.danger{background:transparent;color:#ff6b62;border:0.09375rem solid #e5484d}.hm .hm-chips{display:flex;gap:0.5rem;margin:0 1rem 0.625rem}.hm .hm-chip{flex:1;padding:0.625rem 0;border-radius:62.4375rem;border:0;background:var(--tile);color:#fff;font:inherit;font-size:var(--fs-m);font-weight:600;cursor:pointer;transition:background .2s}.hm .hm-chip.on{background:var(--acc)}.hm .hm-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;padding:0 1rem}.hm .hm-tile{position:relative;min-height:7.25rem;padding:0.875rem;border-radius:var(--r-m);display:flex;flex-direction:column;justify-content:flex-end;gap:0.125rem;background:var(--tile);cursor:pointer;user-select:none;transition:background .2s}.hm .hm-tile b{font-size:var(--fs-l);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hm .hm-tile i{font-style:normal;font-size:var(--fs-s);color:var(--ink2)}.hm .hm-ti{position:absolute;left:0.875rem;top:0.875rem;width:1.875rem;height:1.875rem}.hm .hm-ti svg{width:1.75rem;height:1.75rem}.hm .hm-tile.on{background:linear-gradient(180deg,var(--gold1),var(--gold2));color:var(--gold-ink)}.hm .hm-tile.on i{color:rgba(42,33,22,.7)}.hm .hm-gear{position:absolute;right:0.625rem;top:0.625rem;width:2.125rem;height:2.125rem;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}.hm .hm-gear svg{width:1.125rem;height:1.125rem}.hm .hm-time{flex:1;min-height:2.75rem;padding:0.5rem 0.75rem;border-radius:var(--r-row);border:0;background:var(--tile);color:#fff;font:inherit;font-size:var(--fs-l);font-variant-numeric:tabular-nums}.hm .hm-time:focus-visible{outline:0.125rem solid var(--acc);outline-offset:0.0625rem}.bar{position:relative;height:2.5rem;border-radius:1.25rem;background:var(--tile);overflow:hidden;touch-action:pan-y;cursor:pointer}.bar .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--gold1),var(--gold2));border-radius:inherit;transition:width .12s}.bar .vl{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:var(--fs-s);font-weight:600;color:#fff;text-shadow:0 0 0.1875rem rgba(0,0,0,.6);pointer-events:none}.bar.off .fill{width:0!important}.asheet{position:fixed;left:0.5rem;right:0.5rem;bottom:calc(var(--sab) + 0.5rem);z-index:90;max-width:32.5rem;margin:0 auto;background:var(--head);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 1.25rem 3.125rem rgba(0,0,0,.5)}.arow{display:block;width:100%;min-height:3.5rem;border:0;background:none;color:#fff;font-size:1.0625rem;cursor:pointer;border-top:0.0625rem solid var(--line)}.arow:first-child{border-top:0}.arow.danger{color:#ff6b62}.arow.cancel{font-weight:600}.pg.roompg .pbar{display:none}.pg.roompg .pbody{padding:0 0 calc(var(--sab) + 1.5rem)}.pg.roompg .pbody>*{max-width:none}.pg.roompg .rhead{position:sticky;top:0;z-index:5}.pg.roompg .rbody{max-width:47.5rem}#hp .view .hm .hm-group{margin-left:-1rem;margin-right:-1rem}#hp .view .hm .hm-label{padding-left:1.25rem}.room.on-gold,.rhead.on-gold{color:#fff;text-shadow:0 0.0625rem 0.125rem rgba(60,45,15,.35)}.rhead.on-gold .sl:before{background:rgba(70,52,12,.25)}.ltile.on-gold .dn{background:rgba(70,52,12,.16)}.gridl .pill{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0.75rem;min-height:7.375rem;padding:0.875rem;background:var(--tile);border-radius:var(--r-m)}.gridl .pill+.pill{border-top:0}.gridl .pill .nm,.gridl .pill .sb{white-space:normal;overflow:visible}.gridl .pill .tx{flex:none}.frows{display:grid;grid-template-columns:repeat(var(--cols,3),6.375rem);grid-auto-rows:6.375rem;column-gap:0.75rem;row-gap:1.25rem;overflow-x:auto;margin:0 -1rem;padding:0 1rem 0.375rem;scrollbar-width:none}.frows::-webkit-scrollbar{display:none}.ftile{position:relative;border-radius:0.75rem;background:var(--tile);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0.375rem 0.6875rem;cursor:pointer;overflow:hidden;transition:background .3s,transform .12s}.ftile:active{transform:scale(.96)}.ftile.lit{background:linear-gradient(180deg,var(--gold1),var(--gold2));color:var(--gold-ink)}.ftile .dots{position:absolute;left:0;right:0;top:0.75rem;display:flex;flex-wrap:wrap;justify-content:center;gap:0.4375rem 0.375rem;padding:0 0.5rem}.ftile .dots .disc{width:1.375rem;height:1.375rem}.ftile b{font-size:0.75rem;font-weight:500;line-height:1.2;text-align:center}.disc{display:block;width:100%;height:100%;border-radius:50%;background:#f9d27a;box-shadow:inset 0 0 0 0.0625rem rgba(255,255,255,.12)}.ftile:focus-visible,.sitem:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.fscrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background-color .17s,backdrop-filter .17s,-webkit-backdrop-filter .17s}.fscrim.in{background:rgba(0,0,0,.45);backdrop-filter:blur(0.625rem);-webkit-backdrop-filter:blur(0.625rem)}.fwrap{position:fixed;inset:0;z-index:75;display:flex;align-items:center;justify-content:center;pointer-events:none}.fcard{position:relative;pointer-events:auto;width:min(32.5rem,calc(100% - 2.125rem));max-height:80vh;overflow:auto;background:#26272b;border-radius:1.125rem;padding:1.25rem 1.0625rem 1.25rem;box-shadow:0 1.5rem 3.75rem rgba(0,0,0,.55);opacity:0}.fcard .ft{font-size:0.84375rem;font-weight:500;margin:0.125rem 0.1875rem 1.125rem}.fg{display:flex;flex-wrap:wrap;gap:0.625rem 0.8125rem}.sitem{width:6.375rem;flex:none;border-radius:0.6875rem;background:var(--tile);height:7.0625rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;padding:0.375rem;cursor:pointer;color:#fff;transition:background .25s,transform .12s,translate .32s cubic-bezier(.2,.8,.2,1)}.sitem:active{transform:scale(.96)}.sitem .dc{position:relative;width:3.125rem;height:3.125rem;filter:drop-shadow(0 0.1875rem 0.3125rem rgba(0,0,0,.35))}.sitem .stop{position:absolute;inset:0;display:none;align-items:center;justify-content:center}.sitem .stop i{width:1.125rem;height:1.125rem;border-radius:0.1875rem;background:#fff}.sitem.moving{background:var(--acc)}.sitem.moving .disc{opacity:0}.sitem.moving .stop{display:flex}.sitem.on:not(.moving){background:linear-gradient(180deg,var(--gold1),var(--gold2));color:var(--gold-ink)}.sitem b{font-size:0.71875rem;font-weight:500;line-height:1.2;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.sside{position:absolute;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:0.625rem;width:2.125rem;opacity:0;pointer-events:none;transition:left .32s cubic-bezier(.2,.8,.2,1),top .32s cubic-bezier(.2,.8,.2,1),opacity .24s}.sside.on{opacity:1;pointer-events:auto}.fg .sitem{position:relative;z-index:1}.sside .rbt{background:var(--tile)}.pg .pbar .lbar{display:none}.pg.lightpg{background:transparent}.pg.lightpg .pbar{background:transparent}.pg.lightpg .pbar>*:not(.lbar){display:none!important}.pg.lightpg .lbar{display:flex;flex:1;gap:0.625rem;align-items:center}.pg.lightpg .lbar .act{background:var(--tile)}.pg.lightpg .lbar .act.done{margin-left:auto}.pg.scenepg{background:var(--bg)}.pg.scenepg .pbar{background:linear-gradient(180deg,var(--sc1),var(--sc2))}.schead{display:flex;align-items:flex-end;gap:0.875rem;padding:0.75rem 1.125rem 1.125rem;background:linear-gradient(180deg,var(--sc2),var(--bg) 140%)}.schead .big{width:3rem;height:3rem;flex:none;align-self:flex-start;position:absolute;display:none}.schead .nm{flex:1;font-size:1.875rem;font-weight:700;line-height:1.1;overflow-wrap:anywhere}.schead .rbt{background:var(--tile);width:2.125rem;height:2.125rem}#hp[data-tab=automations]{background:linear-gradient(180deg,#0f1c46 0,var(--bg) 21.25rem)}.rbt.blue{background:var(--acc);width:2.25rem;height:2.25rem}.rbt.blue svg{width:1.25rem;height:1.25rem}.agroup{margin-top:1rem}.ahead{display:flex;align-items:center;gap:1rem;padding:0.375rem 0.125rem 0.625rem}.ahead .ic svg{width:1.875rem;height:1.875rem}.ahead b{flex:1;font-size:0.8125rem;font-weight:500}.ahead i{font-style:normal;color:var(--ink2);font-size:0.6875rem}.ahead .fold{background:var(--tile);width:2.125rem;height:2.125rem}.ahead .fold svg{transition:transform .2s;transform:rotate(180deg)}.agroup.folded .fold svg{transform:none}.agroup.folded .acards{display:none}.acards{display:flex;flex-direction:column;gap:0.625rem}.acard{display:flex;align-items:center;gap:0.75rem;background:rgba(255,255,255,.085);border-radius:var(--r-m);padding:0.875rem 1rem;cursor:pointer;transition:background .2s,transform .12s}.acard:active{transform:scale(.985)}.acard .tx{flex:1;min-width:0}.acard b{display:block;font-size:0.78125rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acard i{display:block;font-style:normal;font-size:0.65625rem;color:var(--ink2);margin-top:0.125rem}.acard:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.room,.ltile,.rhead{transition:background-color .35s}.room:active,.ltile:active,.ctile:active,.atile:active{transform:scale(.97)}.room,.ltile,.ctile,.atile{transition:transform .12s,filter .3s}.room::before,.ltile::before,.rhead::before{content:\"\";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;background:linear-gradient(180deg,var(--gold1,#fbdb90),var(--gold2,#d6ab5b));opacity:0;transition:opacity .4s;pointer-events:none}.room.on-gold::before,.ltile.on-gold::before,.rhead.on-gold::before{opacity:1}.room>*,.ltile>*,.rhead>*{position:relative}.rhead{position:relative}.tg,.tg i{transition:background .25s,transform .25s cubic-bezier(.3,.9,.3,1)}.sl .kn{transition:left .25s cubic-bezier(.3,.9,.3,1)}.view>.in{animation:hpin .28s cubic-bezier(.2,.8,.2,1)}@keyframes hpin{from{opacity:0;transform:translateY(0.5rem)}to{opacity:1;transform:none}}.pg .pbody>*{animation:hpin .3s cubic-bezier(.2,.8,.2,1) backwards}.pg .pbody>*:nth-child(2){animation-delay:.03s}.pg .pbody>*:nth-child(3){animation-delay:.06s}.pg .pbody>*:nth-child(4){animation-delay:.09s}@media(prefers-reduced-motion:reduce){.view>.in,.pg .pbody>*{animation:none}}.pg.roompg{z-index:25}.pg.roompg .pbody{padding-bottom:calc(var(--tabs) + var(--sab) + 1.5rem)}#hp nav.tabs{background:linear-gradient(180deg,#17181c,#101115)}#hp nav.tabs button svg{width:1.6875rem;height:1.6875rem}#hp nav.tabs button[data-tab=home] svg,#hp nav.tabs button[data-tab=automations] svg{fill:currentColor;stroke:none}#hp nav.tabs button[data-tab=sync] svg,#hp nav.tabs button[data-tab=settings] svg{stroke-width:2.3}.pg.modalpg .back{display:none!important}.pg.modalpg .x{display:flex!important}.pg .pbar .act.ok:disabled{opacity:.45}.schead{flex-wrap:wrap}.schead .big{display:block!important;position:static!important;width:3.125rem;height:3.125rem;flex:none;margin-bottom:0.25rem;order:-1;flex-basis:100%;background:none}.schead .big .disc{width:2.875rem;height:2.875rem}.ctile .ic svg{width:1.625rem;height:1.625rem}.room.on-gold,.ltile.on-gold,.ftile.lit{color:var(--gold-ink);text-shadow:none}.rhead.on-gold{color:#fff;text-shadow:0 0.0625rem 0.125rem rgba(60,45,15,.35)}.pg.modalpg{top:4.125rem;border-radius:1.125rem 1.125rem 0 0;box-shadow:0 0 0 100vmax rgba(0,0,0,0);transform:translateY(calc(100% + 4.125rem));opacity:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.pg.modalpg.in{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}.pg.modalpg .pbar{border-radius:1.125rem 1.125rem 0 0;padding-top:0.875rem}.pg.modalpg.shortpg{top:auto;bottom:0}.pg.modalpg .pbody{overflow-x:hidden}.pg.lightpg{transform:none;opacity:1;transition:none}.swhead{padding:0.875rem 1.125rem 1.125rem;background:var(--bg)}.swhead .ic{display:block;margin-bottom:0.75rem}.swhead .ic svg{width:1.875rem;height:1.875rem;stroke-width:1.9}.swhead .nm{font-size:1.6875rem;font-weight:700;line-height:1.1;overflow-wrap:anywhere;font-family:\"Avenir Next\",\"Montserrat\",\"Century Gothic\",Futura,\"Segoe UI\",system-ui,sans-serif}.btiles{display:flex;gap:0.75rem;overflow-x:auto;padding:1.125rem 1rem;scrollbar-width:none;background:#17181b}.btiles::-webkit-scrollbar{display:none}.btile{flex:none;width:6.375rem;height:7.5rem;border-radius:0.75rem;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .2s}.btile:active{transform:scale(.96)}.btile.sel{box-shadow:0 0 0 0.15625rem var(--acc)}.btile .ic svg{width:1.5rem;height:1.5rem}.btile b{font-size:0.75rem;font-weight:500;text-align:center;padding:0 0.375rem}.selroom{display:flex;flex-direction:column;gap:0.875rem;margin:0 1rem 0.5rem;width:9.625rem;padding:0.875rem;border-radius:0.75rem;background:var(--tile)}.selroom .ic svg{width:1.625rem;height:1.625rem}.selroom b{display:block;font-size:0.75rem;font-weight:600}.selroom i{display:block;font-style:normal;font-size:0.6875rem;color:var(--ink2)}.hm-row .rend{flex:none;display:flex;align-items:center;justify-content:center;width:2.625rem;height:2.625rem;border-radius:50%;margin-left:0.375rem}.hm-row .rend .disc{width:2.625rem;height:2.625rem}.hm-row .rend.ico{background:#0e0f12;color:#fff}.hm-row .rend.ico svg{width:1.375rem;height:1.375rem}.pintro{padding:1.25rem 1.125rem 0.375rem;font-size:0.8125rem;line-height:1.5;color:var(--ink2)}.pintro b{color:#fff;font-weight:600}.pgrid{display:flex;flex-wrap:wrap;gap:0.625rem 0.75rem;padding:0 1rem}.pgrid .sitem{width:calc(25% - 0.5625rem);min-width:4.75rem;height:6.125rem}.pgrid .sitem .dc{width:2.875rem;height:2.875rem}.disc.dark{display:flex;align-items:center;justify-content:center;background:#0e0f12;color:#fff}.disc.dark svg{width:1.375rem;height:1.375rem}.hm .hm-row.nochev .hm-c{display:none}@supports (corner-shape:squircle){.room,.ltile,.ftile,.sitem,.btile,.ctile,.acard,.selroom,.atile,.rhead,.fcard,.dlg,.asheet,.pg.modalpg,.pg.modalpg .pbar,.hm .hm-tile,.hm .hm-note{corner-shape:squircle}.room{border-radius:1.375rem}.ltile,.ftile,.btile,.ctile,.selroom,.atile{border-radius:1.125rem}.sitem{border-radius:1rem}.acard{border-radius:1.25rem}.rhead{border-radius:0 0 2.125rem 2.125rem}.fcard{border-radius:1.75rem}.pg.modalpg,.pg.modalpg .pbar{border-radius:1.625rem 1.625rem 0 0}}.hm .hm-chips{margin:0.875rem 1rem}.hm .hm-note{margin:0.875rem 1rem}.hm .hm-actions{padding:1.5rem 1rem 0.375rem}.pintro{padding:1rem 1.125rem 0.5rem}.pintro.small{padding:0.625rem 1.125rem 0.25rem;font-size:0.75rem;color:var(--ink2)}.lbrow{display:flex;align-items:center;justify-content:space-between;padding-right:1rem}.lbrow .hm-label{flex:1}.hm-group.cyc .hm-row{touch-action:pan-y}.lifting{position:relative;z-index:60;box-shadow:0 0.625rem 1.75rem rgba(0,0,0,.45);filter:brightness(1.22);transition:none!important}.frows .ftile,.fg .sitem,.hm-group.cyc .hm-row{user-select:none;-webkit-user-select:none}.sitem.mergeable{box-shadow:0 0 0 0.1875rem #fff;transform:scale(1.04)}.fcard .fedit{position:absolute;right:0.875rem;top:0.875rem;background:var(--tile)}.dlg .pin{margin:0 0 1.125rem;background:var(--tile);border-radius:0.75rem;padding:0 0.875rem;text-align:left}.pg.wizpg .pbar{background:linear-gradient(180deg,#0e1b46 0,#15234f 60%,#1a2147 100%);padding-bottom:2.375rem}.pg.wizpg .pbar .ttl{visibility:hidden}.pg.wizpg .pbar .rbt{background:rgba(255,255,255,.16)}.pg.wizpg .pbody{position:relative;margin-top:-1.5rem;border-radius:1.5rem 1.5rem 0 0;background:var(--bg);padding:0.5rem 0 calc(var(--sab) + 6rem);overflow-y:auto}.pg.wizpg .hm-bigi{display:none}.pg.wizpg .hm .hm-tt b,.pg.wizpg .hm-tt b{font-size:1.3125rem;font-weight:600;line-height:1.25}.pg.wizpg .hm-tt i{font-size:0.78125rem;line-height:1.45}.pg.wizpg .hm-actions{position:fixed;left:0;right:0;bottom:0;z-index:5;flex-direction:row;justify-content:center;padding:0.875rem 1rem calc(var(--sab) + 0.875rem);background:var(--bg);border-top:0.0625rem solid var(--line);margin:0}.pg.wizpg .hm-btn{min-width:5.5rem;padding:0.5625rem 1.5rem;font-size:0.78125rem}.pg.wizpg .hm-btn.primary{background:var(--acc)}@supports (corner-shape:squircle){.pg.wizpg .pbody{corner-shape:squircle;border-radius:1.875rem 1.875rem 0 0}}.pg.plusbar .pbar .lbar{display:flex;margin-left:auto}.pg .pbar .lbar .rbt.blue{background:var(--acc)}.wheels{position:relative;display:flex;justify-content:center;gap:0;padding:0.375rem 1rem 0.625rem;background:var(--row)}.wheels .band{position:absolute;left:1rem;right:1rem;top:50%;height:2.25rem;margin-top:-0.75rem;border-radius:0.625rem;background:var(--tile);opacity:.55;pointer-events:none}.wheel{position:relative;flex:1;height:11.25rem;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;text-align:center}.wheel::-webkit-scrollbar{display:none}.wheel .pad{height:4.5rem}.wheel .wv{height:2.25rem;line-height:2.25rem;scroll-snap-align:center;font-size:1.0625rem;font-variant-numeric:tabular-nums}.pgrid .ptile{width:calc(50% - 0.375rem);height:6rem;border-radius:1rem;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.625rem;cursor:pointer;font-size:0.8125rem}.pgrid .ptile .ic{width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;color:#1b1c20;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.125rem}.ptile.sm{position:relative;flex:none;width:5.75rem;height:7rem;border-radius:0.875rem;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;color:#fff;font-size:0.75rem;font-weight:500;text-align:center;cursor:pointer}.ptile.sm .ic svg{width:1.5rem;height:1.5rem}.ptile.sm b{font-weight:500;padding:0 0.375rem}.ptile.sm.sel{box-shadow:0 0 0 0.15625rem var(--acc)}.ptile .minus{position:absolute;left:50%;bottom:0.625rem;transform:translateX(-50%);width:1.5rem;height:1.5rem;border-radius:50%;border:0;background:#d8353b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.ptile .minus svg{width:0.875rem;height:0.875rem;stroke-width:3}.ptile.sm:has(.minus){padding-bottom:2.25rem}.pfield{padding:0.25rem 1rem 0.5rem}.pfield input{width:100%;box-sizing:border-box}.swhead.named{display:flex;flex-wrap:wrap;align-items:center;gap:0 0.75rem}.swhead.named .ic{flex:0 0 100%}.swhead.named .nm{flex:1;min-width:0}.ltiles.areal{margin:0;padding:0 1rem 0.375rem}.wheel{-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}#hp[data-tab=sync]{background:linear-gradient(180deg,var(--sy1,#6b4a2b) 0,var(--sy2,#2a1d12) 100%)}#hp[data-tab=sync] .view{padding:0}#hp[data-tab=sync] .view>.in{max-width:none}.spp{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(var(--sat) + 0.875rem) 1rem calc(var(--tabs) + var(--sab) + 0.875rem)}.sytop{display:flex;align-items:center;gap:0.5rem;font-size:1.375rem;font-weight:700;letter-spacing:-.02em;margin:1.875rem 0 0}.sytop .mark svg{width:1.75rem;height:1.75rem;display:block}.syart{width:14.5625rem;height:14.5625rem;margin:4.5rem 0 0;background:#00000040;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0.75rem 2.5rem rgba(0,0,0,.35)}.syart img{width:100%;height:100%;object-fit:cover;display:block}.syart svg{width:3.75rem;height:3.75rem;stroke:#fff8;fill:none;stroke-width:1.6}.syart.has-art svg{display:none}.syplay{margin:1.375rem 0 0;font-size:0.65625rem;letter-spacing:.2em;text-transform:uppercase;color:#ffffffcc;text-align:center;min-height:0.875rem}.sytitle{margin:0.625rem 0 0;font-size:1.1875rem;font-weight:600;text-align:center}.sysub{margin:0.375rem 0 0;font-size:0.9375rem;color:#ffffffb0;text-align:center;min-height:1.25rem}.syset{display:flex;gap:0.875rem;width:100%;max-width:25rem;margin:auto 0 0;padding-top:1.75rem}.sycol{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.625rem}.sycap{font-size:0.625rem;letter-spacing:.2em;text-transform:uppercase;color:#ffffffb8}.sytilebtn{width:100%;height:3rem;border:0;border-radius:1.5rem;background:rgba(120,96,80,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0.375rem 0.875rem rgba(0,0,0,.2)}.sytilebtn svg{width:1.625rem;height:1.625rem;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.sytilebtn.grad svg{opacity:.9}.sybar{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:26.25rem;margin:1.125rem 0 0;padding:1.25rem 1.125rem;border-radius:1.625rem;background:rgba(18,12,9,.82)}.sywhat,.sywhere{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.375rem;min-width:0;background:none;border:0;color:#fff;padding:0;font:inherit;cursor:pointer}.sywhat{cursor:default}.sybar .sc{width:3rem;height:3rem;border-radius:50%;background:#4b4a4d;display:flex;align-items:center;justify-content:center}.sybar .sc svg{width:1.625rem;height:1.625rem;fill:#fff;stroke:#fff}.sywhat .sc svg{fill:none}.sybar i{font-style:normal;font-size:0.625rem;letter-spacing:.2em;text-transform:uppercase;color:#ffffffa8;margin-top:0.375rem}.sybar b{font-weight:400;font-size:0.8125rem;color:#ffffffd0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sygo{width:4.875rem;height:4.875rem;border-radius:50%;border:0.1875rem solid #2e68f755;background:#14183a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:border-color .2s,box-shadow .2s}.sygo.on{border-color:#2e68f7;box-shadow:0 0 0 0.0625rem #2e68f7,0 0 1.375rem #2e68f755}.sygo svg{width:2.5rem;height:2.5rem;fill:none;stroke:currentColor;stroke-width:2.4}.sypop{position:fixed;inset:0;z-index:85;opacity:0;transition:opacity .3s}.sypop.in{opacity:1}.sycard{position:absolute;left:1.25rem;right:1.25rem;top:51%;margin-top:0;background:#26272c;border-radius:1.5rem;padding:1.375rem 1.25rem 1.5rem;box-shadow:0 1.25rem 3.125rem rgba(0,0,0,.5);transform:translateY(60vh);transition:transform .5s cubic-bezier(.2,.9,.25,1)}.sypop.in .sycard{transform:translateY(-50%)}.syt{font-size:0.9375rem;font-weight:500;margin:0 0 1.625rem}.syrow{display:flex;gap:0.75rem}.sychoice{flex:1;height:3rem;border:0;border-radius:1.5rem;background:#55565b;color:#fff;display:flex;align-items:center;justify-content:center;gap:0.625rem;font-size:0.6875rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 0.3125rem 0.75rem rgba(0,0,0,.25)}.sychoice svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.sychoice.on{background:#fff;color:#16171a}.sychoice.wide{width:100%;margin-bottom:0.75rem}.sygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;padding-right:calc(100% / 4.4)}.sytile{height:7rem;border-radius:0.875rem;background:#3a3b3e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.625rem;cursor:pointer;font-size:0.8125rem;grid-column:span 1}.sytile .dc{width:3rem;height:3rem;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0.1875rem 0.5rem rgba(0,0,0,.35)}.sytile .dc svg{width:1.875rem;height:1.875rem}.sytile:first-child .dc{background:#101114;color:#fff}.sytile b{font-weight:500}.sybri{position:absolute;border-radius:1.5rem;overflow:visible;background:#ffffff1c;touch-action:none;transform:translateY(1.5rem);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .25s}.sypop.in .sybri{transform:none;opacity:1}.sybri .fillb{position:absolute;left:0;right:0;bottom:0;border-radius:1.5rem;background:linear-gradient(180deg,#bdbdbd,#808080)}.sybri .ic{position:absolute;left:0;right:0;bottom:0;height:3rem;display:flex;align-items:center;justify-content:center;color:#fff}.sybri .ic svg{width:1.625rem;height:1.625rem;fill:none;stroke:currentColor;stroke-width:2.1}.sybri .pc{position:absolute;left:50%;top:-2.25rem;transform:translateX(-50%);padding:0.25rem 0.625rem;border-radius:0.75rem;background:#1c1c20;font-size:0.6875rem;letter-spacing:.1em}.pg.plusbar .pbar .ok{display:none!important}html{background:#000;overflow:hidden}body{position:relative;width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));height:100vh;height:100dvh;margin:0 auto;overflow:hidden;transform:translateZ(0)}.pg::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,#2a1f1d 0,#16171a 62%);opacity:0;transition:opacity .45s;pointer-events:none}.pg.tolight::after{opacity:1}.pg .pbody,.pg .pbar{transition:opacity .3s}.pg.tolight .pbody,.pg.tolight .pbar{opacity:0}.pg.tolight .ltiles,.pg.leaving .ltiles{visibility:hidden}.pg.lightpg .lbar{animation:hpin .35s .12s backwards}.pg.lightout .lbar{opacity:0;transition:opacity .07s}html{width:100%;height:100%}body{width:100%;height:100%}.pg:not(.modalpg):not(.wizpg):not(.lightpg){bottom:calc(var(--tabs) + var(--sab))}.pg:not(.modalpg):not(.wizpg):not(.lightpg) .pbody,.pg.roompg .pbody{padding-bottom:1.5rem}:root{--tabs:3.125rem;--side:0.6875rem}#hp .view{padding-left:var(--side);padding-right:var(--side)}#hp .view .hm .hm-group{margin-left:calc(0rem - var(--side));margin-right:calc(0rem - var(--side))}#hp .view .hm .hm-label{padding-left:0.9375rem}.room{min-height:5.5rem;padding:0.875rem 1rem 0.75rem;gap:0.75rem;border-radius:0.75rem}.rooms{gap:0.75rem}.rhead{padding:calc(var(--sat) + 0.375rem) 1rem 0.75rem}.rhead .sl{margin-top:0.75rem}.rbody{padding-left:var(--side);padding-right:var(--side)}.ltiles{gap:0.6875rem;margin:0 calc(0rem - var(--side));padding-left:var(--side);padding-right:var(--side)}.ltile{width:5.8125rem;height:9.125rem}.ltile .dn{height:3.1875rem}.ctiles{gap:0.6875rem}.ctile{width:8.5625rem;max-width:none;min-height:6.125rem}#hp nav.tabs button{padding:0.3125rem 0.125rem 0.375rem;gap:0.1875rem}#hp nav.tabs button svg{width:1.625rem;height:1.625rem}.pg.modalpg{top:max(calc(var(--sat) + 0.4375rem),1.75rem)}.frows{grid-template-columns:repeat(var(--cols,3),5.8125rem);grid-auto-rows:6.375rem;column-gap:0.6875rem;row-gap:0.75rem;margin:0 calc(0rem - var(--side));padding:0 var(--side) 0.375rem}.ftile .dots{top:0.6875rem;gap:0.4375rem 0.4375rem;padding:0 0.5625rem}.ftile .dots .disc{width:1.1875rem;height:1.1875rem}.btiles{gap:0.375rem;padding:0.875rem 0.5rem}.btile{width:6.3125rem;height:6.625rem}.pg:not(.modalpg):not(.wizpg):not(.lightpg)::after{bottom:calc(0rem - var(--tabs) - var(--sab))}.pg.leaving::after{transition:opacity .13s .13s linear}.pg.leaving .pbody,.pg.leaving .pbar{transition:opacity .13s .13s linear}.fwrap{display:block}.fcard{position:absolute;left:0.875rem;width:calc(100% - 2.75rem);max-height:none;overflow:visible;padding:0.75rem 0.875rem 0.875rem;border-radius:0.875rem}.fcard .ft{font-size:0.75rem;margin:0.25rem 0.125rem 0.75rem}.fcard .fedit{right:0.625rem;top:0.5rem;width:1.625rem;height:1.625rem}.fg{position:relative;display:grid;grid-template-rows:repeat(2,6.375rem);grid-auto-flow:column;grid-auto-columns:5.8125rem;gap:0.6875rem;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0 -0.875rem;padding:0 0.875rem 0.125rem;scrollbar-width:none;overscroll-behavior-x:contain}.fg::-webkit-scrollbar{display:none}.fg .sitem{width:5.8125rem;height:6.375rem}.fg .sitem .dc{width:2.75rem;height:2.75rem}.ftile.loose .dots{top:0.875rem;padding:0}.ftile.loose .dots .disc{width:2.75rem;height:2.75rem}.rhead.edit .rr .ic svg{width:1.5rem;height:1.5rem}.rhead.edit .rr .nm{margin-left:0.625rem}.rhead.edit .act{border:0;background:var(--tile);color:#fff;border-radius:1rem;padding:0.5rem 0.875rem;font-size:0.6875rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}.rhead.edit .sl.off{height:0.5rem;border-radius:0.25rem;background:rgba(255,255,255,.12);margin-top:0.875rem}.rhead.edit .sl.off:before{display:none}.lb.lbrow{display:flex;align-items:center;gap:0.5rem;min-height:1.875rem}.lb.lbrow>span{flex:1}.lb.lbrow .selall{border:0.0625rem solid #45464d;background:#1f2024;color:#fff;border-radius:0.9375rem;padding:0.4375rem 0.8125rem;font-size:0.625rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.lb.lbrow .sortb{width:1.75rem;height:1.75rem;background:#2d2e33}.rbody.editing .ftile,.rbody.editing .ltile,.rbody.editing .ctile{transition:box-shadow .15s,opacity .15s}.rbody.editing .sel{box-shadow:0 0 0 0.15625rem var(--acc)}.rbody.editing .tg{pointer-events:none}.editbar{position:absolute;left:0;right:0;bottom:calc(0rem - var(--tabs) - var(--sab));height:calc(var(--tabs) + var(--sab));padding-bottom:var(--sab);z-index:6;display:flex;justify-content:space-around;align-items:center;background:linear-gradient(180deg,#17181c,#101115)}.editbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.25rem;background:none;border:0;color:#fff;font-size:0.59375rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}.editbar button svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hp[data-tab=sync] .view{display:flex;flex-direction:column;overflow:hidden}#hp[data-tab=sync] .view>.in{flex:1;min-height:0;display:flex;flex-direction:column}.spp{flex:1;min-height:0;height:100%;overflow:hidden}.sytop{margin-top:clamp(0.5rem,3%,1.875rem);flex:none}.syart{width:auto;height:auto;flex:0 1 14.5625rem;min-height:6rem;aspect-ratio:1;margin-top:clamp(0.875rem,7%,4.5rem)}.syplay,.sytitle,.sysub,.syset,.sybar{flex:none}.syset{padding-top:0.875rem}.pg.framebar .pbar .back{display:none!important}.pg.framebar .pbar .x{display:flex!important}.lbtitle{flex:1;padding:1rem 1.125rem 0.625rem;font-size:0.71875rem;font-weight:600}.btile b{font-size:0.625rem;white-space:nowrap;padding:0 0.25rem}.pintro.bigask{padding:2.75rem 1.125rem 1.375rem;font-size:0.84375rem}.pintro.smart{font-size:0.71875rem;line-height:1.45;padding:1.25rem 1.125rem 0.375rem}.lightsbar{display:flex;align-items:center;justify-content:space-between;padding-right:1rem}.colorsbtn{display:flex;align-items:center;gap:0.5rem;border:0;border-radius:1.125rem;background:#3a3b40;color:#fff;padding:0.5625rem 0.875rem;font-size:0.65625rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}.colorsbtn svg{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.resetbtn{display:block;margin:2.125rem auto 1.875rem;border:0;border-radius:1.5rem;background:#3a3b40;color:#fff;padding:0.875rem 2.125rem;font-size:0.75rem;font-weight:500;cursor:pointer}.lightsbar{padding:0.875rem 1rem 0.875rem 0}.lightsbar .lbtitle{padding:0 1.125rem}.resetbtn{position:sticky;bottom:1.5rem;margin-top:2.5rem;box-shadow:0 0.25rem 0.875rem rgba(0,0,0,.4)}.pg.scenepg{background:radial-gradient(75% 36% at 14% 24%,var(--sc1),transparent 72%),radial-gradient(65% 34% at 92% 6%,var(--sc2),transparent 72%),radial-gradient(60% 30% at 56% 36%,var(--sc3),transparent 74%),var(--bg)}.pg.scenepg .pbar{background:rgba(255,255,255,.13);backdrop-filter:blur(0.875rem)}.pg.scenepg .schead{background:none}.pg.scenepg .hm-group{background:rgba(37,38,42,.3)}.pg.scenepg .hm-label{background:none}.deletebtn{display:block;margin:0 auto 2.5rem;border:0.125rem solid #c0302e;border-radius:1.625rem;background:#3b1b1d;color:#fff;padding:0.8125rem 2.125rem;font-size:0.75rem;font-weight:500;cursor:pointer}.spsheet{background:#25262a;padding:1.625rem 1.125rem 1rem;text-align:center}.spcap{display:block;font-size:0.59375rem;letter-spacing:.12em;color:var(--ink2)}.spval{display:block;font-size:0.8125rem;font-weight:500;margin:0.125rem 0 1.5rem}.sptrack{position:relative;height:0.625rem;border-radius:0.3125rem;background:#3d3e43;margin:0 0.75rem;touch-action:none;cursor:pointer}.spfill{position:absolute;left:0;top:0;bottom:0;border-radius:0.3125rem;background:#3d3e43}.spthumb{position:absolute;top:50%;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;margin:-0.75rem 0 0 -0.75rem;box-shadow:0 0.0625rem 0.25rem rgba(0,0,0,.4)}.spticks{display:flex;justify-content:space-between;margin:0.875rem 0.125rem 0;font-size:0.625rem;color:var(--ink2)}.spticks i{font-style:normal;width:0.75rem;text-align:center}.pg.scenepg .pintro{padding:1.125rem 1.125rem}.pg.scenepg .pill.slide{background:none}.pg.wizpg.artpg .pbar{position:relative;padding-bottom:20.625rem}.mwart{position:absolute;left:0;right:0;top:4rem;display:flex;justify-content:center;pointer-events:none}.mwart svg{width:21.25rem;height:17.6875rem}.mwart.cone .heat,.mwart.heat .cone{display:none}.pg.wizpg.artpg .notec{font-size:0.6875rem;line-height:1.5;padding:0.25rem 1.125rem}.pg.wizpg.artpg .hm .hm-tt b{font-size:1.0625rem}.pg.wizpg .pbar{padding-bottom:5.625rem}.pg.wizpg.artpg .pbar{padding-bottom:20.625rem}.pg.wizpg .hm-title{margin-bottom:0.375rem}.pg.wizpg .hm-title+.notec{margin-top:0}.mwart.house svg{width:18.75rem;height:16.25rem}.mwart.house{top:3.75rem}.mwart svg{stroke:none;fill:none}.pg.wizpg .notec{font-size:0.6875rem;line-height:1.5}.mwart.arrow .cone,.mwart.arrow .heat{display:none}.mwart .arrow{display:none}.mwart.arrow .arrow{display:block}.mwart.plain .cone,.mwart.plain .heat,.mwart.plain .arrow{display:none}.pg.wizpg .hm-group.calbar{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;background:var(--bg);border-top:0.0625rem solid var(--line);z-index:5;padding-bottom:var(--sab,0rem)}.calbar .hm-row{justify-content:center;background:none;min-height:4.375rem;gap:0.75rem}.calbar .hm-row:before{content:\"\";position:static;width:1.375rem;height:1.375rem;box-sizing:border-box;border-radius:50%;border:0.1875rem solid #4a4b50;border-top-color:#a8aab2;background:none;animation:calspin 1s linear infinite;flex:none}.calbar .hm-n{font-size:0.625rem;color:var(--ink2);font-weight:400}@keyframes calspin{to{transform:rotate(360deg)}}.addtitle{padding:0.375rem 1.125rem 0.25rem;font-size:1.25rem;font-weight:600}.pg.wizpg .gridl.g2{gap:0.75rem;padding:0.375rem 1rem 0}.pg.wizpg .gridl.g2 .pill{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;height:6.125rem;padding:1rem 0.875rem 0.875rem;background:#2d2e32;border-radius:0.875rem}.pg.wizpg .gridl.g2 .pill .ic{background:none;width:auto;height:auto}.pg.wizpg .gridl.g2 .pill .ic svg{width:1.625rem;height:1.625rem}.pg.wizpg .gridl.g2 .pill .tx{display:block}.pg.wizpg .gridl.g2 .pill .nm{font-size:0.65625rem;font-weight:600}.pg.wizpg .gridl.g2 .pill .sb,.pg.wizpg .gridl.g2 .pill .vl{display:none}.pgrid.scrows{display:block;overflow-x:auto;padding:0.25rem 1rem 0.75rem;scrollbar-width:none}.pgrid.scrows .scr{display:flex;align-items:center;gap:0.75rem;width:max-content;margin-bottom:0.75rem}.pgrid.scrows::-webkit-scrollbar{display:none}.pgrid.scrows .sitem{width:5.875rem;height:6.5rem}.pgrid.scrows .scpen{flex:none}.pg .pgrid:not(.scrows){display:flex;flex-wrap:wrap;gap:0.75rem;padding:0.25rem 1rem 0.75rem}";
+var HOST_ICONS = {"ac":"<path d='M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9'/>","alert":"<path d='M12 4l9 16H3z'/><path d='M12 10v4M12 17v.5'/>","apple":"<g transform='translate(2.4 2.4) scale(.8)' stroke-width='2'><path d='M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'/></g>","apps":"<rect x='4' y='4' width='6.500' height='6.500' rx='1.500'/><rect x='13.500' y='4' width='6.500' height='6.500' rx='1.500'/><rect x='4' y='13.500' width='6.500' height='6.500' rx='1.500'/><rect x='13.500' y='13.500' width='6.500' height='6.500' rx='1.500'/>","axis":"<path d='M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'/>","back":"<path d='M19 12H5M11 6l-6 6 6 6'/>","battery":"<rect x='7' y='6' width='10' height='15' rx='2'/><path d='M10 3h4v3h-4z'/>","bed":"<path d='M3 18V8M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6'/>","bedking":"<path d='M3 19V6M21 19V6M3 14h18M6 14v-3h5v3M13 14v-3h5v3'/>","bedsingle":"<path d='M4 19V7M4 14h16v5M20 14v-2a3 3 0 0 0-3-3H9v5'/>","bell":"<path d='M6 17h12l-1.500-2V11a4.500 4.500 0 0 0-9 0v4z'/><path d='M10 20a2 2 0 0 0 4 0'/>","bright":"<circle cx='12' cy='12' r='4'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'/>","broom":"<path d='M14 4l6 6M12 6l6 6-8 8H4v-6z'/>","cam":"<rect x='3' y='7' width='13' height='10' rx='2'/><path d='M16 11l5-3v8l-5-3'/>","camoff":"<path d='M4 7h11v10H4zM15 11l5-3v8l-5-3M3 3l18 18'/>","car":"<path d='M4 16v-4l2-5h12l2 5v4z'/><path d='M4 12h16'/><circle cx='8' cy='17' r='1.6'/><circle cx='16' cy='17' r='1.6'/>","cctv":"<path d='M3 8l12-3 2 6-12 3zM17 10l4-1M9 15v4h6'/>","ceiling":"<path d='M12 3v4'/><path d='M4 14l3-7h10l3 7z'/><path d='M9 18v1M12 18v2M15 18v1'/>","chdown":"<path d='M6 9l6 6 6-6'/>","check":"<path d='M5 12l5 5 9-10'/>","chev":"<path d='M6 9l6 6 6-6'/>","chup":"<path d='M6 15l6-6 6 6'/>","clock":"<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>","close":"<path d='M6 6l12 12M18 6L6 18'/>","closet":"<rect x='5' y='3' width='14' height='18' rx='1'/><path d='M12 3v18M10 11v2M14 11v2'/>","cog":"<circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/>","computer":"<rect x='3' y='5' width='18' height='11' rx='1.5'/><path d='M9 20h6M12 16v4'/>","contact":"<rect x='6' y='3' width='7' height='18' rx='1.5'/><circle cx='9.5' cy='8' r='1.6'/><rect x='15.5' y='3' width='3.5' height='6' rx='1'/>","dining":"<path d='M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 3c-2 0-3 3-3 6s1 4 3 4v8'/>","door":"<path d='M6 21V3h12v18'/><path d='M4 21h16'/><circle cx='14.5' cy='12' r='.9'/>","down":"<path d='M12 5v14M6 13l6 6 6-6'/>","drag":"<path d='M5 8h14M5 12h14M5 16h14'/>","drop":"<path d='M12 3s6 6 6 10a6 6 0 0 1-12 0c0-4 6-10 6-10z'/>","edit":"<path d='M4 20l4-1 11-11-3-3L5 16z'/><path d='M14 6l3 3'/>","eq":"<path d='M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4'/>","expand":"<path d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/>","eye":"<path d='M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>","eyeoff":"<path d='M3 3l18 18'/><path d='M10.6 6.2A9.5 9.5 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.4 7.9A16.6 16.6 0 0 0 2 12s3.5 6 10 6a9.7 9.7 0 0 0 4-.9'/><path d='M9.9 9.9a3 3 0 0 0 4.2 4.2'/>","fan":"<circle cx='12' cy='12' r='1.8'/><path d='M12 10.2C12 6 14.5 4 17 5.2c-.8 2.6-2.4 4-5 5zM13.8 12c4.2 0 6 2.5 4.8 5-2.6-.8-4-2.4-4.8-5zM12 13.8c0 4.2-2.5 6-5 4.8.8-2.6 2.4-4 5-4.8zM10.2 12c-4.2 0-6-2.5-4.8-5 2.6.8 4 2.4 4.8 5z'/>","filter":"<path d='M4 6h16l-6 7v6l-4-2v-4z'/>","flood":"<path d='M4 6h16v4H4zM8 14l-2 6M12 14v6M16 14l2 6'/>","floor":"<path d='M12 21v-9M9 21h6'/><path d='M7 12l2-8h6l2 8z'/>","home":"<path d='M4 11l8-7 8 7v9H4z'/>","info":"<circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.500v.5'/>","keyboard":"<rect x='2' y='6' width='20' height='12' rx='2'/><path d='M6 10h1M10 10h1M14 10h1M18 10h1M7 14h10'/>","kitchen":"<path d='M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z'/><path d='M3 10h18M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3'/>","lamp":"<path d='M8 21h8M12 21v-6'/><path d='M7 15h10l-2-9H9z'/>","leave":"<path d='M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10'/>","left":"<path d='M19 12H5M11 6l-6 6 6 6'/>","light":"<path d='M9 18h6M10 21h4'/><path d='M8 14a6 6 0 1 1 8 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z'/>","lights":"<path d='M9 18h6M10 21h4'/><path d='M8 14a6 6 0 1 1 8 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z'/>","lock":"<rect x='5' y='11' width='14' height='9' rx='2'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/>","media":"<rect x='3' y='5' width='18' height='12' rx='2'/><path d='M8 21h8'/>","mic":"<rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/>","minus":"<path d='M5 12h14'/>","moon":"<path d='M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10z'/>","motion":"<circle cx='12' cy='12' r='2'/><path d='M6 12a6 6 0 0 1 12 0M3 12a9 9 0 0 1 18 0'/>","movie":"<rect x='3' y='6' width='18' height='12' rx='2'/><path d='M3 10h18M8 6l-2 4M13 6l-2 4M18 6l-2 4'/>","mute":"<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M17 9l5 6M22 9l-5 6'/>","next":"<path d='M18 5v14M6 5l10 7-10 7z'/>","note":"<path d='M9 18V5l11-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='17' cy='16' r='3'/>","padlock":"<path class='shk' d='M8 11V8a4 4 0 0 1 8 0v3'/><rect x='5' y='11' width='14' height='9' rx='2'/><circle class='key' cx='12' cy='15.500' r='1' fill='currentColor' stroke='none'/>","palette":"<path d='M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2s0-2 1.500-2h2a4 4 0 0 0 4-4c0-5-4-10-9-10z'/><circle cx='8' cy='10' r='1'/><circle cx='12' cy='7' r='1'/><circle cx='16' cy='10' r='1'/>","pause":"<path d='M8 5v14M16 5v14'/>","person":"<circle cx='12' cy='8' r='4'/><path d='M4 20c1-4 4-6 8-6s7 2 8 6'/>","phone":"<path d='M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z'/>","pin":"<circle cx='12' cy='10' r='3'/><path d='M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z'/>","play":"<path d='M7 5l12 7-12 7z'/>","playc":"<circle cx='12' cy='12' r='9'/><path d='M10 8l6 4-6 4z'/>","playpause":"<path d='M4 5l6 7-6 7zM14 5v14M19 5v14'/>","plug":"<rect x='6' y='5' width='12' height='14' rx='3'/><path d='M10 9v2M14 9v2M10 15h4'/>","plus":"<path d='M12 5v14M5 12h14'/>","power":"<path d='M12 3v8'/><path d='M7 6.500a8 8 0 1 0 10 0'/>","powerset":"<path d='M12 3v8'/><path d='M7 6.500a8 8 0 1 0 10 0'/>","prev":"<path d='M6 5v14M18 5L8 12l10 7z'/>","printer":"<rect x='5' y='9' width='14' height='8' rx='2'/><path d='M8 9V4h8v5M8 17v3h8v-3'/>","pulsebars":"<path d='M4 12h.01M8 9v6M12 12h.01M16 6v12M20 12h.01'/>","purifier":"<rect x='5' y='3' width='14' height='18' rx='3'/><circle cx='12' cy='12' r='3'/>","rec":"<circle cx='12' cy='12' r='6'/>","repeat":"<path d='M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4'/>","restart":"<path d='M20 12a8 8 0 1 1-3-6.200M20 4v5h-5'/>","right":"<path d='M5 12h14M13 6l6 6-6 6'/>","rug":"<rect x='3' y='7' width='18' height='10' rx='1'/><path d='M3 10h18M3 14h18'/>","scene":"<circle cx='12' cy='12' r='9'/><circle cx='9' cy='10' r='1.4'/><circle cx='14.5' cy='8.8' r='1.4'/><circle cx='15.5' cy='14.5' r='1.4'/>","sd":"<path d='M7 3h8l4 4v14H7z'/><path d='M10 7v3M13 7v3'/>","search":"<circle cx='11' cy='11' r='7'/><path d='M20 20l-4-4'/>","sofa":"<path d='M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 12h18v6H3z'/>","sparkle":"<path d='M9 3l1.8 4.7L15.5 9.5l-4.7 1.8L9 16l-1.8-4.7L2.5 9.5l4.7-1.8z'/><path d='M18 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z'/>","speaker":"<rect x='6' y='3' width='12' height='18' rx='3'/><circle cx='12' cy='14' r='3'/><path d='M10 7h4'/>","stairs":"<path d='M4 20h4v-4h4v-4h4V8h4'/>","stop":"<rect x='6' y='6' width='12' height='12' rx='1'/>","strip":"<path d='M3 8h18v8H3z'/><path d='M6 11v2M10 11v2M14 11v2M18 11v2'/>","swap":"<path d='M7 7h12l-3-3M17 17H5l3 3'/>","syncring":"<path d='M17.500 6.500a8 8 0 1 0 2.300 5.500'/><circle cx='12' cy='12' r='3'/>","target":"<circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/>","thermo":"<path d='M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z'/>","trash":"<path d='M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13'/>","tree":"<path d='M12 3l6 8h-3l4 5H5l4-5H6z'/><path d='M12 16v5'/>","tune":"<path d='M4 7h10M18 7h2M4 17h4M12 17h8'/><circle cx='16' cy='7' r='2'/><circle cx='10' cy='17' r='2'/>","tv":"<rect x='3' y='5' width='18' height='12' rx='2'/><path d='M8 21h8'/>","undo":"<path d='M9 14 4 9l5-5'/><path d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/>","up":"<path d='M12 19V5M6 11l6-6 6 6'/>","vac":"<circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/>","voldown":"<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16 9a4 4 0 0 1 0 6'/>","volup":"<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11'/>","walk":"<circle cx='13' cy='5' r='2'/><path d='M12 21l2-7-3-3 2-3 3 3h3M9 14l-2 7'/>","wave1":"<path d='M2 12c2.500-1.500 4.500-1.500 7 0s4.500 1.500 7 0 4.500-1.500 6 0'/>","wave2":"<path d='M2 12c2.500-3 4.500-3 7 0s4.500 3 7 0 4.500-3 6 0'/>","wave3":"<path d='M2 12c2.500-5 4.500-5 7 0s4.500 5 7 0 4.500-5 6 0'/>","wave4":"<path d='M2 12c1.200-8 2.300-8 3.500 0s2.300 8 3.500 0 2.300-8 3.500 0 2.300 8 3.500 0 2.300-8 3.500 0'/>","wrench":"<path d='M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z'/>"};
+var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#232429;--row:#25262a;--row-hi:#2d2e33;--tile:#3a3b3e;--tile-low:#2c2d30;--line:#33343a;--ink:#f4f4f6;--ink2:#a9a9af;--label:#8f8f95;--acc:#2e68f7;--gold1:#fbdb90;--gold2:#d6ab5b;--gold-ink:#2a2116;--f-card:var(--row);--f-raise:var(--row-hi);--f-line:var(--line);--f-line2:#45464d;--ckfg:#fff;--warm:#f6cd72;--r-s:0.625rem;--r-m:0.875rem;--r-l:1.125rem;--r-xl:1.375rem;--r-row:0.75rem;--sp:0.625rem;--sp-s:0.5rem;--sp-l:0.75rem;--sp-head:0.875rem 0.375rem 0.5rem;--fs-xs:0.6875rem;--fs-s:0.8125rem;--fs-m:0.875rem;--fs-l:1rem;--sab:max(var(--safe-area-inset-bottom,0rem),env(safe-area-inset-bottom,0rem));--sat:max(var(--safe-area-inset-top,0rem),env(safe-area-inset-top,0rem));--tabs:3.625rem}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font:0.9375rem/1.35 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}hue-plus-panel{display:block;height:100vh}button{font:inherit;color:inherit}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ic{display:flex;align-items:center;justify-content:center;flex:none}.ic svg{width:1.5rem;height:1.5rem}#hp{position:fixed;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg-warm) 0,var(--bg) 26.25rem)}#hp .view{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--sat) + 0.875rem) 1rem calc(var(--tabs) + var(--sab) + 1.75rem)}#hp .view>.in{max-width:47.5rem;margin:0 auto}#hp nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:var(--bar);padding-bottom:var(--sab)}#hp nav.tabs .in{display:flex;width:100%;max-width:47.5rem}#hp nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.25rem;padding:0.5625rem 0.125rem 0.5rem;background:none;border:0;color:#5d5e66;cursor:pointer;font-size:0.59375rem;letter-spacing:.03em;text-transform:uppercase}#hp nav.tabs button svg{width:1.5625rem;height:1.5625rem}#hp nav.tabs button.on{color:#fff}#hp nav.tabs button:focus-visible{outline:0.125rem solid var(--acc);outline-offset:-0.1875rem;border-radius:0.625rem}.hd{display:flex;flex-direction:column;gap:0.875rem;margin:0 0 0.25rem}.hd .acts{display:flex;align-items:center;gap:0.625rem;justify-content:flex-end;min-height:2rem;order:-1}.hd h1{margin:0;font-size:1.9375rem;font-weight:700;letter-spacing:.01em;line-height:1.1;font-family:\"Avenir Next\",\"Montserrat\",\"Century Gothic\",Futura,\"Segoe UI\",system-ui,sans-serif}.top{display:flex;justify-content:flex-end;gap:0.625rem;min-height:1.875rem;margin-bottom:0.625rem}.lb{font-size:0.625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--label);margin:1.625rem 0.25rem 0.625rem}.empty{color:var(--ink2);text-align:center;padding:2.25rem 0.75rem;font-size:var(--fs-l)}.rbt{width:1.875rem;height:1.875rem;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}.rbt svg{width:1.0625rem;height:1.0625rem}.rbt.dk{background:var(--tile)}.rbt:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.tg{width:3.25rem;height:1.875rem;border-radius:0.9375rem;flex:none;background:#56575c;position:relative;cursor:pointer;border:0;padding:0;transition:background .2s}.tg i{position:absolute;left:0.1875rem;top:0.1875rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.1875rem rgba(0,0,0,.4);transition:transform .2s}.tg.on{background:var(--acc)}.tg.on i{transform:translateX(1.375rem)}.tg:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.sl{position:relative;height:1.125rem;touch-action:pan-y;cursor:pointer;display:flex;align-items:center}.sl:before{content:\"\";position:absolute;left:0;right:0;height:0.5rem;border-radius:0.25rem;background:rgba(255,255,255,.16)}.sl .kn{position:absolute;top:0;width:1.125rem;height:1.125rem;margin-left:-0.5625rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.25rem rgba(0,0,0,.45);left:0}.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(19.375rem,1fr));gap:0.75rem}.room{position:relative;background:var(--tile);border-radius:0.875rem;padding:1rem 1rem 0.875rem;display:flex;flex-direction:column;gap:0.875rem;cursor:pointer;min-height:5.75rem;transition:background .25s;color:#fff}.room .rh{display:flex;align-items:center;gap:1.375rem}.room .rh .ic svg{width:1.75rem;height:1.75rem}.room .rn{flex:1;min-width:0;font-size:0.84375rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.room:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.on-gold{color:var(--gold-ink)}.on-gold .tg{background:rgba(70,52,12,.38)}.on-gold .tg.on{background:rgba(70,52,12,.38)}.on-gold .sl:before{background:rgba(70,52,12,.22)}.rhead{padding:calc(var(--sat) + 0.625rem) 1rem 1rem;border-radius:0 0 1.375rem 1.375rem;background:linear-gradient(180deg,var(--tile) 0,var(--tile-low) 100%);color:#fff;transition:background .25s}.rhead.on-gold{box-shadow:0 0.5rem 1.5rem rgba(0,0,0,.35)}.rhead .rr{display:flex;align-items:center;gap:0.625rem}.rhead .rr .nm{flex:1;min-width:0;font-size:1.0625rem;font-weight:500;margin-left:0.375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rhead .rr .tg{margin-left:0.25rem}.rhead .sl{margin-top:1.25rem}.rhead.on-gold .rbt{background:rgba(255,255,255,.34);color:#fff}.rbody{padding:0.25rem 1rem calc(var(--sab) + 2.5rem);max-width:47.5rem;margin:0 auto}.ltiles{display:flex;gap:0.75rem;overflow-x:auto;padding:0 0 0.375rem;margin:0 -1rem;padding-left:1rem;padding-right:1rem;scrollbar-width:none}.ltiles::-webkit-scrollbar{display:none}.ltile{position:relative;flex:none;width:6.375rem;height:9.875rem;border-radius:0.75rem;background:var(--tile);color:#fff;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:background .25s}.ltile .up{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;padding:0.5rem 0.375rem 0.25rem;min-height:0}.ltile .up .ic svg{width:1.75rem;height:1.75rem}.ltile .up b{font-size:0.75rem;font-weight:500;line-height:1.2;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ltile .dn{height:3.25rem;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.14)}.ltile.gone{opacity:.5}.ltile:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.ctiles{display:flex;flex-wrap:wrap;gap:0.75rem}.ctile{width:calc(50% - 0.375rem);max-width:11rem;min-height:6.5rem;border-radius:var(--r-m);background:var(--tile);padding:0.75rem 0.75rem 0.75rem;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff}.ctile .ic{justify-content:flex-start}.ctile .ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem}.ftile.loose{position:relative}.ftile .lside{display:none;position:absolute;right:0.25rem;top:0.25rem;flex-direction:column;gap:0.25rem;z-index:1}.ftile.loose.lit .lside{display:flex}.ftile .lside .rbt{width:1.75rem;height:1.75rem;background:rgba(0,0,0,.35);color:#fff}.ftile .lside .rbt svg{width:0.9375rem;height:0.9375rem}.hm-group .chosen{box-shadow:inset 0 0 0 0.125rem #2e68f7}.ctile .ic svg{width:1.625rem;height:1.625rem}.ctile b{display:block;font-size:0.875rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctile i{display:block;font-style:normal;font-size:0.8125rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctile:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.addgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;padding:0.375rem 1rem 1.5rem}.addgrid .atile{aspect-ratio:1.5;border-radius:var(--r-m);background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;cursor:pointer;font-size:0.875rem;font-weight:500;color:#fff}.atile .ci{width:3rem;height:3rem;border-radius:50%;background:#101114;display:flex;align-items:center;justify-content:center}.atile .ci svg{width:1.5rem;height:1.5rem}.atile:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.lightframe{position:fixed;left:0;right:0;bottom:0;top:0;z-index:55;border:0;width:100%;background:transparent;visibility:hidden;pointer-events:none}.lightframe.show{visibility:visible;pointer-events:auto}.pg{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);transform:translateX(100%);transition:transform .42s cubic-bezier(.2,.9,.25,1),box-shadow .42s,opacity .25s}.pg.in{transform:none}.pg.under{transform:translateX(-26%)}.pg .pbar{display:flex;align-items:center;gap:0.875rem;background:var(--head);padding:calc(var(--sat) + 0.625rem) 1rem 0.75rem;flex:none}.pg .pbar .rbt{background:var(--tile);width:2rem;height:2rem}.pg .pbar .rbt svg{width:1.0625rem;height:1.0625rem;stroke-width:2.2}.pg .pbar .ttl{flex:1;min-width:0;font-size:0.71875rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pg .pbar .ttl .ic{display:none}.pg .pbar .act{border:0;background:var(--tile);color:#fff;border-radius:1rem;padding:0.5rem 0.875rem;font-size:0.625rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;cursor:pointer}.pg .pbar .act:disabled{opacity:.5;cursor:default}.pg .pbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 0 calc(var(--sab) + 2rem)}.pg .pbody>*{max-width:47.5rem;margin-left:auto;margin-right:auto}.pg.bare .pbar{background:transparent}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.pill{position:relative;display:flex;align-items:center;gap:0.875rem;min-height:3.875rem;padding:0.625rem 1.125rem;background:var(--row);cursor:pointer;overflow:hidden}.pill+.pill{border-top:0.0625rem solid var(--line)}.pill.static{cursor:default}.pill .tx{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;z-index:1}.pill .nm{font-size:0.875rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill .sb{font-size:0.6875rem;color:var(--ink2);margin-top:0.125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill .vl{font-size:0.75rem;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;position:relative;z-index:1}.pill>.ic{position:relative;z-index:1;width:2.5rem;height:2.5rem;border-radius:50%;background:#101114;color:#fff}.pill>.ic svg{width:1.3125rem;height:1.3125rem}.pill.on>.ic{background:var(--gold1);color:var(--gold-ink)}.pill .ck{width:1.375rem;height:1.375rem;flex:none;color:var(--acc);opacity:0;display:flex}.pill .ck svg{width:1.375rem;height:1.375rem;stroke-width:2.4}.pill.checked .ck{opacity:1}.pill:focus-visible{outline:0.125rem solid var(--acc);outline-offset:-0.125rem}.pill.slide{touch-action:pan-y;flex-wrap:wrap;padding-bottom:1.25rem;row-gap:0.375rem}.pill.slide .tx{flex:1}.pill.slide .trk{order:9;flex:0 0 100%;position:relative;height:1.125rem}.pill.slide .trk:before{content:\"\";position:absolute;left:0;right:0;top:0.375rem;height:0.375rem;border-radius:0.1875rem;background:rgba(255,255,255,.16)}.pill.slide .fill{position:absolute;left:0;top:0.375rem;height:0.375rem;width:0;border-radius:0.1875rem;background:rgba(255,255,255,.55)}.pill.slide .kn{position:absolute;top:0;left:0;width:1.125rem;height:1.125rem;margin-left:-0.5625rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.25rem rgba(0,0,0,.45)}.sep{display:flex;align-items:center;gap:0.5rem;font-size:0.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--label);margin:1.625rem 1.125rem 0.625rem}.sep svg{display:none}.hint{font-size:var(--fs-s);color:var(--ink2);margin:0.625rem 1.125rem}.notec.pane.dim{font-size:var(--fs-m);color:var(--ink2);line-height:1.45;padding:0.875rem 1.125rem}.sqw.pane{background:var(--row);padding:0.25rem 1.125rem}.sq{width:100%;min-height:3.25rem;background:none;border:0;color:var(--ink);font:inherit;font-size:var(--fs-l);outline:none}.gridl{display:grid;gap:var(--sp);padding:0 1rem}.gridl.g2{grid-template-columns:1fr 1fr}.chev{display:flex}.pane{position:relative}.scrim{position:fixed;inset:0;opacity:0;transition:opacity .25s;z-index:80;background:rgba(0,0,0,.6)}.scrim.in{opacity:1}.dlg{position:fixed;left:0.5rem;right:0.5rem;bottom:calc(var(--sab) + 0.5rem);z-index:90;max-width:32.5rem;margin:0 auto;border-radius:var(--r-xl);padding:1.375rem;text-align:center;background:var(--head);box-shadow:0 1.25rem 3.125rem rgba(0,0,0,.5)}.dlg,.asheet{transform:translateY(calc(100% + 1.5rem));transition:transform .32s cubic-bezier(.2,.8,.2,1)}.dlg.in,.asheet.in{transform:none}@media(prefers-reduced-motion:reduce){.dlg,.asheet{transition:none}}.dlg p{margin:0 0 1.25rem;font-size:var(--fs-l);line-height:1.4}.dlg .rrow{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp)}.rbtn{min-height:2.875rem;display:flex;align-items:center;justify-content:center;border-radius:62.4375rem;background:var(--tile);cursor:pointer;font-weight:600;user-select:none}.rbtn.go{background:var(--acc);color:#fff}.toast{position:fixed;left:50%;bottom:calc(var(--tabs) + var(--sab) + 1.125rem);transform:translate(-50%,0.625rem);padding:0.6875rem 1.125rem;border-radius:62.4375rem;font-size:var(--fs-m);z-index:95;opacity:0;transition:opacity .25s,transform .25s;background:var(--tile);max-width:90vw;text-align:center}.toast.in{opacity:1;transform:translate(-50%,0)}.hm{padding:0 0 1.5rem}.hm .hm-bigi{width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.hm .hm-bigi svg{width:2.125rem;height:2.125rem}.hm .hm-title{padding:1.125rem 1.125rem 0.5rem}.hm .hm-tt{min-width:0;display:block;margin-top:0.375rem}.hm .hm-tt b{display:block;font-size:1.625rem;font-weight:700;line-height:1.1;overflow-wrap:anywhere}.hm .hm-tt i{display:block;font-style:normal;font-size:var(--fs-m);color:var(--ink2);margin-top:0.375rem}.hm .hm-label{font-size:0.46875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--label);padding:1.5rem 1rem 0.625rem}.hm .hm-group{background:var(--row);margin:0;border:0;border-radius:0}.hm .hm-row{position:relative;display:flex;align-items:center;gap:1rem;min-height:4.125rem;padding:0.625rem 1rem;transition:background .2s}.hm .hm-row+.hm-row:before{content:\"\";position:absolute;left:1rem;right:0;top:0;height:0.0625rem;background:var(--line)}.hm .hm-row+.hm-row:has(>.hm-i):before{left:4.125rem}.hm .hm-row.tap{cursor:pointer;user-select:none}.hm .hm-row.tap:active{background:var(--row-hi)}.hm .hm-row:focus-visible{outline:0.125rem solid var(--acc);outline-offset:-0.125rem}.hm .hm-i{width:2.125rem;height:2.125rem;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.hm .hm-i svg,.hm .hm-c svg,.hm .hm-ck svg,.hm .hm-ni svg,.hm .hm-ti svg,.hm .hm-gear svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hm .hm-i svg{width:1.5rem;height:1.5rem}.hm .hm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:0.125rem}.hm .hm-n{font-size:0.6875rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hm .hm-s{font-size:0.575rem;color:var(--ink2);overflow-wrap:anywhere}.hm .hm-v{font-size:0.6rem;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}.hm .hm-c{width:1rem;height:1rem;flex:none;color:var(--ink2);display:flex;align-items:center}.hm .hm-row:has(.hm-v:not(:empty)) .hm-c{display:none}.hm .hm-c svg{width:0.9375rem;height:0.9375rem;transform:rotate(-90deg)}.hm .hm-row.stack{min-height:3.625rem}.hm .hm-row.good .hm-s{color:#6dd58c}.hm .hm-row.danger .hm-n{color:#ff6b62}.hm .hm-ck{width:1.375rem;height:1.375rem;flex:none;color:var(--acc);opacity:0;transition:opacity .2s}.hm .hm-ck svg{width:1.375rem;height:1.375rem;stroke-width:2.4}.hm .hm-row.checked .hm-ck,.hm .hm-row.good .hm-ck{opacity:1}.hm .hm-row.good .hm-ck{color:#6dd58c}.hm .hm-sw{width:2.9375rem;height:1.8125rem;border-radius:0.9375rem;flex:none;background:#56575c;position:relative;transition:background .2s}.hm .hm-sw i{position:absolute;left:0.125rem;top:0.125rem;width:1.5625rem;height:1.5625rem;border-radius:50%;background:#fff;box-shadow:0 0.0625rem 0.1875rem rgba(0,0,0,.4);transition:transform .2s}.hm .hm-row.on .hm-sw{background:var(--acc)}.hm .hm-row.on .hm-sw i{transform:translateX(1.125rem)}.hm .hm-group.card{margin:0 1rem;border-radius:0.875rem;overflow:hidden}.pg.wizpg .hm .hm-tt b{font-size:1.25rem;line-height:1.2}.hm .hm-row.blueic .hm-i{width:1.875rem;height:1.875rem;margin:0 0.125rem;border-radius:50%;background:var(--acc)}.hm .hm-row.blueic .hm-i svg{width:1.125rem;height:1.125rem}.hm .hm-note{display:flex;align-items:flex-start;gap:0.75rem;padding:0.875rem 1rem;margin:1rem 1rem;border-radius:var(--r-row);font-size:var(--fs-m);line-height:1.4;color:var(--ink2);background:rgba(46,104,247,.1);border:0.0625rem solid rgba(46,104,247,.4)}.hm .hm-ni{width:1.25rem;height:1.25rem;flex:none;color:var(--acc);margin-top:0.0625rem}.hm .hm-ni svg{width:1.25rem;height:1.25rem}.hm .hm-actions{display:flex;flex-direction:column;align-items:center;gap:0.75rem;padding:1.625rem 0 0.375rem}.hm .hm-btn{min-width:7.5rem;padding:0.625rem 1.625rem;border-radius:62.4375rem;border:0.0625rem solid transparent;font:inherit;font-size:var(--fs-m);font-weight:600;cursor:pointer;color:#fff;transition:transform .1s,filter .2s}.hm .hm-btn:active{transform:scale(.97)}.hm .hm-btn:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.hm .hm-btn.primary{background:var(--acc)}.hm .hm-btn.ghost{background:var(--tile)}.hm .hm-btn.danger{background:transparent;color:#ff6b62;border:0.09375rem solid #e5484d}.hm .hm-chips{display:flex;gap:0.5rem;margin:0 1rem 0.625rem}.hm .hm-chip{flex:1;padding:0.625rem 0;border-radius:62.4375rem;border:0;background:var(--tile);color:#fff;font:inherit;font-size:var(--fs-m);font-weight:600;cursor:pointer;transition:background .2s}.hm .hm-chip.on{background:var(--acc)}.hm .hm-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;padding:0 1rem}.hm .hm-tile{position:relative;min-height:7.25rem;padding:0.875rem;border-radius:var(--r-m);display:flex;flex-direction:column;justify-content:flex-end;gap:0.125rem;background:var(--tile);cursor:pointer;user-select:none;transition:background .2s}.hm .hm-tile b{font-size:var(--fs-l);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hm .hm-tile i{font-style:normal;font-size:var(--fs-s);color:var(--ink2)}.hm .hm-ti{position:absolute;left:0.875rem;top:0.875rem;width:1.875rem;height:1.875rem}.hm .hm-ti svg{width:1.75rem;height:1.75rem}.hm .hm-tile.on{background:linear-gradient(180deg,var(--gold1),var(--gold2));color:var(--gold-ink)}.hm .hm-tile.on i{color:rgba(42,33,22,.7)}.hm .hm-gear{position:absolute;right:0.625rem;top:0.625rem;width:2.125rem;height:2.125rem;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}.hm .hm-gear svg{width:1.125rem;height:1.125rem}.hm .hm-time{flex:1;min-height:2.75rem;padding:0.5rem 0.75rem;border-radius:var(--r-row);border:0;background:var(--tile);color:#fff;font:inherit;font-size:var(--fs-l);font-variant-numeric:tabular-nums}.hm .hm-time:focus-visible{outline:0.125rem solid var(--acc);outline-offset:0.0625rem}.bar{position:relative;height:2.5rem;border-radius:1.25rem;background:var(--tile);overflow:hidden;touch-action:pan-y;cursor:pointer}.bar .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--gold1),var(--gold2));border-radius:inherit;transition:width .12s}.bar .vl{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:var(--fs-s);font-weight:600;color:#fff;text-shadow:0 0 0.1875rem rgba(0,0,0,.6);pointer-events:none}.bar.off .fill{width:0!important}.asheet{position:fixed;left:0.5rem;right:0.5rem;bottom:calc(var(--sab) + 0.5rem);z-index:90;max-width:32.5rem;margin:0 auto;background:var(--head);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 1.25rem 3.125rem rgba(0,0,0,.5)}.arow{display:block;width:100%;min-height:3.5rem;border:0;background:none;color:#fff;font-size:1.0625rem;cursor:pointer;border-top:0.0625rem solid var(--line)}.arow:first-child{border-top:0}.arow.danger{color:#ff6b62}.arow.cancel{font-weight:600}.pg.roompg .pbar{display:none}.pg.roompg .pbody{padding:0 0 calc(var(--sab) + 1.5rem)}.pg.roompg .pbody>*{max-width:none}.pg.roompg .rhead{position:sticky;top:0;z-index:5}.pg.roompg .rbody{max-width:47.5rem}#hp .view .hm .hm-group{margin-left:-1rem;margin-right:-1rem}#hp .view .hm .hm-label{padding-left:1.25rem}.room.on-gold,.rhead.on-gold{color:#fff;text-shadow:0 0.0625rem 0.125rem rgba(60,45,15,.35)}.rhead.on-gold .sl:before{background:rgba(70,52,12,.25)}.ltile.on-gold .dn{background:rgba(70,52,12,.16)}.gridl .pill{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0.75rem;min-height:7.375rem;padding:0.875rem;background:var(--tile);border-radius:var(--r-m)}.gridl .pill+.pill{border-top:0}.gridl .pill .nm,.gridl .pill .sb{white-space:normal;overflow:visible}.gridl .pill .tx{flex:none}.frows{display:grid;grid-template-columns:repeat(var(--cols,3),6.375rem);grid-auto-rows:6.375rem;column-gap:0.75rem;row-gap:1.25rem;overflow-x:auto;margin:0 -1rem;padding:0 1rem 0.375rem;scrollbar-width:none}.frows::-webkit-scrollbar{display:none}.ftile{position:relative;border-radius:0.75rem;background:var(--tile);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0.375rem 0.6875rem;cursor:pointer;overflow:hidden;transition:background .3s,transform .12s}.ftile:active{transform:scale(.96)}.ftile.lit{background:linear-gradient(180deg,var(--gold1),var(--gold2));color:var(--gold-ink)}.ftile .dots{position:absolute;left:0;right:0;top:0.75rem;display:flex;flex-wrap:wrap;justify-content:center;gap:0.4375rem 0.375rem;padding:0 0.5rem}.ftile .dots .disc{width:1.375rem;height:1.375rem}.ftile b{font-size:0.75rem;font-weight:500;line-height:1.2;text-align:center}.disc{display:block;width:100%;height:100%;border-radius:50%;background:#f9d27a;box-shadow:inset 0 0 0 0.0625rem rgba(255,255,255,.12)}.ftile:focus-visible,.sitem:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.fscrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background-color .17s,backdrop-filter .17s,-webkit-backdrop-filter .17s}.fscrim.in{background:rgba(0,0,0,.45);backdrop-filter:blur(0.625rem);-webkit-backdrop-filter:blur(0.625rem)}.fwrap{position:fixed;inset:0;z-index:75;display:flex;align-items:center;justify-content:center;pointer-events:none}.fcard{position:relative;pointer-events:auto;width:min(32.5rem,calc(100% - 2.125rem));max-height:80vh;overflow:auto;background:#26272b;border-radius:1.125rem;padding:1.25rem 1.0625rem 1.25rem;box-shadow:0 1.5rem 3.75rem rgba(0,0,0,.55);opacity:0}.fcard .ft{font-size:0.84375rem;font-weight:500;margin:0.125rem 0.1875rem 1.125rem}.fg{display:flex;flex-wrap:wrap;gap:0.625rem 0.8125rem}.sitem{width:6.375rem;flex:none;border-radius:0.6875rem;background:var(--tile);height:7.0625rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;padding:0.375rem;cursor:pointer;color:#fff;transition:background .25s,transform .12s,translate .32s cubic-bezier(.2,.8,.2,1)}.sitem:active{transform:scale(.96)}.sitem .dc{position:relative;width:3.125rem;height:3.125rem;filter:drop-shadow(0 0.1875rem 0.3125rem rgba(0,0,0,.35))}.sitem .stop{position:absolute;inset:0;display:none;align-items:center;justify-content:center}.sitem .stop i{width:1.125rem;height:1.125rem;border-radius:0.1875rem;background:#fff}.sitem.moving{background:var(--acc)}.sitem.moving .disc{opacity:0}.sitem.moving .stop{display:flex}.sitem.on:not(.moving){background:linear-gradient(180deg,var(--gold1),var(--gold2));color:var(--gold-ink)}.sitem b{font-size:0.71875rem;font-weight:500;line-height:1.2;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.sside{position:absolute;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:0.625rem;width:2.125rem;opacity:0;pointer-events:none;transition:left .32s cubic-bezier(.2,.8,.2,1),top .32s cubic-bezier(.2,.8,.2,1),opacity .24s}.sside.on{opacity:1;pointer-events:auto}.fg .sitem{position:relative;z-index:1}.sside .rbt{background:var(--tile)}.pg .pbar .lbar{display:none}.pg.lightpg{background:transparent}.pg.lightpg .pbar{background:transparent}.pg.lightpg .pbar>*:not(.lbar){display:none!important}.pg.lightpg .lbar{display:flex;flex:1;gap:0.625rem;align-items:center}.pg.lightpg .lbar .act{background:var(--tile)}.pg.lightpg .lbar .act.done{margin-left:auto}.pg.scenepg{background:var(--bg)}.pg.scenepg .pbar{background:linear-gradient(180deg,var(--sc1),var(--sc2))}.schead{display:flex;align-items:flex-end;gap:0.875rem;padding:0.75rem 1.125rem 1.125rem;background:linear-gradient(180deg,var(--sc2),var(--bg) 140%)}.schead .big{width:3rem;height:3rem;flex:none;align-self:flex-start;position:absolute;display:none}.schead .nm{flex:1;font-size:1.875rem;font-weight:700;line-height:1.1;overflow-wrap:anywhere}.schead .rbt{background:var(--tile);width:2.125rem;height:2.125rem}#hp[data-tab=automations]{background:linear-gradient(180deg,#0f1c46 0,var(--bg) 21.25rem)}.rbt.blue{background:var(--acc);width:2.25rem;height:2.25rem}.rbt.blue svg{width:1.25rem;height:1.25rem}.agroup{margin-top:1rem}.ahead{display:flex;align-items:center;gap:1rem;padding:0.375rem 0.125rem 0.625rem}.ahead .ic svg{width:1.875rem;height:1.875rem}.ahead b{flex:1;font-size:0.8125rem;font-weight:500}.ahead i{font-style:normal;color:var(--ink2);font-size:0.6875rem}.ahead .fold{background:var(--tile);width:2.125rem;height:2.125rem}.ahead .fold svg{transition:transform .2s;transform:rotate(180deg)}.agroup.folded .fold svg{transform:none}.agroup.folded .acards{display:none}.acards{display:flex;flex-direction:column;gap:0.625rem}.acard{display:flex;align-items:center;gap:0.75rem;background:rgba(255,255,255,.085);border-radius:var(--r-m);padding:0.875rem 1rem;cursor:pointer;transition:background .2s,transform .12s}.acard:active{transform:scale(.985)}.acard .tx{flex:1;min-width:0}.acard b{display:block;font-size:0.78125rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acard i{display:block;font-style:normal;font-size:0.65625rem;color:var(--ink2);margin-top:0.125rem}.acard:focus-visible{outline:0.125rem solid #fff;outline-offset:0.125rem}.room,.ltile,.rhead{transition:background-color .35s}.room:active,.ltile:active,.ctile:active,.atile:active{transform:scale(.97)}.room,.ltile,.ctile,.atile{transition:transform .12s,filter .3s}.room::before,.ltile::before,.rhead::before{content:\"\";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;background:linear-gradient(180deg,var(--gold1,#fbdb90),var(--gold2,#d6ab5b));opacity:0;transition:opacity .4s;pointer-events:none}.room.on-gold::before,.ltile.on-gold::before,.rhead.on-gold::before{opacity:1}.room>*,.ltile>*,.rhead>*{position:relative}.rhead{position:relative}.tg,.tg i{transition:background .25s,transform .25s cubic-bezier(.3,.9,.3,1)}.sl .kn{transition:left .25s cubic-bezier(.3,.9,.3,1)}.view>.in{animation:hpin .28s cubic-bezier(.2,.8,.2,1)}@keyframes hpin{from{opacity:0;transform:translateY(0.5rem)}to{opacity:1;transform:none}}.pg .pbody>*{animation:hpin .3s cubic-bezier(.2,.8,.2,1) backwards}.pg .pbody>*:nth-child(2){animation-delay:.03s}.pg .pbody>*:nth-child(3){animation-delay:.06s}.pg .pbody>*:nth-child(4){animation-delay:.09s}@media(prefers-reduced-motion:reduce){.view>.in,.pg .pbody>*{animation:none}}.pg.roompg{z-index:25}.pg.roompg .pbody{padding-bottom:calc(var(--tabs) + var(--sab) + 1.5rem)}#hp nav.tabs{background:linear-gradient(180deg,#17181c,#101115)}#hp nav.tabs button svg{width:1.6875rem;height:1.6875rem}#hp nav.tabs button[data-tab=home] svg,#hp nav.tabs button[data-tab=automations] svg{fill:currentColor;stroke:none}#hp nav.tabs button[data-tab=sync] svg,#hp nav.tabs button[data-tab=settings] svg{stroke-width:2.3}.pg.modalpg .back{display:none!important}.pg.modalpg .x{display:flex!important}.pg .pbar .act.ok:disabled{opacity:.45}.schead{flex-wrap:wrap}.schead .big{display:block!important;position:static!important;width:3.125rem;height:3.125rem;flex:none;margin-bottom:0.25rem;order:-1;flex-basis:100%;background:none}.schead .big .disc{width:2.875rem;height:2.875rem}.ctile .ic svg{width:1.625rem;height:1.625rem}.room.on-gold,.ltile.on-gold,.ftile.lit{color:var(--gold-ink);text-shadow:none}.rhead.on-gold{color:#fff;text-shadow:0 0.0625rem 0.125rem rgba(60,45,15,.35)}.pg.modalpg{top:4.125rem;border-radius:1.125rem 1.125rem 0 0;box-shadow:0 0 0 100vmax rgba(0,0,0,0);transform:translateY(calc(100% + 4.125rem));opacity:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.pg.modalpg.in{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}.pg.modalpg .pbar{border-radius:1.125rem 1.125rem 0 0;padding-top:0.875rem}.pg.modalpg.shortpg{top:auto;bottom:0}.pg.modalpg .pbody{overflow-x:hidden}.pg.lightpg{transform:none;opacity:1;transition:none}.swhead{padding:0.875rem 1.125rem 1.125rem;background:var(--bg)}.swhead .ic{display:block;margin-bottom:0.75rem}.swhead .ic svg{width:1.875rem;height:1.875rem;stroke-width:1.9}.swhead .nm{font-size:1.6875rem;font-weight:700;line-height:1.1;overflow-wrap:anywhere;font-family:\"Avenir Next\",\"Montserrat\",\"Century Gothic\",Futura,\"Segoe UI\",system-ui,sans-serif}.btiles{display:flex;gap:0.75rem;overflow-x:auto;padding:1.125rem 1rem;scrollbar-width:none;background:#17181b}.btiles::-webkit-scrollbar{display:none}.btile{flex:none;width:6.375rem;height:7.5rem;border-radius:0.75rem;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .2s}.btile:active{transform:scale(.96)}.btile.sel{box-shadow:0 0 0 0.15625rem var(--acc)}.btile .ic svg{width:1.5rem;height:1.5rem}.btile b{font-size:0.75rem;font-weight:500;text-align:center;padding:0 0.375rem}.selroom{display:flex;flex-direction:column;gap:0.875rem;margin:0 1rem 0.5rem;width:9.625rem;padding:0.875rem;border-radius:0.75rem;background:var(--tile)}.selroom .ic svg{width:1.625rem;height:1.625rem}.selroom b{display:block;font-size:0.75rem;font-weight:600}.selroom i{display:block;font-style:normal;font-size:0.6875rem;color:var(--ink2)}.hm-row .rend{flex:none;display:flex;align-items:center;justify-content:center;width:2.625rem;height:2.625rem;border-radius:50%;margin-left:0.375rem}.hm-row .rend .disc{width:2.625rem;height:2.625rem}.hm-row .rend.ico{background:#0e0f12;color:#fff}.hm-row .rend.ico svg{width:1.375rem;height:1.375rem}.pintro{padding:1.25rem 1.125rem 0.375rem;font-size:0.8125rem;line-height:1.5;color:var(--ink2)}.pintro b{color:#fff;font-weight:600}.pgrid{display:flex;flex-wrap:wrap;gap:0.625rem 0.75rem;padding:0 1rem}.pgrid .sitem{width:calc(25% - 0.5625rem);min-width:4.75rem;height:6.125rem}.pgrid .sitem .dc{width:2.875rem;height:2.875rem}.disc.dark{display:flex;align-items:center;justify-content:center;background:#0e0f12;color:#fff}.disc.dark svg{width:1.375rem;height:1.375rem}.hm .hm-row.nochev .hm-c{display:none}@supports (corner-shape:squircle){.room,.ltile,.ftile,.sitem,.btile,.ctile,.acard,.selroom,.atile,.rhead,.fcard,.dlg,.asheet,.pg.modalpg,.pg.modalpg .pbar,.hm .hm-tile,.hm .hm-note{corner-shape:squircle}.room{border-radius:1.375rem}.ltile,.ftile,.btile,.ctile,.selroom,.atile{border-radius:1.125rem}.sitem{border-radius:1rem}.acard{border-radius:1.25rem}.rhead{border-radius:0 0 2.125rem 2.125rem}.fcard{border-radius:1.75rem}.pg.modalpg,.pg.modalpg .pbar{border-radius:1.625rem 1.625rem 0 0}}.hm .hm-chips{margin:0.875rem 1rem}.hm .hm-note{margin:0.875rem 1rem}.hm .hm-actions{padding:1.5rem 1rem 0.375rem}.pintro{padding:1rem 1.125rem 0.5rem}.pintro.small{padding:0.625rem 1.125rem 0.25rem;font-size:0.75rem;color:var(--ink2)}.lbrow{display:flex;align-items:center;justify-content:space-between;padding-right:1rem}.lbrow .hm-label{flex:1}.hm-group.cyc .hm-row{touch-action:pan-y}.lifting{position:relative;z-index:60;box-shadow:0 0.625rem 1.75rem rgba(0,0,0,.45);filter:brightness(1.22);transition:none!important}.frows .ftile,.fg .sitem,.hm-group.cyc .hm-row{user-select:none;-webkit-user-select:none}.sitem.mergeable{box-shadow:0 0 0 0.1875rem #fff;transform:scale(1.04)}.fcard .fedit{position:absolute;right:0.875rem;top:0.875rem;background:var(--tile)}.dlg .pin{margin:0 0 1.125rem;background:var(--tile);border-radius:0.75rem;padding:0 0.875rem;text-align:left}.pg.wizpg .pbar{background:linear-gradient(180deg,#0e1b46 0,#15234f 60%,#1a2147 100%);padding-bottom:2.375rem}.pg.wizpg .pbar .ttl{visibility:hidden}.pg.wizpg .pbar .rbt{background:rgba(255,255,255,.16)}.pg.wizpg .pbody{position:relative;margin-top:-1.5rem;border-radius:1.5rem 1.5rem 0 0;background:var(--bg);padding:0.5rem 0 calc(var(--sab) + 6rem);overflow-y:auto}.pg.wizpg .hm-bigi{display:none}.pg.wizpg .hm .hm-tt b,.pg.wizpg .hm-tt b{font-size:1.3125rem;font-weight:600;line-height:1.25}.pg.wizpg .hm-tt i{font-size:0.78125rem;line-height:1.45}.pg.wizpg .hm-actions{position:fixed;left:0;right:0;bottom:0;z-index:5;flex-direction:row;justify-content:center;padding:0.875rem 1rem calc(var(--sab) + 0.875rem);background:var(--bg);border-top:0.0625rem solid var(--line);margin:0}.pg.wizpg .hm-btn{min-width:5.5rem;padding:0.5625rem 1.5rem;font-size:0.78125rem}.pg.wizpg .hm-btn.primary{background:var(--acc)}@supports (corner-shape:squircle){.pg.wizpg .pbody{corner-shape:squircle;border-radius:1.875rem 1.875rem 0 0}}.pg.plusbar .pbar .lbar{display:flex;margin-left:auto}.pg .pbar .lbar .rbt.blue{background:var(--acc)}.wheels{position:relative;display:flex;justify-content:center;gap:0;padding:0.375rem 1rem 0.625rem;background:var(--row)}.wheels .band{position:absolute;left:1rem;right:1rem;top:50%;height:2.25rem;margin-top:-0.75rem;border-radius:0.625rem;background:var(--tile);opacity:.55;pointer-events:none}.wheel{position:relative;flex:1;height:11.25rem;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;text-align:center}.wheel::-webkit-scrollbar{display:none}.wheel .pad{height:4.5rem}.wheel .wv{height:2.25rem;line-height:2.25rem;scroll-snap-align:center;font-size:1.0625rem;font-variant-numeric:tabular-nums}.pgrid .ptile{width:calc(50% - 0.375rem);height:6rem;border-radius:1rem;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.625rem;cursor:pointer;font-size:0.8125rem}.pgrid .ptile .ic{width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;color:#1b1c20;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.125rem}.ptile.sm{position:relative;flex:none;width:5.75rem;height:7rem;border-radius:0.875rem;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;color:#fff;font-size:0.75rem;font-weight:500;text-align:center;cursor:pointer}.ptile.sm .ic svg{width:1.5rem;height:1.5rem}.ptile.sm b{font-weight:500;padding:0 0.375rem}.ptile.sm.sel{box-shadow:0 0 0 0.15625rem var(--acc)}.ptile .minus{position:absolute;left:50%;bottom:0.625rem;transform:translateX(-50%);width:1.5rem;height:1.5rem;border-radius:50%;border:0;background:#d8353b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.ptile .minus svg{width:0.875rem;height:0.875rem;stroke-width:3}.ptile.sm:has(.minus){padding-bottom:2.25rem}.pfield{padding:0.25rem 1rem 0.5rem}.pfield input{width:100%;box-sizing:border-box}.swhead.named{display:flex;flex-wrap:wrap;align-items:center;gap:0 0.75rem}.swhead.named .ic{flex:0 0 100%}.swhead.named .nm{flex:1;min-width:0}.ltiles.areal{margin:0;padding:0 1rem 0.375rem}.wheel{-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}#hp[data-tab=sync]{background:linear-gradient(180deg,var(--sy1,#6b4a2b) 0,var(--sy2,#2a1d12) 100%)}#hp[data-tab=sync] .view{padding:0}#hp[data-tab=sync] .view>.in{max-width:none}.spp{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(var(--sat) + 0.875rem) 1rem calc(var(--tabs) + var(--sab) + 0.875rem)}.sytop{display:flex;align-items:center;gap:0.5rem;font-size:1.375rem;font-weight:700;letter-spacing:-.02em;margin:1.875rem 0 0}.sytop .mark svg{width:1.75rem;height:1.75rem;display:block}.syart{width:14.5625rem;height:14.5625rem;margin:4.5rem 0 0;background:#00000040;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0.75rem 2.5rem rgba(0,0,0,.35)}.syart img{width:100%;height:100%;object-fit:cover;display:block}.syart svg{width:3.75rem;height:3.75rem;stroke:#fff8;fill:none;stroke-width:1.6}.syart.has-art svg{display:none}.syplay{margin:1.375rem 0 0;font-size:0.65625rem;letter-spacing:.2em;text-transform:uppercase;color:#ffffffcc;text-align:center;min-height:0.875rem}.sytitle{margin:0.625rem 0 0;font-size:1.1875rem;font-weight:600;text-align:center}.sysub{margin:0.375rem 0 0;font-size:0.9375rem;color:#ffffffb0;text-align:center;min-height:1.25rem}.syset{display:flex;gap:0.875rem;width:100%;max-width:25rem;margin:auto 0 0;padding-top:1.75rem}.sycol{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.625rem}.sycap{font-size:0.625rem;letter-spacing:.2em;text-transform:uppercase;color:#ffffffb8}.sytilebtn{width:100%;height:3rem;border:0;border-radius:1.5rem;background:rgba(120,96,80,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0.375rem 0.875rem rgba(0,0,0,.2)}.sytilebtn svg{width:1.625rem;height:1.625rem;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.sytilebtn.grad svg{opacity:.9}.sybar{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:26.25rem;margin:1.125rem 0 0;padding:1.25rem 1.125rem;border-radius:1.625rem;background:rgba(18,12,9,.82)}.sywhat,.sywhere{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.375rem;min-width:0;background:none;border:0;color:#fff;padding:0;font:inherit;cursor:pointer}.sywhat{cursor:default}.sybar .sc{width:3rem;height:3rem;border-radius:50%;background:#4b4a4d;display:flex;align-items:center;justify-content:center}.sybar .sc svg{width:1.625rem;height:1.625rem;fill:#fff;stroke:#fff}.sywhat .sc svg{fill:none}.sybar i{font-style:normal;font-size:0.625rem;letter-spacing:.2em;text-transform:uppercase;color:#ffffffa8;margin-top:0.375rem}.sybar b{font-weight:400;font-size:0.8125rem;color:#ffffffd0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sygo{width:4.875rem;height:4.875rem;border-radius:50%;border:0.1875rem solid #2e68f755;background:#14183a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:border-color .2s,box-shadow .2s}.sygo.on{border-color:#2e68f7;box-shadow:0 0 0 0.0625rem #2e68f7,0 0 1.375rem #2e68f755}.sygo svg{width:2.5rem;height:2.5rem;fill:none;stroke:currentColor;stroke-width:2.4}.sypop{position:fixed;inset:0;z-index:85;opacity:0;transition:opacity .3s}.sypop.in{opacity:1}.sycard{position:absolute;left:1.25rem;right:1.25rem;top:51%;margin-top:0;background:#26272c;border-radius:1.5rem;padding:1.375rem 1.25rem 1.5rem;box-shadow:0 1.25rem 3.125rem rgba(0,0,0,.5);transform:translateY(60vh);transition:transform .5s cubic-bezier(.2,.9,.25,1)}.sypop.in .sycard{transform:translateY(-50%)}.syt{font-size:0.9375rem;font-weight:500;margin:0 0 1.625rem}.syrow{display:flex;gap:0.75rem}.sychoice{flex:1;height:3rem;border:0;border-radius:1.5rem;background:#55565b;color:#fff;display:flex;align-items:center;justify-content:center;gap:0.625rem;font-size:0.6875rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 0.3125rem 0.75rem rgba(0,0,0,.25)}.sychoice svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.sychoice.on{background:#fff;color:#16171a}.sychoice.wide{width:100%;margin-bottom:0.75rem}.sygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;padding-right:calc(100% / 4.4)}.sytile{height:7rem;border-radius:0.875rem;background:#3a3b3e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.625rem;cursor:pointer;font-size:0.8125rem;grid-column:span 1}.sytile .dc{width:3rem;height:3rem;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0.1875rem 0.5rem rgba(0,0,0,.35)}.sytile .dc svg{width:1.875rem;height:1.875rem}.sytile:first-child .dc{background:#101114;color:#fff}.sytile b{font-weight:500}.sybri{position:absolute;border-radius:1.5rem;overflow:visible;background:#ffffff1c;touch-action:none;transform:translateY(1.5rem);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .25s}.sypop.in .sybri{transform:none;opacity:1}.sybri .fillb{position:absolute;left:0;right:0;bottom:0;border-radius:1.5rem;background:linear-gradient(180deg,#bdbdbd,#808080)}.sybri .ic{position:absolute;left:0;right:0;bottom:0;height:3rem;display:flex;align-items:center;justify-content:center;color:#fff}.sybri .ic svg{width:1.625rem;height:1.625rem;fill:none;stroke:currentColor;stroke-width:2.1}.sybri .pc{position:absolute;left:50%;top:-2.25rem;transform:translateX(-50%);padding:0.25rem 0.625rem;border-radius:0.75rem;background:#1c1c20;font-size:0.6875rem;letter-spacing:.1em}.pg.plusbar .pbar .ok{display:none!important}html{background:#000;overflow:hidden}body{position:relative;width:min(100vw,calc(100vh * 9 / 16));width:min(100vw,calc(100dvh * 9 / 16));height:100vh;height:100dvh;margin:0 auto;overflow:hidden;transform:translateZ(0)}.pg::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,#2a1f1d 0,#16171a 62%);opacity:0;transition:opacity .45s;pointer-events:none}.pg.tolight::after{opacity:1}.pg .pbody,.pg .pbar{transition:opacity .3s}.pg.tolight .pbody,.pg.tolight .pbar{opacity:0}.pg.tolight .ltiles,.pg.leaving .ltiles{visibility:hidden}.pg.lightpg .lbar{animation:hpin .35s .12s backwards}.pg.lightout .lbar{opacity:0;transition:opacity .07s}html{width:100%;height:100%}body{width:100%;height:100%}.pg:not(.modalpg):not(.wizpg):not(.lightpg){bottom:calc(var(--tabs) + var(--sab))}.pg:not(.modalpg):not(.wizpg):not(.lightpg) .pbody,.pg.roompg .pbody{padding-bottom:1.5rem}:root{--tabs:3.125rem;--side:0.6875rem}#hp .view{padding-left:var(--side);padding-right:var(--side)}#hp .view .hm .hm-group{margin-left:calc(0rem - var(--side));margin-right:calc(0rem - var(--side))}#hp .view .hm .hm-label{padding-left:0.9375rem}.room{min-height:5.5rem;padding:0.875rem 1rem 0.75rem;gap:0.75rem;border-radius:0.75rem}.rooms{gap:0.75rem}.rhead{padding:calc(var(--sat) + 0.375rem) 1rem 0.75rem}.rhead .sl{margin-top:0.75rem}.rbody{padding-left:var(--side);padding-right:var(--side)}.ltiles{gap:0.6875rem;margin:0 calc(0rem - var(--side));padding-left:var(--side);padding-right:var(--side)}.ltile{width:5.8125rem;height:9.125rem}.ltile .dn{height:3.1875rem}.ctiles{gap:0.6875rem}.ctile{width:8.5625rem;max-width:none;min-height:6.125rem}#hp nav.tabs button{padding:0.3125rem 0.125rem 0.375rem;gap:0.1875rem}#hp nav.tabs button svg{width:1.625rem;height:1.625rem}.pg.modalpg{top:max(calc(var(--sat) + 0.4375rem),1.75rem)}.frows{grid-template-columns:repeat(var(--cols,3),5.8125rem);grid-auto-rows:6.375rem;column-gap:0.6875rem;row-gap:0.75rem;margin:0 calc(0rem - var(--side));padding:0 var(--side) 0.375rem}.ftile .dots{top:0.6875rem;gap:0.4375rem 0.4375rem;padding:0 0.5625rem}.ftile .dots .disc{width:1.1875rem;height:1.1875rem}.btiles{gap:0.375rem;padding:0.875rem 0.5rem}.btile{width:6.3125rem;height:6.625rem}.pg:not(.modalpg):not(.wizpg):not(.lightpg)::after{bottom:calc(0rem - var(--tabs) - var(--sab))}.pg.leaving::after{transition:opacity .13s .13s linear}.pg.leaving .pbody,.pg.leaving .pbar{transition:opacity .13s .13s linear}.fwrap{display:block}.fcard{position:absolute;left:0.875rem;width:calc(100% - 2.75rem);max-height:none;overflow:visible;padding:0.75rem 0.875rem 0.875rem;border-radius:0.875rem}.fcard .ft{font-size:0.75rem;margin:0.25rem 0.125rem 0.75rem}.fcard .fedit{right:0.625rem;top:0.5rem;width:1.625rem;height:1.625rem}.fg{position:relative;display:grid;grid-template-rows:repeat(2,6.375rem);grid-auto-flow:column;grid-auto-columns:5.8125rem;gap:0.6875rem;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0 -0.875rem;padding:0 0.875rem 0.125rem;scrollbar-width:none;overscroll-behavior-x:contain}.fg::-webkit-scrollbar{display:none}.fg .sitem{width:5.8125rem;height:6.375rem}.fg .sitem .dc{width:2.75rem;height:2.75rem}.ftile.loose .dots{top:0.875rem;padding:0}.ftile.loose .dots .disc{width:2.75rem;height:2.75rem}.rhead.edit .rr .ic svg{width:1.5rem;height:1.5rem}.rhead.edit .rr .nm{margin-left:0.625rem}.rhead.edit .act{border:0;background:var(--tile);color:#fff;border-radius:1rem;padding:0.5rem 0.875rem;font-size:0.6875rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}.rhead.edit .sl.off{height:0.5rem;border-radius:0.25rem;background:rgba(255,255,255,.12);margin-top:0.875rem}.rhead.edit .sl.off:before{display:none}.lb.lbrow{display:flex;align-items:center;gap:0.5rem;min-height:1.875rem}.lb.lbrow>span{flex:1}.lb.lbrow .selall{border:0.0625rem solid #45464d;background:#1f2024;color:#fff;border-radius:0.9375rem;padding:0.4375rem 0.8125rem;font-size:0.625rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.lb.lbrow .sortb{width:1.75rem;height:1.75rem;background:#2d2e33}.rbody.editing .ftile,.rbody.editing .ltile,.rbody.editing .ctile{transition:box-shadow .15s,opacity .15s}.rbody.editing .sel{box-shadow:0 0 0 0.15625rem var(--acc)}.rbody.editing .tg{pointer-events:none}.editbar{position:absolute;left:0;right:0;bottom:calc(0rem - var(--tabs) - var(--sab));height:calc(var(--tabs) + var(--sab));padding-bottom:var(--sab);z-index:6;display:flex;justify-content:space-around;align-items:center;background:linear-gradient(180deg,#17181c,#101115)}.editbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.25rem;background:none;border:0;color:#fff;font-size:0.59375rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}.editbar button svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hp[data-tab=sync] .view{display:flex;flex-direction:column;overflow:hidden}#hp[data-tab=sync] .view>.in{flex:1;min-height:0;display:flex;flex-direction:column}.spp{flex:1;min-height:0;height:100%;overflow:hidden}.sytop{margin-top:clamp(0.5rem,3%,1.875rem);flex:none}.syart{width:auto;height:auto;flex:0 1 14.5625rem;min-height:6rem;aspect-ratio:1;margin-top:clamp(0.875rem,7%,4.5rem)}.syplay,.sytitle,.sysub,.syset,.sybar{flex:none}.syset{padding-top:0.875rem}.pg.framebar .pbar .back{display:none!important}.pg.framebar .pbar .x{display:flex!important}.lbtitle{flex:1;padding:1rem 1.125rem 0.625rem;font-size:0.71875rem;font-weight:600}.btile b{font-size:0.625rem;white-space:nowrap;padding:0 0.25rem}.pintro.bigask{padding:2.75rem 1.125rem 1.375rem;font-size:0.84375rem}.pintro.smart{font-size:0.71875rem;line-height:1.45;padding:1.25rem 1.125rem 0.375rem}.lightsbar{display:flex;align-items:center;justify-content:space-between;padding-right:1rem}.colorsbtn{display:flex;align-items:center;gap:0.5rem;border:0;border-radius:1.125rem;background:#3a3b40;color:#fff;padding:0.5625rem 0.875rem;font-size:0.65625rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}.colorsbtn svg{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.resetbtn{display:block;margin:2.125rem auto 1.875rem;border:0;border-radius:1.5rem;background:#3a3b40;color:#fff;padding:0.875rem 2.125rem;font-size:0.75rem;font-weight:500;cursor:pointer}.lightsbar{padding:0.875rem 1rem 0.875rem 0}.lightsbar .lbtitle{padding:0 1.125rem}.resetbtn{position:sticky;bottom:1.5rem;margin-top:2.5rem;box-shadow:0 0.25rem 0.875rem rgba(0,0,0,.4)}.pg.scenepg{background:radial-gradient(75% 36% at 14% 24%,var(--sc1),transparent 72%),radial-gradient(65% 34% at 92% 6%,var(--sc2),transparent 72%),radial-gradient(60% 30% at 56% 36%,var(--sc3),transparent 74%),var(--bg)}.pg.scenepg .pbar{background:rgba(255,255,255,.13);backdrop-filter:blur(0.875rem)}.pg.scenepg .schead{background:none}.pg.scenepg .hm-group{background:rgba(37,38,42,.3)}.pg.scenepg .hm-label{background:none}.deletebtn{display:block;margin:0 auto 2.5rem;border:0.125rem solid #c0302e;border-radius:1.625rem;background:#3b1b1d;color:#fff;padding:0.8125rem 2.125rem;font-size:0.75rem;font-weight:500;cursor:pointer}.spsheet{background:#25262a;padding:1.625rem 1.125rem 1rem;text-align:center}.spcap{display:block;font-size:0.59375rem;letter-spacing:.12em;color:var(--ink2)}.spval{display:block;font-size:0.8125rem;font-weight:500;margin:0.125rem 0 1.5rem}.sptrack{position:relative;height:0.625rem;border-radius:0.3125rem;background:#3d3e43;margin:0 0.75rem;touch-action:none;cursor:pointer}.spfill{position:absolute;left:0;top:0;bottom:0;border-radius:0.3125rem;background:#3d3e43}.spthumb{position:absolute;top:50%;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;margin:-0.75rem 0 0 -0.75rem;box-shadow:0 0.0625rem 0.25rem rgba(0,0,0,.4)}.spticks{display:flex;justify-content:space-between;margin:0.875rem 0.125rem 0;font-size:0.625rem;color:var(--ink2)}.spticks i{font-style:normal;width:0.75rem;text-align:center}.pg.scenepg .pintro{padding:1.125rem 1.125rem}.pg.scenepg .pill.slide{background:none}.pg.wizpg.artpg .pbar{position:relative;padding-bottom:20.625rem}.mwart{position:absolute;left:0;right:0;top:4rem;display:flex;justify-content:center;pointer-events:none}.mwart svg{width:21.25rem;height:17.6875rem}.mwart.cone .heat,.mwart.heat .cone{display:none}.pg.wizpg.artpg .notec{font-size:0.6875rem;line-height:1.5;padding:0.25rem 1.125rem}.pg.wizpg.artpg .hm .hm-tt b{font-size:1.0625rem}.pg.wizpg .pbar{padding-bottom:5.625rem}.pg.wizpg.artpg .pbar{padding-bottom:20.625rem}.pg.wizpg .hm-title{margin-bottom:0.375rem}.pg.wizpg .hm-title+.notec{margin-top:0}.mwart.house svg{width:18.75rem;height:16.25rem}.mwart.house{top:3.75rem}.mwart svg{stroke:none;fill:none}.pg.wizpg .notec{font-size:0.6875rem;line-height:1.5}.mwart.arrow .cone,.mwart.arrow .heat{display:none}.mwart .arrow{display:none}.mwart.arrow .arrow{display:block}.mwart.plain .cone,.mwart.plain .heat,.mwart.plain .arrow{display:none}.pg.wizpg .hm-group.calbar{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;background:var(--bg);border-top:0.0625rem solid var(--line);z-index:5;padding-bottom:var(--sab,0rem)}.calbar .hm-row{justify-content:center;background:none;min-height:4.375rem;gap:0.75rem}.calbar .hm-row:before{content:\"\";position:static;width:1.375rem;height:1.375rem;box-sizing:border-box;border-radius:50%;border:0.1875rem solid #4a4b50;border-top-color:#a8aab2;background:none;animation:calspin 1s linear infinite;flex:none}.calbar .hm-n{font-size:0.625rem;color:var(--ink2);font-weight:400}@keyframes calspin{to{transform:rotate(360deg)}}.addtitle{padding:0.375rem 1.125rem 0.25rem;font-size:1.25rem;font-weight:600}.pg.wizpg .gridl.g2{gap:0.75rem;padding:0.375rem 1rem 0}.pg.wizpg .gridl.g2 .pill{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;height:6.125rem;padding:1rem 0.875rem 0.875rem;background:#2d2e32;border-radius:0.875rem}.pg.wizpg .gridl.g2 .pill .ic{background:none;width:auto;height:auto}.pg.wizpg .gridl.g2 .pill .ic svg{width:1.625rem;height:1.625rem}.pg.wizpg .gridl.g2 .pill .tx{display:block}.pg.wizpg .gridl.g2 .pill .nm{font-size:0.65625rem;font-weight:600}.pg.wizpg .gridl.g2 .pill .sb,.pg.wizpg .gridl.g2 .pill .vl{display:none}.pgrid.scrows{display:block;overflow-x:auto;padding:0.25rem 1rem 0.75rem;scrollbar-width:none}.pgrid.scrows .scr{display:flex;align-items:center;gap:0.75rem;width:max-content;margin-bottom:0.75rem}.pgrid.scrows::-webkit-scrollbar{display:none}.pgrid.scrows .sitem{width:5.875rem;height:6.5rem}.pgrid.scrows .scpen{flex:none}.pg .pgrid:not(.scrows){display:flex;flex-wrap:wrap;gap:0.75rem;padding:0.25rem 1rem 0.75rem}.btile{justify-content:flex-start;padding-top:1.375rem}.btile .ic{height:2.75rem;display:flex;align-items:center;justify-content:center}.btile.wordmark .ic svg{width:2.375rem;height:2.375rem;stroke:none}";
 /* The host of the Hue dashboard panel: what the Hue Plus pages expect of the dashboard they run in (the plugin API, version 1, which Home Control also offers), made for this panel.
  It gives them Home Assistant's states and registries, service calls, rows and sliders, sheets that open over the tab (with the "unsaved changes" question), dialogs and toasts, in the Hue app's look.
  The pages themselves (the Hue Plus menu, the wizards, the Spotify sync and the sync box) are the very same files Home Control loads; nothing here knows about them except the registration they make.
@@ -711,7 +711,7 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
 
   var PAGES = {};
   /* The pages the app opens as a popup over the page behind (it slides up from the bottom, with an X and DONE or SAVE): a switch and what its buttons do, a light's settings, a scene's. The rest are pushed from the right, with an arrow. */
-  var MODAL = { "app-rename": 1, "app-devinfo": 1, "app-btnctl": 1, "app-btnlights": 1, "hue-ed-lights": 1, "hue-ed-fade": 1, "hue-ed-bri": 1, "hue-wz-pick": 1, "hue-wz-point": 1, "app-speed": 1, "hue-switch": 1, "hue-button": 1, "hue-press": 1, "hue-cycle": 1, "hue-time": 1, "hue-tslot": 1, "hue-cslot": 1, "hue-pick-scene": 1, "hue-light": 1, "hue-pw": 1, "hue-fn": 1, "hue-or": 1, "hue-od": 1, "hue-perf": 1, "hue-end": 1, "hue-escene": 1, "app-scene": 1, "app-press": 1, "app-smart": 1, "hue-bridge": 1, "hue-area": 1, "hue-marea": 1, "hue-group": 1, "hue-routine": 1, "hue-bname": 1, "hue-gname": 1, "hue-mname": 1, "hue-zch": 1, "app-devinfo": 1, "app-areaadd": 1, "app-place": 1, "app-balance": 1, "app-syncarea": 1 };
+  var MODAL = { "app-rename": 1, "app-devinfo": 1, "app-btnctl": 1, "app-btnlights": 1, "hue-ed-lights": 1, "hue-ed-fade": 1, "hue-ed-bri": 1, "hue-wz-pick": 1, "hue-wz-point": 1, "app-speed": 1, "hue-switch": 1, "hue-device": 1, "hue-ct-lights": 1, "hue-ct-open": 1, "hue-ct-close": 1, "hue-ct-after": 1, "hue-ct-timeout": 1, "hue-ct-act": 1, "hue-button": 1, "hue-press": 1, "hue-cycle": 1, "hue-time": 1, "hue-tslot": 1, "hue-cslot": 1, "hue-pick-scene": 1, "hue-light": 1, "hue-pw": 1, "hue-fn": 1, "hue-or": 1, "hue-od": 1, "hue-perf": 1, "hue-end": 1, "hue-escene": 1, "app-scene": 1, "app-press": 1, "app-smart": 1, "hue-bridge": 1, "hue-area": 1, "hue-marea": 1, "hue-group": 1, "hue-routine": 1, "hue-bname": 1, "hue-gname": 1, "hue-gicon": 1, "hue-mname": 1, "hue-zch": 1, "app-devinfo": 1, "app-areaadd": 1, "app-place": 1, "app-balance": 1, "app-syncarea": 1 };
   var LAYERS = []; /* {root, body, key, list, popguard, check, done}, the first opened first */
   var SHEET = null; /* the layer on top, while there is one */
   var SESSION = {}; /* what the pages ask HC.sheet for: it changes whenever the pages close or the tab changes, which is when what they read is read again */
@@ -1156,6 +1156,8 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
     },
     /* which lights stand for other lights: Home Control's own question, this panel draws Hue's rooms and zones itself */
     registerGroupCheck: function () {},
+    /* the panel draws its own icons (icons.json and HP_EXTRA_ICONS) */
+    registerIcons: function () {},
     registerPlayback: function (d) {
       REGISTERED.playback.push(d);
     },
@@ -1200,6 +1202,8 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
     addStrings: window.HomeControl.addStrings,
   };
 })();
+
+var HUE_LOGO_PATH = "M140.996 642.255H188.335V551.582H140.996V642.255ZM313.16 642.255H360.499V551.582H313.16V642.255ZM569.33 551.582C568.878 562.284 566.62 571.646 562.617 579.383C558.071 588.203 551.297 595.037 542.492 599.718C533.717 604.384 522.067 606.763 507.827 606.763C493.618 606.763 481.968 604.384 473.178 599.718C464.372 595.037 457.599 588.203 453.053 579.383C449.065 571.646 446.807 562.284 446.325 551.582H398.927C399.122 570.818 403.126 587.601 410.833 601.464C418.75 615.658 430.852 626.887 446.807 634.789C462.792 642.722 483.323 646.741 507.827 646.741C532.347 646.741 552.878 642.722 568.878 634.789C584.833 626.887 596.92 615.658 604.822 601.464C612.544 587.601 616.548 570.818 616.759 551.582H569.33ZM398.927 514.554H446.25V429.706H398.927V514.554ZM569.435 514.554H616.774V429.706H569.435V514.554ZM704.21 513.034C713.407 482.268 742.126 463.152 779.184 463.152C820.065 463.152 848.197 488.695 851.78 513.38L852.186 516.195H703.277L704.21 513.034ZM660.74 515.502L660.62 516.165H640.059C639.081 521.719 638.569 527.393 638.569 533.038C638.569 538.682 639.081 544.372 640.059 549.941H659.596L659.702 550.634C666.731 608.117 715.725 646.741 781.623 646.741C839.512 646.741 875.502 615.703 889.018 588.76L849.763 574.476C836.201 595.714 810.778 608.388 781.623 608.388C739.974 608.388 708.756 585.825 702.118 550.905L701.938 549.941L895.867 549.64V533.309C895.867 469.895 848.89 425.612 781.623 425.612C719.443 425.612 670.855 461.737 660.74 515.502ZM140.996 379.117V514.554H190.653C197.757 485.082 219.944 468.856 253.178 468.856C284.185 468.856 304.731 485.082 311.143 514.554H360.032C355.697 458.847 321.439 425.612 268.291 425.612C235.838 425.612 207.225 437.247 189.749 457.552L188.319 459.223V351.18C169.143 356.117 152.375 366.006 140.996 379.117Z";
 
 /* Hue Plus in the dashboard: its pages in Settings (the bridge, lights, switches, MotionAware areas, entertainment areas, updates and more), the entertainment areas in the
  area editor, and the Hue effects page's data are Hue Plus's own, not the dashboard's (decision D-25). Home Control loads this file for administrators when Hue Plus is
@@ -1299,6 +1303,89 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
+  "hc_sensors": "Sensors",
+  "dv_syncing": "Syncing",
+  "hrw_icon": "Icon",
+  "hrw_a_living_room": "Living room",
+  "hrw_a_bedroom": "Bedroom",
+  "hrw_a_kitchen": "Kitchen",
+  "hrw_a_dining": "Dining",
+  "hrw_a_bathroom": "Bathroom",
+  "hrw_a_office": "Office",
+  "hrw_a_kids_bedroom": "Kids bedroom",
+  "hrw_a_guest_room": "Guest room",
+  "hrw_a_nursery": "Nursery",
+  "hrw_a_hallway": "Hallway",
+  "hrw_a_front_door": "Front door",
+  "hrw_a_staircase": "Staircase",
+  "hrw_a_toilet": "Toilet",
+  "hrw_a_lounge": "Lounge",
+  "hrw_a_tv": "TV",
+  "hrw_a_recreation": "Recreation",
+  "hrw_a_man_cave": "Man cave",
+  "hrw_a_computer": "Computer",
+  "hrw_a_studio": "Studio",
+  "hrw_a_music": "Music",
+  "hrw_a_reading": "Reading",
+  "hrw_a_gym": "Gym",
+  "hrw_a_closet": "Closet",
+  "hrw_a_storage": "Storage",
+  "hrw_a_laundry_room": "Laundry room",
+  "hrw_a_garage": "Garage",
+  "hrw_a_driveway": "Driveway",
+  "hrw_a_carport": "Carport",
+  "hrw_a_garden": "Garden",
+  "hrw_a_terrace": "Terrace",
+  "hrw_a_balcony": "Balcony",
+  "hrw_a_porch": "Porch",
+  "hrw_a_barbecue": "Barbecue",
+  "hrw_a_pool": "Pool",
+  "hrw_a_home": "Home",
+  "hrw_a_downstairs": "Downstairs",
+  "hrw_a_upstairs": "Upstairs",
+  "hrw_a_top_floor": "Top floor",
+  "hrw_a_attic": "Attic",
+  "hrw_a_other": "Other",
+  "ct_opened": "Sensor opened",
+  "ct_closed": "Sensor closed",
+  "ct_open_hint": "Set the behavior you want to occur when the contact sensor opens.",
+  "ct_what_next": "What happens next?",
+  "ct_after_set_time": "After set time",
+  "ct_after": "After\u2026",
+  "ct_minute": "minute",
+  "ct_minutes": "minutes",
+  "ct_open_timeout": "Open state time-out",
+  "ct_duration": "Duration",
+  "ct_disabled": "Disabled",
+  "ct_timeout_hint": "Set a time-out behavior if the sensor is placed on something that may occasionally stay open. After this duration of time, the lights will go to the Sensor closed setting.",
+  "ct_my_scenes": "My scenes",
+  "ct_suggestions": "Suggestions",
+  "ct_bright": "Bright",
+  "ct_last_on_state": "Last on state",
+  "ct_entire_zone": "Entire Zone",
+  "ct_set_in_app": "This sensor's automation has settings this page does not know, so it is left as it is. Change it in the Hue app.",
+  "dv_device": "Device",
+  "dv_readings": "Readings",
+  "dv_battery": "Battery",
+  "dv_on": "On",
+  "dv_off": "Off",
+  "dv_open": "Open",
+  "dv_closed": "Closed",
+  "dv_motion": "Motion",
+  "dv_no_motion": "No motion",
+  "dv_tampered": "Tampered",
+  "dv_not_tampered": "Not tampered",
+  "dv_unreachable": "Not reachable",
+  "dv_t_contact": "Contact",
+  "dv_t_tamper": "Tamper",
+  "dv_t_motion": "Motion",
+  "dv_t_camera_motion": "Camera motion",
+  "dv_t_temperature": "Temperature",
+  "dv_t_light_level": "Light level",
+  "dv_t_button": "Button",
+  "dv_t_relative_rotary": "Dial",
+  "app_k_contact": "Contact sensors",
+  "app_k_accessory": "Switches",
   "scene_kind_plugin": "Hue scene",
   "scene_source_plugin": "Hue scenes of these lights' areas",
   "scene_source_plugin_sub": "Scenes made on the bridge",
@@ -1525,6 +1612,8 @@ var PLUGIN_STRINGS = {
   "hm_this_area_is_on_the_bridge": "The bridge's own area: saving writes it to the bridge",
   "hm_this_light_streams": "This light streams for the area",
   "hm_time": "time",
+  "hm_time_title": "Time",
+  "hm_scene_title": "Scene",
   "hm_time_based_light": "Time-based light",
   "hm_time_based_light_sub": "Your lights will mimic natural light based on the time of day or a custom schedule",
   "hm_time_based_note": "The lights show the scene of the latest time that has passed. Pressing again within the time before it restarts goes to the next one.",
@@ -2031,10 +2120,8 @@ var PLUGIN_STRINGS = {
   "app_colors": "Colors",
   "app_scene_look": "Colors and effects",
   "app_scene_look_sub": "Colour wheel, white and effects for each light",
-  "app_colors_sub": "Give the colors out to the lights again",
-  "app_colors_when_saved": "The colors are given out again when you save",
+  "app_scene_look_opening": "Opening…",
   "app_reset_scene": "Reset scene",
-  "app_reset_when_saved": "The scene is reset when you save",
   "app_scene_brightness": "Scene brightness",
   "app_dynamic_scene": "Dynamic scene",
   "app_dynamic_speed": "Dynamic speed",
@@ -2101,16 +2188,31 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .hm-row .rend.ico svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.9}\n" +
   ".sheet .hm .hm-row.nochev .hm-c{display:none}\n" +
   /* a switch: its name with its picture, the buttons as tiles, the lights it acts on */
-  ".sheet .swhead{display:flex;align-items:center;gap:0.875rem;padding:0.25rem 0.375rem 0.875rem}\n" +
+  ".sheet .swhead{display:flex;align-items:center;gap:0.875rem;padding:0.25rem 1rem 0.875rem}\n" +
   ".sheet .swhead .ic{flex:none}\n" +
   ".sheet .swhead .ic svg{width:1.875rem;height:1.875rem;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .swhead .nm{flex:1;font-size:1.375rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere}\n" +
-  ".sheet .btiles{display:flex;gap:0.625rem;overflow-x:auto;padding:0.25rem 0.125rem 0.875rem;scrollbar-width:none}\n" +
+  ".sheet .btiles{display:flex;gap:0.625rem;overflow-x:auto;padding:0.25rem 0 0.875rem;scrollbar-width:none}\n" +
   ".sheet .btiles::-webkit-scrollbar{display:none}\n" +
-  ".sheet .btile{flex:none;width:6rem;height:6.5rem;border-radius:var(--r-s);background:var(--f-raise);border:0.0625rem solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;cursor:pointer}\n" +
+  ".sheet .btile{flex:1 1 0;min-width:4.75rem;height:6.5rem;border-radius:var(--r-s);background:var(--f-raise);border:0.0625rem solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1rem;gap:0.75rem;cursor:pointer}\n"
+  + ".sheet .btile.wordmark .ic svg{width:2.125rem;height:2.125rem;stroke:none}\n" +
   ".sheet .btile.sel{border-color:var(--acc);box-shadow:0 0 0 0.0625rem var(--acc)}\n" +
+  /* the headings, their round buttons and the rows without a card share the inset of the text in the cards */
+  ".sheet .swhead~.lbrow,.sheet .swhead~div .lbrow{padding:0 1rem;margin-left:0;margin-right:0}\n" +
+  ".sheet .swhead~.hm-label,.sheet .swhead~div .hm-label{padding-left:1rem;margin-left:0}\n" +
+  ".sheet .swhead~.hm-row,.sheet .swhead~div>.hm-row{padding-left:1rem;padding-right:1rem}\n" +
   ".sheet .btile .ic svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}\n" +
   ".sheet .btile b{font-size:var(--fs-s);font-weight:500;text-align:center;padding:0 0.375rem}\n" +
+  ".sheet .hm-row.busy{pointer-events:none}\n" +
+  ".sheet .hm-row.busy .hm-i{position:relative}\n" +
+  ".sheet .hm-row.busy .hm-i svg{visibility:hidden}\n" +
+  ".sheet .hm-row.busy .hm-i:after{content:'';position:absolute;left:50%;top:50%;width:1.25rem;height:1.25rem;margin:-0.625rem 0 0 -0.625rem;box-sizing:border-box;border-radius:50%;border:0.125rem solid var(--f-line2);border-top-color:var(--ink);animation:hpbusy .8s linear infinite}\n" +
+  "@keyframes hpbusy{to{transform:rotate(360deg)}}\n" +
+  "@media(prefers-reduced-motion:reduce){.sheet .hm-row.busy .hm-i:after{animation:none}}\n" +
+  ".sheet .hpk-list{margin:0 0 var(--sp);border-radius:var(--r-m);background:var(--f-raise);border:0.0625rem solid var(--f-line2);overflow:hidden}\n" +
+  ".sheet .hpk-n{font-size:var(--fs-l);font-weight:500}\n" +
+  ".sheet .hpk-s{font-size:var(--fs-s)}\n" +
+  ".sheet .rnname{width:100%;margin:0 0 var(--sp);padding:1rem;border:0.0625rem solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);font-size:var(--fs-l)}\n" +
   ".sheet .selroom{display:flex;align-items:center;gap:0.75rem;margin:0 0 var(--sp);padding:0.75rem 0.875rem;border-radius:var(--r-row);background:var(--f-raise);border:0.0625rem solid var(--f-line2)}\n" +
   ".sheet .selroom .ic svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .selroom b{display:block;font-size:var(--fs-m);font-weight:600}\n" +
@@ -2132,7 +2234,7 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .lightsbar{margin:var(--sp-head)}\n" +
   ".sheet .colorsbtn,.sheet .resetbtn,.sheet .deletebtn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;border:0.0625rem solid var(--f-line2);border-radius:62.4375rem;background:var(--f-raise);color:var(--ink);padding:0.625rem 1.125rem;font-size:var(--fs-m);font-weight:600;cursor:pointer}\n" +
   ".sheet .colorsbtn svg{width:1.0625rem;height:1.0625rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n" +
-  ".sheet .resetbtn,.sheet .deletebtn{display:flex;margin:0.75rem auto}\n" +
+  ".sheet .resetbtn,.sheet .deletebtn{display:flex;width:100%;margin:0.75rem 0}\n" +
   ".sheet .deletebtn{border-color:#c0504e;color:#ff9b97}\n" +
   ".sheet .spsheet{padding:1.25rem 1rem 0.5rem;text-align:center}\n" +
   ".sheet .spcap{display:block;font-size:var(--fs-xs);letter-spacing:.14em;color:var(--ink2)}\n" +
@@ -2148,6 +2250,21 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .ptile b{font-weight:500;padding:0 0.375rem}\n" +
   ".sheet .ptile .minus{position:absolute;left:50%;bottom:0.5rem;transform:translateX(-50%);width:1.5rem;height:1.5rem;border-radius:50%;border:0;background:#d8353b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}\n" +
   ".sheet .ptile .minus svg{width:0.875rem;height:0.875rem;fill:none;stroke:currentColor;stroke-width:2.4}\n" +
+  ".sheet .hm-group:empty{display:none}\n" +
+  ".sheet .hm .hm-row.radio.checked .hm-ck{background:var(--acc);border-color:var(--acc)}\n" +
+  ".sheet .hm-group.cards{border:0;margin:0 0 var(--sp)}\n" +
+  ".sheet .hm-group.cards .hm-row{border-radius:var(--r-row)}\n" +
+  ".sheet .hm-title .hm-pen{top:50%;bottom:auto;margin-top:-1.1875rem}\n" +
+  ".sheet .hwe-head .hwe-pen{margin-top:-1.5625rem}\n" +
+  ".sheet .hwe-lcard{background:none;padding:0}\n" +
+  ".sheet .hwe-lcard .selroom{margin:0 0 var(--sp)}\n" +
+  ".sheet .hwe-lh{padding:var(--sp) 0.375rem}\n" +
+  ".sheet .pgrid.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch;gap:0.625rem}\n" +
+  ".sheet .pgrid.links .ptile{display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:0.75rem 0.375rem;border-radius:var(--r-row);background:var(--f-raise);border:0.0625rem solid var(--f-line2);text-align:center;font-size:var(--fs-s);cursor:pointer}\n" +
+  ".sheet .pgrid.links .ptile .ic{width:2.25rem;height:2.25rem;border-radius:50%;background:var(--f-line2);display:flex;align-items:center;justify-content:center}\n" +
+  ".sheet .pfield{margin:0 0 var(--sp)}\n" +
+  ".sheet .pfield input{display:block;width:100%;box-sizing:border-box;padding:1rem;border:0.0625rem solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);color:inherit;font:inherit;font-size:var(--fs-l)}\n" +
+  ".sheet .ptile.sm .minus{left:auto;right:0.25rem;top:0.25rem;bottom:auto;transform:none}\n" +
   /* automations: groups of cards */
   ".sheet .agroup{margin-top:var(--sp)}\n" +
   ".sheet .ahead{display:flex;align-items:center;gap:0.75rem;padding:0.375rem 0.25rem 0.625rem}\n" +
@@ -2738,7 +2855,7 @@ function hpSaveBridge(leave) {
 /* What the bridge said, by kind of resource. Everything the menu shows is read once, when the menu opens (one loading screen); after that every page draws at once from here.
    The edits of a device are not written here but kept as a draft (hmdraft.js) until that device is saved. */
 var HM = {};
-var HM_KINDS = ["accessories", "scenes", "rooms", "zones", "entertainment_areas", "motion_areas", "automations", "apps", "bridge", "devices", "home_and_away"];
+var HM_KINDS = ["accessories", "scenes", "rooms", "zones", "entertainment_areas", "motion_areas", "automations", "apps", "bridge", "devices", "home_and_away", "controls"];
 var HM_READY = false;
 var HM_READING = null;
 
@@ -2809,6 +2926,7 @@ function hmBox(b) {
 /* The big heading under the popup's title bar: an icon, a name and, when given, a second line. `name` may be a function (read again whenever the page refreshes). */
 function hmTitle(icon, name, sub) {
   var t = mk("div", "hm-title", "<span class='hm-bigi'>" + svg(icon) + "</span><span class='hm-tt'><b></b><i></i></span>");
+  if (!icon) t.removeChild(t.firstChild);
   var nm = t.querySelector("b"),
     sb = t.querySelector("i");
   t.refresh = function () {
@@ -3585,7 +3703,7 @@ function hmRoutines(b) {
               title: x.name,
               sub: x.script || "",
               val: x.enabled ? _T("on_2") : _T("off"),
-              tap: "hue-routine:" + x.id,
+              tap: hpAutoPage(x),
             });
           })
         )
@@ -4177,8 +4295,8 @@ HP_PAGES["hue-or"] = ["mounting_direction", "axis", hmPick("hue-or")];
 HP_PAGES["hue-od"] = ["segment_order", "swap", hmPick("hue-od")];
 HP_PAGES["hue-switches"] = ["hm_switches", "cog", hmSwitches];
 HP_PAGES["hue-time"] = ["hm_time_based_light", "clock", hmTimePage];
-HP_PAGES["hue-tslot"] = ["hm_time", "clock", hmTimeSlot];
-HP_PAGES["hue-cslot"] = ["hm_scene", "scene", hmCycleSlot];
+HP_PAGES["hue-tslot"] = ["hm_time_title", "clock", hmTimeSlot];
+HP_PAGES["hue-cslot"] = ["hm_scene_title", "scene", hmCycleSlot];
 HP_PAGES["hue-apps"] = ["hm_applications", "lock", hmApps];
 HP_PAGES["hue-routines"] = ["routines_and_automations", "clock", hmRoutines];
 HP_PAGES["hue-end"] = ["hm_when_sync_stops", "target", hmEnd];
@@ -4303,10 +4421,15 @@ function hpRenamePage(b, id) {
   hmBox(b);
   hpRoot(b).classList.add("shortpg");
   var hue = A(id).hue_light_id,
-    st = HPRENAME[id] || (HPRENAME[id] = { name: hpName(id), type: null, read: false }),
+    device = hmList("controls")
+      .concat(hmList("accessories"))
+      .filter(function (x) {
+        return x.id === id;
+      })[0],
+    st = HPRENAME[id] || (HPRENAME[id] = { name: device ? device.name : hpName(id), type: null, read: false }),
     big = mk("div", "rnbig");
   function paintBig() {
-    var icon = hpArchetypeIcon(st.type) || "lamp";
+    var icon = device ? hpdvIcon(device) : hpArchetypeIcon(st.type) || "lamp";
     big.innerHTML = svg(icon);
   }
   /* the light's type now, from the bridge */
@@ -4335,7 +4458,7 @@ function hpRenamePage(b, id) {
     st.name = field.value;
   });
   b.appendChild(field);
-  HP_ARCHETYPES.forEach(function (g) {
+  (device ? [] : HP_ARCHETYPES).forEach(function (g) {
     b.appendChild(hmLabel(_T(g[0])));
     var grid = mk("div", "rngrid");
     g[2].forEach(function (type) {
@@ -4363,8 +4486,8 @@ function hpRenamePage(b, id) {
       toast(_T("app_name_needed"));
       return;
     }
-    var data = { resource: "light", id: hue, name: name };
-    if (st.type) data.archetype = st.type;
+    var data = { resource: device ? "device" : "light", id: device ? id : hue, name: name };
+    if (st.type && !device) data.archetype = st.type;
     hpCall("hue_plus", "set_name", data).then(
       function () {
         delete HPRENAME[id];
@@ -4425,11 +4548,24 @@ HP_PAGES["app-btnlights"] = ["app_selected_lights", "home", hpButtonLightsPage];
 
 /* Icons Home Control's set does not have (the panel's own table has them too: see HOST_ICONS in shell.js). */
 var HP_EXTRA_ICONS = {
+  /* sensors and the icons of rooms (the panel's table has the same ones) */
+  contact: "<rect x='6' y='3' width='7' height='18' rx='1.5'/><circle cx='9.5' cy='8' r='1.6'/><rect x='15.5' y='3' width='3.5' height='6' rx='1'/>",
+  kitchen: "<path d='M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z'/><path d='M3 10h18M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3'/>",
+  dining: "<path d='M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 3c-2 0-3 3-3 6s1 4 3 4v8'/>",
+  door: "<path d='M6 21V3h12v18'/><path d='M4 21h16'/><circle cx='14.5' cy='12' r='.9'/>",
+  stairs: "<path d='M4 20h4v-4h4v-4h4V8h4'/>",
+  tree: "<path d='M12 3l6 8h-3l4 5H5l4-5H6z'/><path d='M12 16v5'/>",
+  car: "<path d='M4 16v-4l2-5h12l2 5v4z'/><path d='M4 12h16'/><circle cx='8' cy='17' r='1.6'/><circle cx='16' cy='17' r='1.6'/>",
+  closet: "<rect x='5' y='3' width='14' height='18' rx='1'/><path d='M12 3v18M10 11v2M14 11v2'/>",
+  computer: "<rect x='3' y='5' width='18' height='11' rx='1.5'/><path d='M9 20h6M12 16v4'/>",
   headphones: "<path d='M4 15v-3a8 8 0 0 1 16 0v3'/><rect x='3' y='14' width='4.5' height='7' rx='1.6'/><rect x='16.5' y='14' width='4.5' height='7' rx='1.6'/>",
   switch: "<rect x='7' y='2.5' width='10' height='19' rx='2.4'/><path d='M10 6.5h4M10 10h4M10 13.5h4M10 17h4'/>",
   shuffle: "<path d='M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5'/>",
   sunrise: "<path d='M12 4V2M4.9 7.9 3.5 6.5M19.1 7.9l1.4-1.4M2 17h3M19 17h3M7 17a5 5 0 0 1 10 0M3 21h18'/>",
-  hue: "<text x='1' y='16' font-size='9' font-weight='700' fill='currentColor' stroke='none' font-family='sans-serif'>hue</text>",
+  /* the buttons of a dimmer as the Hue app draws them: the Hue wordmark, a sun with rays to brighten and one with dots to dim */
+  hue: "<g transform='scale(.030769) translate(-128 -109)' fill='currentColor' stroke='none'><path d='" + (typeof HUE_LOGO_PATH === "string" ? HUE_LOGO_PATH : "") + "'/></g>",
+  btnbright: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path d='M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M19.4 4.6l-2.5 2.5M7.1 16.9l-2.5 2.5'/>",
+  btndim: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path stroke-width='2.4' stroke-linecap='round' d='M12 3.5h.01M12 20.5h.01M3.5 12h.01M20.5 12h.01M6 6h.01M18 18h.01M18 6h.01M6 18h.01'/>",
 };
 
 /* How much the browser has zoomed the page, when it reports what it measures (a rectangle, a pointer's place) in zoomed units while a style's px is not zoomed (Safari's page zoom): a measured length
@@ -4548,6 +4684,19 @@ function hpScenePage(body, key) {
   root.style.setProperty("--sc1", cols[0] || "#8a7a4a");
   root.style.setProperty("--sc2", cols[1] || cols[0] || "#2a2a2c");
   root.style.setProperty("--sc3", cols[2] || cols[1] || cols[0] || "#2a2a2c");
+  /* "Colors" and "Reset scene" show at once, as in the app: the bridge gives the colours to the lights without changing the scene; SAVE keeps what is shown, leaving puts the scene back. */
+  function recolour(mode) {
+    return serviceResponse("hue_plus", "preview_scene_colors", { scene: hueSceneUid(sid), mode: mode }).then(
+      function (res) {
+        draft.actions = res.actions;
+        draft.changed = true;
+        refresh();
+      },
+      function () {
+        toast(_T("hm_the_bridge_did_not_accept_this"));
+      }
+    );
+  }
   /* What is changed on this page is kept until SAVE, also while a page opened from it (the speed) is shown and this one is drawn again. */
   var dyn = hpIsDynamic(sid),
     draft = HPSCN[sid] || (HPSCN[sid] = {});
@@ -4651,14 +4800,17 @@ function hpScenePage(body, key) {
       );
       guardUnsaved({
         dirty: function () {
-          return !!draft.changed || !!draft.recolor;
+          return !!draft.changed;
         },
         discard: function () {
+          /* the lights show colours the scene does not have: it is shown again as it is kept */
+          if (draft.actions && P.active(H(), sid)) hueSceneStart(sid, true);
+          else if (draft.actions) call("scene", "turn_on", { entity_id: sid });
           delete HPSCN[sid];
         },
         save: function (leave) {
           var change = { scene: hueSceneUid(sid), speed: draft.speed, auto_dynamic: draft.auto };
-          if (draft.recolor) change.recolor = draft.recolor;
+          if (draft.actions) change.actions = draft.actions;
           return hpCall("hue_plus", "update_scene", change).then(
             function () {
               delete HPSCN[sid];
@@ -4680,28 +4832,31 @@ function hpScenePage(body, key) {
   if (!panel) {
     /* Home Control: the scene's own popup has playing, brightness and speed; this page has what changes the scene. */
     if (canEdit) {
-      var rows = [
-        hmRow({
+      /* The editor opens only after the bridge is read and the scene is shown on its lights: the row says so meanwhile, and a second tap does nothing. */
+      var opening = false,
+        busy = function (on) {
+          opening = on;
+          look.classList.toggle("busy", on);
+          look.setAttribute("aria-busy", on ? "true" : "false");
+          look.refresh();
+        },
+        look = hmRow({
           icon: "palette",
           title: _T("app_scene_look"),
-          sub: _T("app_scene_look_sub"),
+          sub: function () {
+            return _T(opening ? "app_scene_look_opening" : "app_scene_look_sub");
+          },
           tap: function () {
-            hueSceneEdit(sid);
+            if (opening) return;
+            busy(true);
+            var done = function () {
+              busy(false);
+            };
+            hueSceneEdit(sid).then(done, done);
           },
         }),
-      ];
-      if (dyn)
-        rows.push(
-          hmRow({
-            icon: "shuffle",
-            title: _T("app_colors"),
-            sub: _T("app_colors_sub"),
-            tap: function () {
-              draft.recolor = "shuffle";
-              toast(_T("app_colors_when_saved"));
-            },
-          })
-        );
+        rows = [look];
+      look.refresh();
       body.appendChild(hmGroup(rows));
     }
   } else if (lights.length || canEdit) {
@@ -4710,13 +4865,12 @@ function hpScenePage(body, key) {
     var title = mk("div", "lbtitle");
     title.textContent = _T("lights");
     bar.appendChild(title);
-    if (dyn && hueplus.has(H(), "update_scene")) {
+    if (dyn && hueplus.has(H(), "preview_scene_colors")) {
       var shuffle = mk("button", "colorsbtn", svg("shuffle") + "<span></span>");
       shuffle.type = "button";
       shuffle.querySelector("span").textContent = _T("app_colors");
       shuffle.addEventListener("click", function () {
-        draft.recolor = "shuffle";
-        toast(_T("app_colors_when_saved"));
+        recolour("shuffle");
       });
       bar.appendChild(shuffle);
     }
@@ -4741,8 +4895,7 @@ function hpScenePage(body, key) {
   if (dyn && hueplus.has(H(), "update_scene")) {
     var reset = panel ? mk("button", "resetbtn") : null;
     var doReset = function () {
-      draft.recolor = "reset";
-      toast(_T("app_reset_when_saved"));
+      recolour("reset");
     };
     if (panel) {
       reset.type = "button";
@@ -5129,6 +5282,15 @@ function hpDevicesPage(b) {
         tap: "hue-switches",
         chev: true,
       }),
+      hmRow({
+        icon: "motion",
+        title: _T("hc_sensors"),
+        val: function () {
+          return HM.controls ? hpCount(hpdvSensors(HM).length) : "";
+        },
+        tap: "hue-sensors",
+        chev: true,
+      }),
     ])
   );
   if (E.search) b.dataset.search = "1";
@@ -5354,7 +5516,7 @@ function hpSmartHomePage(b) {
 function hpLinkPage(b) {
   hmBox(b);
   b.appendChild(hmTitle("", _T("app_what_to_link")));
-  var grid = mk("div", "pgrid");
+  var grid = mk("div", "pgrid links");
   HP_LINK_APPS.concat([_T("app_other_apps")]).forEach(function (name) {
     var t = mk("div", "ptile", "<span class='ic'></span><b></b>");
     t.querySelector(".ic").textContent = name.charAt(0);
@@ -5741,7 +5903,7 @@ var HPSW = { sel: {} };
 /* The tiles of the four buttons of a dimmer switch carry the app's names and pictures; any other switch has its buttons by number. */
 function hpButtonLook(acc, btn) {
   var four = (acc.buttons || []).length === 4,
-    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["bright", "app_btn_brighten"], 3: ["bright", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
+    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["btnbright", "app_btn_brighten"], 3: ["btndim", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
   return look ? { icon: look[0], name: _T(look[1]) } : { icon: "power", name: _T("hm_button_label") + " " + btn.number };
 }
 
@@ -5763,7 +5925,7 @@ function hpDiscOf(colours) {
 }
 
 function hpKindIcon(kind) {
-  return { time: "clock", cycle: "swap", scene: "palette", brighten: "bright", dim: "bright", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
+  return { time: "clock", cycle: "swap", scene: "palette", brighten: "btnbright", dim: "btndim", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
 }
 
 function hpKindTitle(kind) {
@@ -5836,19 +5998,31 @@ function hpSwitchPage(b, id) {
       var look = hpButtonLook(x, btn),
         t = mk("div", "btile" + (btn.number === selected ? " sel" : ""), "<span class='ic'></span><b></b>");
       t.querySelector(".ic").innerHTML = svg(look.icon);
+      t.classList.toggle("wordmark", look.icon === "hue");
       t.querySelector("b").textContent = look.name;
       hpActive(t, function () {
+        if (HPSW.sel[id] === btn.number) return;
         HPSW.sel[id] = btn.number;
-        showPopup("hue-switch:" + id, false);
+        selected = btn.number;
+        Array.prototype.forEach.call(tiles.children, function (other) {
+          other.classList.toggle("sel", other === t);
+        });
+        draw();
+        refresh();
       });
       tiles.appendChild(t);
     });
     box.appendChild(tiles);
+    /* what the chosen button does, drawn again where it is: the page is not opened again */
+    var part = mk("div");
+    box.appendChild(part);
+    function draw() {
+    part.innerHTML = "";
     var btn = buttons.filter(function (y) {
       return y.number === selected;
     })[0];
     if (!btn) return;
-    box.appendChild(
+    part.appendChild(
       hpDiscRow({
         title: _T("app_button_controls"),
         val: _T("lights"),
@@ -5867,14 +6041,14 @@ function hpSwitchPage(b, id) {
     lt.textContent = _T("app_selected_lights");
     lights.appendChild(lt);
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
-    box.appendChild(lights);
+    part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
     sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
-    box.appendChild(sel);
-    box.appendChild(hmLabel(_T("hm_behavior")));
-    box.appendChild(
+    part.appendChild(sel);
+    part.appendChild(hmLabel(_T("hm_behavior")));
+    part.appendChild(
       hmGroup(
         HM_PRESSES.map(function (p) {
           var spec = function () {
@@ -5898,6 +6072,8 @@ function hpSwitchPage(b, id) {
         })
       )
     );
+    }
+    draw();
     box.appendChild(
       hmActions([
         hmButton(_T("hm_delete"), "danger", function () {
@@ -6244,6 +6420,700 @@ function hpButtonControlsPage(b, id) {
 
 HP_PAGES["app-btnctl"] = ["app_button_controls", "lights", hpButtonControlsPage];
 
+/* The bridge's devices that are not lights: contact and motion sensors, and whatever Hue adds next. Everything shown comes from the services each device reports (get_resources "controls"),
+ so a new kind of device appears without new code: its types are listed by name, with a reading where hpdvValue knows how to say it. */
+
+var HPDV_ICON = { contact: "contact", motion: "motion", camera_motion: "motion", convenience_area_motion: "motion", security_area_motion: "motion", temperature: "thermo", light_level: "bright", button: "switch", relative_rotary: "switch", tamper: "alert" };
+
+/* The devices that are not lights and have no buttons or dial: sensors and what Hue adds next. */
+function hpdvSensors(r) {
+  var switches = {};
+  (r.accessories || []).forEach(function (x) {
+    switches[x.id] = true;
+  });
+  return (r.controls || []).filter(function (x) {
+    return !switches[x.id];
+  });
+}
+
+/* Settings, Devices, Sensors: listed as the switches are. */
+function hpSensorsPage(b) {
+  hmBox(b);
+  hmLoad(b, ["controls", "accessories", "rooms", "zones"], function (box, r) {
+    var list = hpdvSensors(r);
+    if (!list.length) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    box.appendChild(
+      hmGroup(
+        list.map(function (x) {
+          var room = hpRoomOfDevice(r, x.id);
+          return hmRow({
+            icon: "motion",
+            title: x.name,
+            sub: [room ? room.name : "", hpdvLine(x)].filter(Boolean).join(" · "),
+            tap: "hue-device:" + x.id,
+          });
+        })
+      )
+    );
+  });
+}
+
+function hpdvFind(r, id) {
+  return (r.controls || []).filter(function (d) {
+    return d.id === id;
+  })[0];
+}
+
+/* What the device is mostly for: contact or motion when it has one, else its first service. */
+function hpdvMain(d) {
+  var order = ["contact", "motion", "camera_motion", "button"];
+  for (var i = 0; i < order.length; i++) {
+    var s = (d.services || []).filter(function (x) {
+      return x.type === order[i];
+    })[0];
+    if (s) return s;
+  }
+  return (d.services || [])[0] || null;
+}
+
+/* The picture of a device: a switch for what has buttons, else by what it is mostly for. */
+function hpdvIcon(d) {
+  return d.buttons ? "switch" : HPDV_ICON[(hpdvMain(d) || {}).type] || "info";
+}
+
+function hpdvTypeName(type) {
+  var key = "dv_t_" + type,
+    text = _T(key);
+  return text === key ? String(type).replace(/_/g, " ") : text;
+}
+
+function hpdvValue(s) {
+  var v = s && s.value;
+  if (v === null || v === undefined) return "";
+  if (s.type === "contact") return _T(v === "contact" ? "dv_closed" : "dv_open");
+  if (/motion$/.test(s.type)) return _T(v ? "dv_motion" : "dv_no_motion");
+  if (s.type === "tamper") return _T(v === "tampered" ? "dv_tampered" : "dv_not_tampered");
+  if (s.type === "temperature") return Math.round(v * 10) / 10 + " °C";
+  /* the bridge's light level is 10000 * log10(lux) + 1 */
+  if (s.type === "light_level") return Math.round(Math.pow(10, (v - 1) / 10000)) + " lx";
+  return String(v).replace(/_/g, " ");
+}
+
+function hpdvTime(iso) {
+  var t = Date.parse(iso || "");
+  return t ? new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
+}
+
+/* "Nov 30, 11:24 - Closed", as under a tile in the Hue app. */
+function hpdvLine(d) {
+  var s = hpdvMain(d);
+  if (d.reachable === false) return _T("dv_unreachable");
+  return s ? [hpdvTime(s.changed), hpdvValue(s)].filter(Boolean).join(" - ") : "";
+}
+
+/* Switches a sense of a device on or off, shown at once and read again from the bridge if it refuses. */
+function hpdvSwitch(s, d, again) {
+  s.enabled = !s.enabled;
+  hpDo(again, "set_sensor_enabled", { device: d.id, service: s.type, enabled: s.enabled });
+  refresh();
+}
+
+/* A device's tile among a room's controls: its picture, a switch where it can be switched off, its name and what it last said. */
+function hpdvTile(d) {
+  var main = hpdvMain(d),
+    c = mk("div", "ctile", "<div class='ctop'><span class='ic'></span></div><div><b></b><i></i></div>");
+  var look = hpdvIcon(d);
+  c.querySelector(".ic").innerHTML = svg(look);
+  c.querySelector("b").textContent = d.name;
+  c.querySelector("i").textContent = hpdvLine(d);
+  c.dataset.acc = d.id;
+  c.dataset.name = d.name;
+  if (main && typeof main.enabled === "boolean" && isAdmin() && hueplus.has(H(), "set_sensor_enabled"))
+    c.querySelector(".ctop").appendChild(
+      hpToggle(
+        d.name,
+        function () {
+          return main.enabled;
+        },
+        function () {
+          hpdvSwitch(main, d);
+        }
+      )
+    );
+  hpActive(c, function () {
+    showPopup("hue-device:" + d.id, true);
+  });
+  return c;
+}
+
+/* The bridge automations that are about a device. */
+function hpdvAutomations(r, id) {
+  return (r.automations || []).filter(function (a) {
+    var c = a.configuration || {};
+    return (c.device && c.device.rid === id) || (c.source && c.source.rid === id);
+  });
+}
+
+function hpDevicePage(b, id) {
+  hmBox(b);
+  hmLoad(b, ["controls", "rooms", "zones", "automations", "scenes"], function (box, r, again) {
+    var d = hpdvFind(r, id);
+    if (!d) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    var look = hpdvIcon(d),
+      room = hpRoomOfDevice(r, id),
+      head = mk("div", "swhead named", "<span class='ic'></span><div class='nm'></div>");
+    head.querySelector(".ic").innerHTML = svg(look);
+    head.querySelector(".nm").textContent = d.name;
+    if (hueplus.has(H(), "set_name"))
+      head.appendChild(
+        hpRound("edit", _T("app_edit_name_and_type"), function () {
+          delete HPRENAME[id];
+          showPopup("app-rename:" + id, true);
+        })
+      );
+    box.appendChild(head);
+    box.appendChild(
+      hmGroup([
+        hmRow({
+          title: _T("app_room"),
+          val: room ? room.name : _T("hm_the_whole_home"),
+          tap: room
+            ? function () {
+                hrwStart(room.type === "zone" ? "zone" : "room", room);
+              }
+            : null,
+        }),
+      ])
+    );
+    if (d.reachable === false) box.appendChild(hmCallout(_T("dv_unreachable")));
+    var contact = (d.services || []).some(function (s) {
+      return s.type === "contact";
+    });
+    if (contact) hpctSection(box, r, d);
+    box.appendChild(hmLabel(_T("dv_readings")));
+    box.appendChild(
+      hmGroup(
+        (d.services || [])
+          .map(function (s) {
+            var row = hmRow({ title: hpdvTypeName(s.type), sub: hpdvTime(s.changed), val: hpdvValue(s) || "-" });
+            return row;
+          })
+          .concat(d.battery === null || d.battery === undefined ? [] : [hmRow({ title: _T("dv_battery"), val: d.battery + "%" })])
+      )
+    );
+    var switchable = (d.services || []).filter(function (s) {
+      return typeof s.enabled === "boolean";
+    });
+    if (switchable.length && hueplus.has(H(), "set_sensor_enabled"))
+      box.appendChild(
+        hmGroup(
+          switchable.map(function (s) {
+            return hmRow({
+              title: hpdvTypeName(s.type) + ": " + _T("hm_enabled").toLowerCase(),
+              toggle: {
+                get: function () {
+                  return s.enabled;
+                },
+                set: function () {
+                  hpdvSwitch(s, d, again);
+                },
+              },
+            });
+          })
+        )
+      );
+    /* a contact sensor's own automation is set above; it can be deleted here, and any other is listed */
+    var autos = hpdvAutomations(r, id).filter(function (a) {
+      return !(contact && a.script === HPCT_SCRIPT);
+    });
+    if (autos.length) {
+      box.appendChild(hmLabel(_T("automations")));
+      box.appendChild(
+        hmGroup(
+          autos.map(function (a) {
+            return hmRow({
+              title: a.name,
+              sub: a.script || "",
+              val: a.enabled ? _T("dv_on") : _T("dv_off"),
+              tap: "hue-routine:" + a.id,
+            });
+          })
+        )
+      );
+    }
+    var own = contact
+      ? hpdvAutomations(r, id).filter(function (a) {
+          return a.script === HPCT_SCRIPT;
+        })[0]
+      : null;
+    if (own && isAdmin() && hueplus.has(H(), "delete_automation"))
+      box.appendChild(
+        hmActions([
+          hmButton(_T("hm_delete"), "danger", function () {
+            confirmDlg(_T("delete_this_routine_from_the_bridge"), function () {
+              delete HPCT[id];
+              hpCall("hue_plus", "delete_automation", { automation: own.id, confirm: true }).then(function () {
+                return hmReread("automations", own.id).then(popBack);
+              }, function () {});
+            });
+          }),
+        ])
+      );
+  });
+}
+
+HP_PAGES["hue-device"] = ["dv_device", "info", hpDevicePage];
+HP_PAGES["hue-sensors"] = ["hc_sensors", "motion", hpSensorsPage];
+
+/* The Contact Sensor automation, set as the Hue app sets it (its Sensor settings screens): the lights it acts on, what happens when the sensor opens and when it closes, closing or after a set
+ time, and the time-out for something left open. What the bridge keeps (read from a bridge the app wrote to):
+ {device, where: [{group}], when: {always: {on_open: {recall_single: [{action}]}, on_close: {recall_single: [{action}], timer?: {duration: {minutes}, type: "after_a_set_time" | "time_out_after"}}}}}
+ where an action is a scene to recall, "all_off", "do_nothing" or "previous_state" (Last on state). Bright is a scene of that name, made when it is first chosen.
+ An automation set up in any other way is left alone here: it is shown as set in the Hue app, so that saving never loses what this page does not know. */
+
+var HPCT = {};
+var HPCT_SCRIPT = "Contact Sensor";
+var HPCT_AFTER = [1, 2, 5, 10, 30];
+var HPCT_TIMEOUT = [0, 1, 2, 3, 4, 5, 10, 15, 20, 30, 45, 60];
+
+function hpctKey(id) {
+  return "contact:" + id;
+}
+
+/* What the editor holds for an automation's configuration; null when it has something the editor does not know. */
+function hpctRead(conf) {
+  var always = conf && conf.when && conf.when.always,
+    open = always && always.on_open,
+    close = always && always.on_close,
+    where = (conf && conf.where) || [];
+  function only(o, names) {
+    return !!o && Object.keys(o).every(function (k) {
+      return names.indexOf(k) >= 0;
+    });
+  }
+  function single(part) {
+    var list = part && part.recall_single;
+    if (!list || list.length !== 1 || !only(list[0], ["action"])) return null;
+    var a = list[0].action;
+    if (a === "all_off" || a === "do_nothing" || a === "previous_state") return a;
+    return a && a.recall && a.recall.rid ? a.recall.rid : null;
+  }
+  if (!only(conf && conf.when, ["always"]) || !only(always, ["on_open", "on_close"]) || !only(open, ["recall_single"]) || !only(close, ["recall_single", "timer"]) || where.length !== 1) return null;
+  var d = {
+    group: where[0].group.rid,
+    kind: where[0].group.rtype,
+    open: single(open),
+    close: single(close),
+    mode: "closed",
+    after: 5,
+    timeout: 0,
+  };
+  var t = close.timer;
+  if (t) {
+    var minutes = t.duration && t.duration.minutes;
+    if (!minutes || !only(t.duration, ["minutes"])) return null;
+    if (t.type === "after_a_set_time") {
+      d.mode = "after";
+      d.after = minutes;
+    } else if (t.type === "time_out_after") d.timeout = minutes;
+    else return null;
+  }
+  return d.open === null || d.close === null ? null : d;
+}
+
+function hpctAction(value) {
+  return value === "all_off" || value === "do_nothing" || value === "previous_state" ? value : { recall: { rid: value, rtype: "scene" } };
+}
+
+/* The configuration to write: the one there was, with the parts the editor sets replaced. */
+function hpctConfig(d, device, was) {
+  var close = { recall_single: [{ action: hpctAction(d.close) }] };
+  if (d.mode === "after") close.timer = { duration: { minutes: d.after }, type: "after_a_set_time" };
+  else if (d.timeout) close.timer = { duration: { minutes: d.timeout }, type: "time_out_after" };
+  return Object.assign({}, was || {}, {
+    device: { rid: device, rtype: "device" },
+    where: [{ group: { rid: d.group, rtype: d.kind } }],
+    when: { always: { on_open: { recall_single: [{ action: hpctAction(d.open) }] }, on_close: close } },
+  });
+}
+
+function hpctGroups(r) {
+  return (r.rooms || [])
+    .map(function (g) {
+      return { id: g.id, kind: "room", name: g.name, lights: g.lights || [] };
+    })
+    .concat(
+      (r.zones || []).map(function (g) {
+        return { id: g.id, kind: "zone", name: g.name, lights: g.lights || [] };
+      })
+    );
+}
+
+function hpctGroup(r, id) {
+  return hpctGroups(r).filter(function (g) {
+    return g.id === id;
+  })[0];
+}
+
+function hpctScenes(r, group) {
+  return (r.scenes || []).filter(function (s) {
+    return s.group_id === group;
+  });
+}
+
+function hpctBright(r, group) {
+  return hpctScenes(r, group).filter(function (s) {
+    return s.name === "Bright";
+  })[0];
+}
+
+function hpctActionName(r, value) {
+  if (value === "all_off") return _T("dv_off");
+  if (value === "do_nothing") return _T("hm_do_nothing");
+  if (value === "previous_state") return _T("ct_last_on_state");
+  if (value === "bright") return _T("ct_bright");
+  var s = (r.scenes || []).filter(function (x) {
+    return x.id === value;
+  })[0];
+  return s ? s.name : _T("hm_scene");
+}
+
+function hpctDisc(r, value) {
+  var s = (r.scenes || []).filter(function (x) {
+    return x.id === value;
+  })[0];
+  if (s) return { disc: hpDiscOf(s.colours) };
+  return { icon: { all_off: "power", do_nothing: "minus", previous_state: "back", bright: "bright" }[value] || "palette" };
+}
+
+function hpctRow(r, title, value, tap) {
+  return hpDiscRow(Object.assign({ title: title, val: hpctActionName(r, value), tap: tap }, hpctDisc(r, value)));
+}
+
+/* The draft of a sensor's automation, started from the bridge's unless it holds changes. Null when the automation cannot be edited here. */
+function hpctState(r, d) {
+  var auto = hpdvAutomations(r, d.id).filter(function (a) {
+      return a.script === HPCT_SCRIPT;
+    })[0],
+    held = HPCT[d.id];
+  if (held && held.autoId === (auto ? auto.id : null) && JSON.stringify(held.draft) !== held.base) return held;
+  var draft = null;
+  if (auto) draft = hpctRead(auto.configuration);
+  else {
+    var room = hpRoomOfDevice(r, d.id) || hpctGroups(r)[0];
+    if (room) {
+      var group = hpctGroup(r, room.id),
+        bright = hpctBright(r, group.id);
+      draft = { group: group.id, kind: group.kind, open: bright ? bright.id : "bright", close: "all_off", mode: "closed", after: 5, timeout: 0 };
+    }
+  }
+  if (!draft) {
+    delete HPCT[d.id];
+    return null;
+  }
+  return (HPCT[d.id] = { draft: draft, base: auto ? JSON.stringify(draft) : "", autoId: auto ? auto.id : null, was: auto ? auto.configuration : null, name: d.name });
+}
+
+/* The Bright scene of the group: the one there is, else made as the Hue app makes it (full brightness, 370 mirek where a light has white temperatures). */
+function hpctEnsureBright(r, st) {
+  if (st.draft.open !== "bright" && st.draft.close !== "bright") return Promise.resolve();
+  function use(id) {
+    if (st.draft.open === "bright") st.draft.open = id;
+    if (st.draft.close === "bright") st.draft.close = id;
+  }
+  var there = hpctBright(r, st.draft.group);
+  if (there) {
+    use(there.id);
+    return Promise.resolve();
+  }
+  var actions = (hpctGroup(r, st.draft.group).lights || []).map(function (lid) {
+    var ent = hpEntityOf(lid),
+      modes = (ent && A(ent).supported_color_modes) || [],
+      action = { on: { on: true } };
+    if (!(modes.length === 1 && modes[0] === "onoff")) action.dimming = { brightness: 100 };
+    if (modes.indexOf("color_temp") >= 0) action.color_temperature = { mirek: 370 };
+    return { target: { rid: lid, rtype: "light" }, action: action };
+  });
+  return serviceResponse("hue_plus", "create_scene", { name: "Bright", group: st.draft.group, group_type: st.draft.kind, actions: actions }).then(function (res) {
+    use(res.id);
+  });
+}
+
+function hpctSave(r, d) {
+  var st = HPCT[d.id];
+  return hpctEnsureBright(r, st)
+    .then(function () {
+      var configuration = hpctConfig(st.draft, d.id, st.was);
+      return st.autoId
+        ? hpCall("hue_plus", "update_automation", { automation: st.autoId, configuration: configuration })
+        : hpCall("hue_plus", "create_automation", { template: HPCT_SCRIPT, name: d.name, configuration: configuration });
+    })
+    .then(
+      function () {
+        delete HPCT[d.id];
+        return hmReread("automations", st.autoId);
+      },
+      function (e) {
+        toast(_T("hm_the_bridge_did_not_accept_this"));
+        throw e;
+      }
+    );
+}
+
+/* The panel keeps the pages under a choice as they were drawn: each says what it was drawn from, and one that comes back on top is drawn again when the draft has changed meanwhile (hpctResume,
+ called by the panel). Home Control builds a page again when going back to it. */
+var HPCT_DRAWN = {};
+
+function hpctFollow(key, draft) {
+  HPCT_DRAWN[key] = { draft: draft, as: JSON.stringify(draft) };
+}
+
+function hpctResume(key) {
+  var page = HPCT_DRAWN[key];
+  if (page && JSON.stringify(page.draft) !== page.as) showPopup(key, false);
+}
+
+/* The part of a contact sensor's page the Hue app calls its settings. */
+function hpctSection(box, r, d) {
+  var st = hpctState(r, d);
+  if (!st) {
+    box.appendChild(hmCallout(_T("ct_set_in_app")));
+    return;
+  }
+  if (!isAdmin() || !hueplus.has(H(), "update_automation")) return;
+  var draft = st.draft,
+    group = hpctGroup(r, draft.group),
+    title = mk("div", "lbrow"),
+    name = mk("div", "lbtitle");
+  name.textContent = _T("app_selected_lights");
+  title.appendChild(name);
+  title.appendChild(
+    hpRound("edit", _T("app_selected_lights"), function () {
+      showPopup("hue-ct-lights:" + d.id, true);
+    })
+  );
+  box.appendChild(title);
+  var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
+  var look = group && group.kind === "zone" ? "target" : "home";
+  sel.querySelector(".ic").innerHTML = svg(look);
+  sel.querySelector("b").textContent = group ? group.name : _T("nothing_found");
+  sel.querySelector("i").textContent = _T(group && group.kind === "zone" ? "ct_entire_zone" : "app_entire_room");
+  box.appendChild(sel);
+  box.appendChild(hmLabel(_T("hm_behavior")));
+  box.appendChild(
+    hmGroup([
+      hpctRow(r, _T("ct_opened"), draft.open, "hue-ct-open:" + d.id),
+      hpctRow(r, _T("ct_closed"), draft.close, "hue-ct-close:" + d.id),
+    ])
+  );
+  guardUnsaved({
+    inner: false,
+    dirty: function () {
+      return !!HPCT[d.id] && JSON.stringify(HPCT[d.id].draft) !== HPCT[d.id].base;
+    },
+    save: function (leave) {
+      return hpctSave(r, d).then(leave, function () {});
+    },
+    discard: function () {
+      delete HPCT[d.id];
+    },
+  });
+  hpctFollow("hue-device:" + d.id, draft);
+}
+
+/* A page of the editor: it draws from the bridge's lists and the sensor's draft. */
+function hpctPage(b, id, draw) {
+  hmBox(b);
+  hmLoad(b, ["controls", "rooms", "zones", "automations", "scenes"], function (box, r) {
+    var d = hpdvFind(r, id),
+      st = d && (HPCT[id] || hpctState(r, d));
+    if (!st) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    draw(box, r, st.draft, d);
+  });
+}
+
+function hpctChoice(title, on, pick) {
+  return hmRow({ title: title, radio: true, check: on, tap: pick });
+}
+
+function hpctLightsPage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    box.appendChild(
+      hmGroup(
+        hpctGroups(r).map(function (g) {
+          return hpctChoice(
+            g.name,
+            function () {
+              return draft.group === g.id;
+            },
+            function () {
+              if (draft.group !== g.id) {
+                /* a scene belongs to its own room or zone: what recalled one of the old lights recalls Bright of the new */
+                var bright = hpctBright(r, g.id);
+                ["open", "close"].forEach(function (k) {
+                  if (["all_off", "do_nothing", "previous_state"].indexOf(draft[k]) < 0) draft[k] = bright ? bright.id : "bright";
+                });
+                draft.group = g.id;
+                draft.kind = g.kind;
+              }
+              popBack();
+            }
+          );
+        })
+      )
+    );
+  });
+}
+
+function hpctOpenPage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    hpctFollow("hue-ct-open:" + id, draft);
+    box.appendChild(hmCallout(_T("ct_open_hint")));
+    box.appendChild(hmLabel(_T("hm_behavior")));
+    var group = hpctGroup(r, draft.group);
+    box.appendChild(hmGroup([hpctRow(r, group ? group.name : "", draft.open, "hue-ct-act:" + id + "|open")]));
+  });
+}
+
+function hpctMinutes(n) {
+  return n + " " + _T(n === 1 ? "ct_minute" : "ct_minutes");
+}
+
+function hpctClosePage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    hpctFollow("hue-ct-close:" + id, draft);
+    var group = hpctGroup(r, draft.group);
+    box.appendChild(hmLabel(_T("ct_what_next")));
+    box.appendChild(
+      hmGroup([
+        hpctChoice(
+          _T("dv_closed"),
+          function () {
+            return draft.mode === "closed";
+          },
+          function () {
+            draft.mode = "closed";
+            showPopup("hue-ct-close:" + id, false);
+          }
+        ),
+        hmRow({
+          title: _T("ct_after_set_time"),
+          val: draft.mode === "after" ? hpctMinutes(draft.after) : "",
+          radio: true,
+          check: function () {
+            return draft.mode === "after";
+          },
+          tap: function () {
+            showPopup("hue-ct-after:" + id, true);
+          },
+        }),
+      ])
+    );
+    box.appendChild(hmLabel(_T("hm_behavior")));
+    box.appendChild(hmGroup([hpctRow(r, group ? group.name : "", draft.close, "hue-ct-act:" + id + "|close")]));
+    if (draft.mode !== "closed") return;
+    box.appendChild(hmLabel(_T("ct_open_timeout")));
+    box.appendChild(hmGroup([hmRow({ title: _T("ct_duration"), val: draft.timeout ? hpctMinutes(draft.timeout) : _T("ct_disabled"), tap: "hue-ct-timeout:" + id })]));
+    box.appendChild(hmCallout(_T("ct_timeout_hint")));
+  });
+}
+
+function hpctAfterPage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    box.appendChild(
+      hmGroup(
+        HPCT_AFTER.map(function (n) {
+          return hpctChoice(
+            hpctMinutes(n),
+            function () {
+              return draft.mode === "after" && draft.after === n;
+            },
+            function () {
+              draft.mode = "after";
+              draft.after = n;
+              popBack();
+            }
+          );
+        })
+      )
+    );
+  });
+}
+
+function hpctTimeoutPage(b, id) {
+  hpctPage(b, id, function (box, r, draft) {
+    box.appendChild(
+      hmGroup(
+        HPCT_TIMEOUT.map(function (n) {
+          return hpctChoice(
+            n ? hpctMinutes(n) : _T("ct_disabled"),
+            function () {
+              return draft.timeout === n;
+            },
+            function () {
+              draft.timeout = n;
+              popBack();
+            }
+          );
+        })
+      )
+    );
+  });
+}
+
+function hpctActPage(b, key) {
+  var p = String(key).split("|"),
+    id = p[0],
+    part = p[1] === "close" ? "close" : "open";
+  hpctPage(b, id, function (box, r, draft) {
+    function choice(title, value, look) {
+      var row = hpDiscRow(Object.assign({ title: title, tap: function () {
+        draft[part] = value;
+        popBack();
+      } }, look || hpctDisc(r, value)));
+      row.classList.toggle("chosen", draft[part] === value);
+      return row;
+    }
+    var scenes = hpctScenes(r, draft.group);
+    if (scenes.length) {
+      box.appendChild(hmLabel(_T("ct_my_scenes")));
+      box.appendChild(
+        hmGroup(
+          scenes.map(function (s) {
+            return choice(s.name, s.id);
+          })
+        )
+      );
+    }
+    box.appendChild(hmLabel(_T("ct_suggestions")));
+    box.appendChild(
+      hmGroup(
+        (hpctBright(r, draft.group) ? [] : [choice(_T("ct_bright"), "bright")]).concat([
+          choice(_T("dv_off"), "all_off"),
+          choice(_T("hm_do_nothing"), "do_nothing"),
+          choice(_T("ct_last_on_state"), "previous_state"),
+        ])
+      )
+    );
+  });
+}
+
+HP_PAGES["hue-ct-lights"] = ["app_selected_lights", "home", hpctLightsPage];
+HP_PAGES["hue-ct-open"] = ["ct_opened", "contact", hpctOpenPage];
+HP_PAGES["hue-ct-close"] = ["ct_closed", "contact", hpctClosePage];
+HP_PAGES["hue-ct-after"] = ["ct_after", "clock", hpctAfterPage];
+HP_PAGES["hue-ct-timeout"] = ["ct_duration", "clock", hpctTimeoutPage];
+HP_PAGES["hue-ct-act"] = ["hm_behavior", "palette", hpctActPage];
+
 /* A scene cycle, as the app lays it out: the kind of press on top, then BEHAVIOR with the presses in order (each with the picture of its scene, and a blue plus that adds one), a line saying the rows
  can be dragged, and ADVANCED. DONE keeps the cycle (it is staged and written when the switch is saved). The draft is the menu's (HM_CYCLE); only the page is the app's. */
 
@@ -6410,7 +7280,7 @@ function hpBridgesPage(b) {
 HP_PAGES["app-bridges"] = ["hm_bridges", "plug", hpBridgesPage];
 HP_PAGES["hue-bridge"] = ["app_bridge_settings", "plug", hmBridge];
 
-/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and the bridge's automations in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
+/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and every automation of the bridge in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
  its time and name, the days it repeats, and a switch. A card opens the automation's own page (the Hue Plus menu's); the plus is the new-automation wizard. */
 
 var HP_AUTO_KINDS = [
@@ -6465,6 +7335,15 @@ function hpAutoDays(x) {
     .join(", ");
 }
 
+/* A switch's or sensor's automation is set on its device's page; any other on its own. */
+function hpAutoPage(x) {
+  var c = x.configuration || {},
+    device = c.device && c.device.rid;
+  if (device && c.buttons) return "hue-switch:" + device;
+  if (device) return "hue-device:" + device;
+  return "hue-routine:" + x.id;
+}
+
 function hpAutoCard(x, again) {
   var card = mk("div", "acard", "<div class='tx'><b></b><i></i></div>"),
     time = hpAutoTime(x);
@@ -6483,7 +7362,7 @@ function hpAutoCard(x, again) {
   );
   card.appendChild(tg);
   hpActive(card, function () {
-    showPopup("hue-routine:" + x.id, true);
+    showPopup(hpAutoPage(x), true);
   });
   return card;
 }
@@ -6502,9 +7381,19 @@ function hpAutomationsTab(box) {
       inner.appendChild(mk("div", "empty")).textContent = _T("nothing_found");
       return;
     }
-    HP_AUTO_KINDS.forEach(function (k) {
+    /* Every automation of the bridge is listed: the app's kinds first, then one group for each other template it has. */
+    var kinds = HP_AUTO_KINDS.slice(),
+      seen = {};
+    list.forEach(function (x) {
+      var script = x.script || "?";
+      if (hwKindOf(x) || seen[script]) return;
+      seen[script] = true;
+      var named = { "Contact Sensor": ["app_k_contact", "contact"], "Hue Accessories": ["app_k_accessory", "switch"], "Tap Switch": ["app_k_accessory", "switch"] }[script];
+      kinds.push(["script:" + script, named ? named[0] : script, named ? named[1] : "tune"]);
+    });
+    kinds.forEach(function (k) {
       var mine = list.filter(function (x) {
-        return hwKindOf(x) === k[0];
+        return k[0].indexOf("script:") === 0 ? !hwKindOf(x) && "script:" + (x.script || "?") === k[0] : hwKindOf(x) === k[0];
       });
       if (!mine.length) return;
       var g = mk("div", "agroup"),
@@ -6527,41 +7416,17 @@ function hpAutomationsTab(box) {
       g.appendChild(cards);
       inner.appendChild(g);
     });
-    /* The bridge's own automations (its dimmer switches, the light state after streaming) are not in the app's list. */
   });
 }
 
-/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's tabs, Automations, Sync and Settings (Home is the dashboard's own, with its own lights and colour wheel), each drawn by the
+/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's Automations and Settings tabs (Home and the syncs are the dashboard's own: its lights, lights master, rows and popups), each drawn by the
  panel's own page builder in Home Control's theme. */
 
 var HP_ROOT_TAB = "settings";
 
-/* Sync: the Spotify sync and the HDMI sync box, which open their own pages (the same ones the Lights section opens). */
-function hpSyncMenuTab(box) {
-  var inner = mk("div");
-  box.appendChild(inner);
-  hmBox(inner);
-  var sync = hpSyncEntities(function (h, id) {
-      return HUESYNC.isSync(h, id);
-    }),
-    boxes = hpSyncEntities(function (h, id) {
-      return HUESYNCBOX.isBox(h, id);
-    });
-  inner.appendChild(hmLabel(_T("app_music")));
-  if (sync.length) inner.appendChild(hsyncRow({ id: sync[0], name: _T("spotify_sync"), icon: "syncring" }));
-  else inner.appendChild(hmCallout(_T("app_no_spotify_sync")));
-  inner.appendChild(hmLabel(_T("app_tv_and_games")));
-  if (boxes.length)
-    boxes.forEach(function (id) {
-      inner.appendChild(hsboxRow({ id: id, name: _T("hue_play_hdmi_sync_box"), icon: "syncring" }));
-    });
-  else inner.appendChild(hmCallout(_T("app_no_sync_box")));
-}
-
 function hpRootTabs() {
   return [
     { id: "automations", title: _T("automations"), build: hpAutomationsTab },
-    { id: "sync", title: _T("app_sync"), build: hpSyncMenuTab },
     { id: "settings", title: _T("app_settings"), build: hpSettingsTab },
   ];
 }
@@ -7903,14 +8768,14 @@ function hwKindOf(x) {
 
 HP_PAGES["hue-newauto"] = ["hw_new_automation", "plus", hwNewAutomation];
 HP_PAGES["hue-wz-lights"] = ["hn_choose_your_lights", "lamp", hwLightsPage];
-HP_PAGES["hue-wz-when"] = ["hm_time", "clock", hwWhenPage];
+HP_PAGES["hue-wz-when"] = ["hm_time_title", "clock", hwWhenPage];
 HP_PAGES["hue-wz-settings"] = ["hw_choose_your_settings", "tune", hwSettingsPage];
 HP_PAGES["hue-wz-start"] = ["hw_go_to_sleep", "moon", hwStartPage];
 HP_PAGES["hue-wz-whenhome"] = ["hw_coming_home", "home", hwHomeWhenPage];
 HP_PAGES["hue-wz-mimic"] = ["hw_mimic_presence", "home", hwMimicPage];
 HP_PAGES["hue-wz-mimicintro"] = ["hw_mimic_presence", "home", hwMimicIntroPage];
 HP_PAGES["hue-wz-summary"] = ["hw_mimic_presence", "home", hwSummaryPage];
-HP_PAGES["hue-wz-scene"] = ["hm_scene", "scene", hwScenePage];
+HP_PAGES["hue-wz-scene"] = ["hm_scene_title", "scene", hwScenePage];
 HP_PAGES["hue-wz-length"] = ["hw_timer", "clock", hwLengthPage];
 HP_PAGES["hue-wz-name"] = ["hw_name_your_automation", "edit", hwNamePage];
 HP_PAGES["hue-wz-point"] = ["hw_start_at", "clock", hwPointPage];
@@ -7994,7 +8859,7 @@ function hweLights(box, groups) {
     first = groups.filter(function (g) {
       return (HW.lights.picked[g.id] || []).length;
     })[0],
-    icon = HW.lights.home || !first ? "home" : first.type === "zone" ? "target" : (typeof HP_ROOM_ICONS !== "undefined" && HP_ROOM_ICONS[first.archetype]) || "home";
+    icon = HW.lights.home || !first ? "home" : first.type === "zone" ? "target" : hrwIconOf(first.archetype);
   tile.querySelector(".ic").innerHTML = svg(icon);
   tile.querySelector("b").textContent = hwGroupName() || _T("hn_choose_a_room");
   var n = hweLightCount(groups);
@@ -8084,19 +8949,23 @@ function hwEditPage(b, id) {
       return;
     }
     var kind = hwKindOf(x),
-      groups = hpkGroups(r);
-    /* Back from a page opened over this screen: the answers are the ones in progress, not the bridge's. */
-    if (!(HW && HW.edit === x.id && HW.editing)) {
-      hwBegin(hwAutomationState(kind, x));
-      HW.depth = 1;
-      HW.editing = true;
-      HW.groups = groups;
-      HW.lights = hpkStateOf(((x.configuration || {}).where) || [], groups);
-      HW.targets = hpkTargets(HW.lights, groups);
-      HW.first = hweSnapshot();
+      groups = hpkGroups(r),
+      editable = hwEditable(x);
+    /* An automation this screen cannot set (a sensor's, or a kind the app added later) has its name, its switch and Delete, and no draft. */
+    if (!editable) box.appendChild(hmTitle("clock", x.name, x.script || ""));
+    else {
+      /* Back from a page opened over this screen: the answers are the ones in progress, not the bridge's. */
+      if (!(HW && HW.edit === x.id && HW.editing)) {
+        hwBegin(hwAutomationState(kind, x));
+        HW.depth = 1;
+        HW.editing = true;
+        HW.groups = groups;
+        HW.lights = hpkStateOf(((x.configuration || {}).where) || [], groups);
+        HW.targets = hpkTargets(HW.lights, groups);
+        HW.first = hweSnapshot();
+      }
+      hweBody(box, r, kind, groups);
     }
-    var editable = hwEditable(x);
-    if (editable) hweBody(box, r, kind, groups);
     box.appendChild(
       hmGroup([
         hmRow({
@@ -9677,7 +10546,7 @@ HP_PAGES["hue-mw-choice"] = ["hmw_what_should_your_area_do", "motion", hmwChoice
 HP_PAGES["hue-mw-groups"] = ["hmw_which_lights", "lamp", hmwGroupsPage];
 HP_PAGES["hue-mw-done"] = ["hmw_success", "check", hmwDonePage];
 HP_PAGES["hue-mslots"] = ["hmw_control_lights", "clock", hmwSlotsPage];
-HP_PAGES["hue-mslot"] = ["hm_time", "clock", hmwSlotPage];
+HP_PAGES["hue-mslot"] = ["hm_time_title", "clock", hmwSlotPage];
 HP_PAGES["hue-mname"] = ["hmw_name", "edit", hmwRename];
 HP_PAGES["hue-mdev"] = ["hmw_motion_sensitive_devices", "motion", hmwDevices];
 HP_PAGES["hue-msens"] = ["hmw_motion_sensitivity", "walk", hmwSensitivity];
@@ -9750,6 +10619,59 @@ function hrwList(b) {
   });
 }
 
+/* The icon types the bridge knows for a room or zone, each with the picture the panel draws for it. */
+var HRW_ICONS = [
+  ["living_room", "sofa"], ["bedroom", "bed"], ["kitchen", "kitchen"], ["dining", "dining"], ["bathroom", "drop"], ["office", "computer"], ["kids_bedroom", "bedsingle"], ["guest_room", "bed"],
+  ["nursery", "bedsingle"], ["hallway", "door"], ["front_door", "door"], ["staircase", "stairs"], ["toilet", "drop"], ["lounge", "sofa"], ["tv", "tv"], ["recreation", "tv"], ["man_cave", "tv"],
+  ["computer", "computer"], ["studio", "lamp"], ["music", "speaker"], ["reading", "lamp"], ["gym", "walk"], ["closet", "closet"], ["storage", "closet"], ["laundry_room", "drop"],
+  ["garage", "car"], ["driveway", "car"], ["carport", "car"], ["garden", "tree"], ["terrace", "tree"], ["balcony", "tree"], ["porch", "tree"], ["barbecue", "tree"], ["pool", "drop"],
+  ["home", "home"], ["downstairs", "stairs"], ["upstairs", "stairs"], ["top_floor", "stairs"], ["attic", "home"], ["other", "target"],
+];
+
+function hrwIconOf(archetype) {
+  var hit = HRW_ICONS.filter(function (x) {
+    return x[0] === archetype;
+  })[0];
+  return hit ? hit[1] : "home";
+}
+
+function hrwGroupNow() {
+  return hmList(HW.type === "zone" ? "zones" : "rooms").filter(function (g) {
+    return g.id === HW.id;
+  })[0];
+}
+
+/* Choosing the icon: a tap writes it to the bridge. */
+function hrwIconPage(b) {
+  if (!HW || HW.kind !== "group" || !HW.id) return;
+  hmBox(b);
+  hmLoad(b, ["rooms", "zones"], function (box) {
+    var now = hrwGroupNow(),
+      grid = mk("div", "rngrid");
+    HRW_ICONS.forEach(function (x) {
+      var t = mk("button", "rntype" + (now && now.archetype === x[0] ? " on" : ""), "<span class='ic'></span><b></b>"),
+        look = x[1];
+      t.type = "button";
+      t.querySelector(".ic").innerHTML = svg(look);
+      t.querySelector("b").textContent = _T("hrw_a_" + x[0]);
+      t.addEventListener("click", function () {
+        hpCall("hue_plus", "set_name", { resource: HW.type, id: HW.id, name: now.name, archetype: x[0] }).then(
+          function () {
+            now.archetype = x[0];
+            if (window.HueHost && window.HueHost.onRenamed) window.HueHost.onRenamed();
+            popBack();
+          },
+          function () {
+            toast(_T("hrw_couldn_t_save"));
+          }
+        );
+      });
+      grid.appendChild(t);
+    });
+    box.appendChild(grid);
+  });
+}
+
 function hrwEditor(b) {
   if (!hwOpen(b) || HW.kind !== "group") return;
   var zone = HW.type === "zone";
@@ -9768,6 +10690,16 @@ function hrwEditor(b) {
           },
           tap: "hue-gname",
         }),
+        HW.id && hueplus.has(H(), "set_name")
+          ? hmRow({
+              title: _T("hrw_icon"),
+              val: function () {
+                var g = hrwGroupNow();
+                return g && g.archetype ? _T("hrw_a_" + g.archetype) : "";
+              },
+              tap: "hue-gicon",
+            })
+          : null,
       ])
     );
     box.appendChild(hmLabel(_T(zone ? "hrw_lights" : "hrw_devices")));
@@ -9968,6 +10900,7 @@ function hrwSetHomeLocation() {
 HP_PAGES["hue-groups"] = ["hrw_rooms_and_zones", "home", hrwList];
 HP_PAGES["hue-group"] = ["hrw_rooms_and_zones", "home", hrwEditor];
 HP_PAGES["hue-gname"] = ["hw_name", "edit", hrwNamePage];
+HP_PAGES["hue-gicon"] = ["hrw_icon", "home", hrwIconPage];
 HP_PAGES["hue-bname"] = ["hw_name", "edit", hrwBridgeName];
 HP_PAGES["hue-zch"] = ["zigbee_channel", "plug", hrwZigbeeChannel];
 
@@ -10222,6 +11155,16 @@ function lightSyncPlays(id, seen) {
     if (!found && !seen[m]) found = lightSyncPlays(m, seen);
   });
   return found;
+}
+
+/* Whether anything streams to the light or to a light of it: the bridge says so for every source (a TV's sync app, the Hue Sync desktop app, a sync box, this integration). */
+function lightStreaming(id, seen) {
+  if (A(id).mode === "streaming") return true;
+  seen = seen || {};
+  seen[id] = 1;
+  return (lightMembers(id) || []).some(function (m) {
+    return !seen[m] && lightStreaming(m, seen);
+  });
 }
 
 /* The brightness the Spotify sync `sw` plays at, for a light row that shows it. */
@@ -11626,9 +12569,19 @@ function hueAllDayPage(b) {
       var d = mk("div", "rnd pane hn-day" + (HUENEW.days[i] ? " on" : ""));
       d.textContent = _T(key);
       d.setAttribute("role", "button");
-      d.addEventListener("click", function () {
+      d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      d.tabIndex = 0;
+      var flip = function () {
         HUENEW.days[i] = HUENEW.days[i] ? 0 : 1;
         d.classList.toggle("on", !!HUENEW.days[i]);
+        d.setAttribute("aria-pressed", HUENEW.days[i] ? "true" : "false");
+      };
+      d.addEventListener("click", flip);
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flip();
+        }
       });
       days.appendChild(d);
     });
@@ -11809,9 +12762,10 @@ function hueSceneEdit(id) {
   var uid = hueSceneUid(id);
   if (!uid) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
-  hueLoadData().then(
+  /* resolves when the editor is open, or when it was said why it cannot be */
+  return hueLoadData().then(
     function (data) {
       var scene = data.scenes.filter(function (s) {
         return s.id === uid;
@@ -11824,7 +12778,7 @@ function hueSceneEdit(id) {
       var room = data.groups.filter(function (g) {
         return g.id === scene.group_id;
       })[0];
-      hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
+      return hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
     },
     function () {
       toast(_T("hn_couldn_t_read_the_hue_bridge"));
@@ -11836,16 +12790,47 @@ function hueEditOpen(id, name, lights, candidates) {
   var uid = hueSceneUid(id);
   if (!uid || !lights.length) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
-  call("scene", "turn_on", { entity_id: id });
+  /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
+  var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id),
+    shuffles = A(id).is_dynamic !== false && hueplus.has(H(), "preview_scene_colors");
+  if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
+  else call("scene", "turn_on", { entity_id: id });
+  var opened;
+  var done = new Promise(function (resolve) {
+    opened = resolve;
+  });
   setTimeout(function () {
+    opened();
     editLights({
       name: name,
       icon: "palette",
       lights: lights,
       candidates: function () {
         return candidates;
+      },
+      /* "Colors" of a moving scene, as in the app's editor: its colours are given out to these lights again, at once; the checkmark keeps them. */
+      actions: shuffles
+        ? [
+            {
+              icon: "shuffle",
+              label: _T("app_colors"),
+              run: function (now) {
+                var ids = now.map(function (e) {
+                  return A(e).hue_light_id;
+                });
+                return serviceResponse("hue_plus", "preview_scene_colors", { scene: uid, lights: ids }).catch(function (e) {
+                  toast(_T("hm_the_bridge_did_not_accept_this"));
+                  throw e;
+                });
+              },
+            },
+          ]
+        : [],
+      /* left without saving, a scene that was moving moves again */
+      onCancel: function () {
+        if (moving) hueSceneStart(id, true);
       },
       /* The lights the editor ends with are the scene's lights, each as it looks now. */
       onSave: function (acts, ended) {
@@ -11854,6 +12839,7 @@ function hueEditOpen(id, name, lights, candidates) {
         });
         return Promise.resolve(callRaw("hue_plus", "update_scene", { scene: uid, record_current: true, lights: ids })).then(
           function () {
+            if (moving) hueSceneStart(id, true);
             toast(_T("hn_scene_saved") + name);
             return true;
           },
@@ -11865,6 +12851,7 @@ function hueEditOpen(id, name, lights, candidates) {
       },
     });
   }, 900);
+  return done;
 }
 
 function hueSceneRename(id) {
@@ -11898,7 +12885,7 @@ function hueSceneRemove(id) {
 
 /* The styles of these pages. */
 var HUE_NEW_CSS =
-  ".hn-slot{display:flex;align-items:center;gap:0.625rem;padding:0.5rem 0.75rem}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:0.375rem;margin:var(--sp) 0}\n.hn-day{width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card))}\n.hn-swatches{display:flex;gap:0.5rem;margin:var(--sp) 0}\n.hn-sw{flex:1;height:2.5rem;border-radius:var(--r-m);border:0.0625rem solid var(--f-line)}";
+  ".hn-slot{display:flex;align-items:center;gap:0.625rem;padding:0.5rem 0.75rem}\n.hn-time{width:auto;flex:none;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-pick{flex:1;min-width:0;background:transparent;color:inherit;border:0;font-size:var(--fs-m)}\n.hn-days{display:flex;justify-content:space-between;gap:0.375rem;margin:var(--sp) 0}\n.hn-day{width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600}\n.hn-days .hn-day.on{background:color-mix(in srgb,var(--acc) 55%,var(--f-card));border-color:var(--acc)}\n.hn-swatches{display:flex;gap:0.5rem;margin:var(--sp) 0}\n.hn-sw{flex:1;height:2.5rem;border-radius:var(--r-m);border:0.0625rem solid var(--f-line)}";
 
 /* The styles of a Hue light made of zones (a gradient tube or strip), as in the Hue app: pins with a smooth blend (Linear, Mirrored) or colours of their own
  (Scattered, Segmented). The dashboard shows a Style button on a light panel when a registered light style applies to the light (see epilogue.js). */
@@ -12129,21 +13116,6 @@ window.HuePlusApp = {
  its coloured header, its scenes, its lights and its controls. The scenes are played, stopped and adjusted with the functions the dashboard's scene rows use (huescenes.js); making one is the app's "Add a scene"
  (huenewscene.js); a light opens as the colour screen (light.js). Everything shown is what the bridge says; nothing is kept in Home Assistant. */
 
-var HP_ROOM_ICONS = {
-  bedroom: "bed",
-  kids_bedroom: "bed",
-  guest_room: "bed",
-  living_room: "sofa",
-  lounge: "sofa",
-  family_room: "sofa",
-  bathroom: "drop",
-  toilet: "drop",
-  media_room: "tv",
-  home_theater: "tv",
-  recreation: "tv",
-  garage: "home",
-};
-
 /* The Hue lights that stand for a room or a zone: one entity each. When Hue Plus hides the Hue integration's own, the visible one is used; with both visible, Hue Plus's. */
 function hpGroups() {
   var h = H(),
@@ -12214,7 +13186,8 @@ function hpLightsByName(id) {
 
 function hpGroupIcon(id) {
   var kind = HP_ROOM_ARCHETYPES[A(id).hue_type + "|" + A(id).friendly_name];
-  return A(id).hue_type === "zone" ? "target" : HP_ROOM_ICONS[kind] || "home";
+  if (kind) return hrwIconOf(kind);
+  return A(id).hue_type === "zone" ? "target" : "home";
 }
 
 /* The icon type of each room and zone, read from the bridge once. */
@@ -12494,7 +13467,7 @@ function hpLastUsed(deviceName) {
   return newest ? new Date(newest).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
 }
 
-/* The switches and dials the bridge has in this room: the app lists them under Controls. */
+/* The switches, dials, sensors and other devices the bridge has in this room: the app lists them under Controls. */
 function hpControls(box, id) {
   if (!hueplus.has(H(), "get_resources")) return;
   /* Read before the room opens (hpStart asks for it), so the controls are there when the page is, not after. */
@@ -12509,9 +13482,17 @@ function hpControls(box, id) {
         inside[c.id] = true;
       });
     var list = (HM.accessories || []).filter(function (x) {
-      return inside[x.id];
+        return inside[x.id];
+      }),
+      switches = {};
+    (HM.accessories || []).forEach(function (x) {
+      switches[x.id] = true;
     });
-    if (!list.length) return;
+    /* every other device of the room that is not a light: sensors and what Hue adds next */
+    var others = (HM.controls || []).filter(function (x) {
+      return inside[x.id] && !switches[x.id];
+    });
+    if (!list.length && !others.length) return;
     box.appendChild(mk("div", "lb")).textContent = _T("app_controls");
     var tiles = mk("div", "ctiles");
     list.forEach(function (x) {
@@ -12525,6 +13506,9 @@ function hpControls(box, id) {
         showPopup("hue-switch:" + x.id, true);
       });
       tiles.appendChild(c);
+    });
+    others.forEach(function (x) {
+      tiles.appendChild(hpdvTile(x));
     });
     box.appendChild(tiles);
   }
@@ -12801,10 +13785,32 @@ function hpSetLoose(room, sid, loose) {
     );
 }
 
+/* A scene made since the room was first seen here (in this panel, in the Hue app, anywhere) starts outside the folders, as in the app: nothing is put into a folder that the person did not put
+ there. What was there at first sight is grouped as the app groups it. */
+function hpTakeIn(room, all) {
+  var key = "db_known_" + room,
+    known = deviceGet(key, null);
+  if (!all.length) return;
+  if (Array.isArray(known))
+    all
+      .filter(function (s) {
+        return known.indexOf(s) < 0;
+      })
+      .forEach(function (s) {
+        hpSetLoose(room, s, true);
+      });
+  var next = (Array.isArray(known) ? known : []).filter(function (s) {
+    return all.indexOf(s) < 0;
+  });
+  var merged = next.concat(all).slice(-300);
+  if (JSON.stringify(merged) !== JSON.stringify(known)) deviceSet(key, merged);
+}
+
 /* The scenes of the room grouped as the app groups them, the person's own folders, and the scenes outside every folder; a folder that has none is not there. */
 function hpFolders(room) {
-  var all = hpScenesOf(room),
-    loose = hpLooseScenes(room).filter(function (s) {
+  var all = hpScenesOf(room);
+  hpTakeIn(room, all);
+  var loose = hpLooseScenes(room).filter(function (s) {
       return all.indexOf(s) >= 0;
     }),
     mine = hpUserFolders(room)
@@ -12918,7 +13924,22 @@ function hpFolderTile(folder, room) {
   folder.scenes.slice(0, 6).forEach(function (sid) {
     dots.appendChild(hpDisc(sid));
   });
-  if (folder.loose) t.classList.add("loose");
+  if (folder.loose) {
+    t.classList.add("loose");
+    /* A playing scene outside the folders has the pencil and the three dots a scene in a folder's card has. */
+    var side = mk("div", "lside");
+    [
+      ["edit", "hn_rename", function () { showPopup("app-scene:" + folder.sid + "~" + room, true); }],
+      ["dots", "app_more", function () { hpSceneActions(folder.sid, room, function () {}); }],
+    ].forEach(function (b) {
+      var btn = hpRound(b[0], _T(b[1]), b[2]);
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+      side.appendChild(btn);
+    });
+    t.appendChild(side);
+  }
   hpActive(t, function () {
     /* A scene outside the folders is played from its tile. */
     if (folder.loose) hueSceneToggle(folder.sid);
@@ -13419,6 +14440,7 @@ window.HueHost.onSceneChanged = function () {
 
 window.HueHost.onRenamed = function () {
   hpLoadLightStates();
+  hpLoadArchetypes();
 };
 
 /* Every page that is drawn takes the frame away; a light screen puts it back. */
@@ -13427,6 +14449,7 @@ window.HueHost.onRender = function () {
 };
 /* Coming back to a colour screen (from a page opened over it) puts the frame back. */
 window.HueHost.onResume = function (key) {
+  hpctResume(key);
   if (/^(app-lights|app-edit|app-place)\b/.test(String(key))) hpFrameShow(true);
 };
 
@@ -14347,6 +15370,8 @@ function hpEditMove(room, sel) {
 
   /* Registration with the dashboard. */
   HC.addStrings(PLUGIN_STRINGS);
+  /* the dashboard draws the picture in a page's top bar itself, so it is told the ones only this plugin has */
+  if (HC.registerIcons) HC.registerIcons(HP_EXTRA_ICONS);
   Object.keys(HP_PAGES).forEach(function (key) {
     HC.registerPage(key, HP_PAGES[key][0], HP_PAGES[key][1], HP_PAGES[key][2]);
   });
@@ -14400,6 +15425,14 @@ function hpEditMove(room, sel) {
   HC.registerPlayback({
     plays: function (id) {
       var sw = lightSyncPlays(id);
+      if (!sw && lightStreaming(id))
+        return {
+          entity: "",
+          label: _T("dv_syncing"),
+          pct: function () {
+            return Math.round((A(id).brightness || 0) / 2.55);
+          },
+        };
       return sw
         ? {
             entity: sw,

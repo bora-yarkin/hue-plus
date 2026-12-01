@@ -1,6 +1,8 @@
 
   /* Registration with the dashboard. */
   HC.addStrings(PLUGIN_STRINGS);
+  /* the dashboard draws the picture in a page's top bar itself, so it is told the ones only this plugin has */
+  if (HC.registerIcons) HC.registerIcons(HP_EXTRA_ICONS);
   Object.keys(HP_PAGES).forEach(function (key) {
     HC.registerPage(key, HP_PAGES[key][0], HP_PAGES[key][1], HP_PAGES[key][2]);
   });
@@ -54,6 +56,14 @@
   HC.registerPlayback({
     plays: function (id) {
       var sw = lightSyncPlays(id);
+      if (!sw && lightStreaming(id))
+        return {
+          entity: "",
+          label: _T("dv_syncing"),
+          pct: function () {
+            return Math.round((A(id).brightness || 0) / 2.55);
+          },
+        };
       return sw
         ? {
             entity: sw,

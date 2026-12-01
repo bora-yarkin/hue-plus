@@ -69,3 +69,14 @@ test("a box whose sync switch is disabled has no entities to show", () => {
   const { hass, HUESYNC, HUESYNCBOX } = sandbox([["select.box_mode", "hue_plus", "b1_syncbox_mode"]]);
   assert.equal(HUESYNCBOX.entities(hass, "select.box_mode"), null);
 });
+
+test("a light streamed to by anything is syncing, and so is a group with such a light", () => {
+  const states = { "light.a": { mode: "streaming" }, "light.b": { mode: "normal" }, "light.room": {} };
+  const ctx = vm.createContext({ A: (id) => states[id] || {}, lightMembers: (id) => (id === "light.room" ? ["light.b", "light.a"] : []) });
+  const src = readFileSync(new URL("../../frontend/src/huesync.js", import.meta.url), "utf8");
+  const at = src.indexOf("function lightStreaming(");
+  vm.runInContext(src.slice(at, src.indexOf("\n}\n", at) + 3), ctx);
+  assert.equal(ctx.lightStreaming("light.a"), true);
+  assert.equal(ctx.lightStreaming("light.b"), false);
+  assert.equal(ctx.lightStreaming("light.room"), true);
+});

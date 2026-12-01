@@ -38,6 +38,9 @@ class Recorder:
             resource, []
         )
 
+    async def all(self):
+        return []
+
     async def request(self, method, path, body=None):
         self.calls.append(("request", method, path, body))
         return [{"id": "x"}]
@@ -414,6 +417,19 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
         ]
         return snap
 
+    async def test_the_editors_shuffle_colours_only_lights_that_are_on_without_an_effect(self):
+        snap = self.moving_scene()
+        states = {light["id"]: light for light in snap.light}
+        states["l1"]["on"] = {"on": True}
+        states["l2"]["on"] = {"on": False}
+        calls, result = await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
+        self.assertEqual([item["target"]["rid"] for item in result["actions"]], ["l1"])
+        self.assertNotIn("dimming", result["actions"][0]["action"])
+        self.assertEqual(len(calls), 1)
+        states["l1"]["on"] = {"on": False}
+        with self.assertRaisesRegex(ValueError, "No light"):
+            await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
+
     async def test_a_moving_scene_gives_its_palette_out_again_to_the_lights_it_has(self):
         snap = self.moving_scene()
         snap.scene[0]["actions"].append(
@@ -625,6 +641,20 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
             await self.go("raw_request", {"resource": "whitelist"})
         with self.assertRaisesRegex(ValueError, "The method is"):
             await self.go("raw_request", {"resource": "light", "method": "PATCH"})
+
+    async def test_a_sense_of_a_device_is_switched_on_or_off(self):
+        service = {"id": "c1", "type": "contact", "owner": {"rid": "d1", "rtype": "device"}, "enabled": True}
+
+        class Api(Recorder):
+            async def list(self, resource):
+                return [service] if resource == "contact" else []
+
+        calls, _ = await self.go("set_sensor_enabled", {"device": "d1", "enabled": False}, rec=Api())
+        self.assertEqual(calls, [("put", "contact", "c1", {"enabled": False})])
+        with self.assertRaisesRegex(ValueError, "nothing that can be switched"):
+            await self.go("set_sensor_enabled", {"device": "d2", "enabled": False}, rec=Api())
+        with self.assertRaisesRegex(ValueError, "The service is one of"):
+            await self.go("set_sensor_enabled", {"device": "d1", "service": "light", "enabled": False}, rec=Api())
 
     async def test_get_resources_returns_the_asked_kinds_without_any_app_key(self):
         _, result = await self.go("get_resources", {"kinds": ["apps", "rooms", "devices"]})

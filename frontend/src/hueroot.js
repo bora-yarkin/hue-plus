@@ -1,34 +1,11 @@
-/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's tabs, Automations, Sync and Settings (Home is the dashboard's own, with its own lights and colour wheel), each drawn by the
+/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's Automations and Settings tabs (Home and the syncs are the dashboard's own: its lights, lights master, rows and popups), each drawn by the
  panel's own page builder in Home Control's theme. */
 
 var HP_ROOT_TAB = "settings";
 
-/* Sync: the Spotify sync and the HDMI sync box, which open their own pages (the same ones the Lights section opens). */
-function hpSyncMenuTab(box) {
-  var inner = mk("div");
-  box.appendChild(inner);
-  hmBox(inner);
-  var sync = hpSyncEntities(function (h, id) {
-      return HUESYNC.isSync(h, id);
-    }),
-    boxes = hpSyncEntities(function (h, id) {
-      return HUESYNCBOX.isBox(h, id);
-    });
-  inner.appendChild(hmLabel(_T("app_music")));
-  if (sync.length) inner.appendChild(hsyncRow({ id: sync[0], name: _T("spotify_sync"), icon: "syncring" }));
-  else inner.appendChild(hmCallout(_T("app_no_spotify_sync")));
-  inner.appendChild(hmLabel(_T("app_tv_and_games")));
-  if (boxes.length)
-    boxes.forEach(function (id) {
-      inner.appendChild(hsboxRow({ id: id, name: _T("hue_play_hdmi_sync_box"), icon: "syncring" }));
-    });
-  else inner.appendChild(hmCallout(_T("app_no_sync_box")));
-}
-
 function hpRootTabs() {
   return [
     { id: "automations", title: _T("automations"), build: hpAutomationsTab },
-    { id: "sync", title: _T("app_sync"), build: hpSyncMenuTab },
     { id: "settings", title: _T("app_settings"), build: hpSettingsTab },
   ];
 }

@@ -7,7 +7,7 @@ var HPSW = { sel: {} };
 /* The tiles of the four buttons of a dimmer switch carry the app's names and pictures; any other switch has its buttons by number. */
 function hpButtonLook(acc, btn) {
   var four = (acc.buttons || []).length === 4,
-    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["bright", "app_btn_brighten"], 3: ["bright", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
+    look = four ? { 1: ["power", "app_btn_onoff"], 2: ["btnbright", "app_btn_brighten"], 3: ["btndim", "app_btn_dim"], 4: ["hue", "app_btn_hue"] }[btn.number] : null;
   return look ? { icon: look[0], name: _T(look[1]) } : { icon: "power", name: _T("hm_button_label") + " " + btn.number };
 }
 
@@ -29,7 +29,7 @@ function hpDiscOf(colours) {
 }
 
 function hpKindIcon(kind) {
-  return { time: "clock", cycle: "swap", scene: "palette", brighten: "bright", dim: "bright", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
+  return { time: "clock", cycle: "swap", scene: "palette", brighten: "btnbright", dim: "btndim", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
 }
 
 function hpKindTitle(kind) {
@@ -102,19 +102,31 @@ function hpSwitchPage(b, id) {
       var look = hpButtonLook(x, btn),
         t = mk("div", "btile" + (btn.number === selected ? " sel" : ""), "<span class='ic'></span><b></b>");
       t.querySelector(".ic").innerHTML = svg(look.icon);
+      t.classList.toggle("wordmark", look.icon === "hue");
       t.querySelector("b").textContent = look.name;
       hpActive(t, function () {
+        if (HPSW.sel[id] === btn.number) return;
         HPSW.sel[id] = btn.number;
-        showPopup("hue-switch:" + id, false);
+        selected = btn.number;
+        Array.prototype.forEach.call(tiles.children, function (other) {
+          other.classList.toggle("sel", other === t);
+        });
+        draw();
+        refresh();
       });
       tiles.appendChild(t);
     });
     box.appendChild(tiles);
+    /* what the chosen button does, drawn again where it is: the page is not opened again */
+    var part = mk("div");
+    box.appendChild(part);
+    function draw() {
+    part.innerHTML = "";
     var btn = buttons.filter(function (y) {
       return y.number === selected;
     })[0];
     if (!btn) return;
-    box.appendChild(
+    part.appendChild(
       hpDiscRow({
         title: _T("app_button_controls"),
         val: _T("lights"),
@@ -133,14 +145,14 @@ function hpSwitchPage(b, id) {
     lt.textContent = _T("app_selected_lights");
     lights.appendChild(lt);
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
-    box.appendChild(lights);
+    part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
     sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
-    box.appendChild(sel);
-    box.appendChild(hmLabel(_T("hm_behavior")));
-    box.appendChild(
+    part.appendChild(sel);
+    part.appendChild(hmLabel(_T("hm_behavior")));
+    part.appendChild(
       hmGroup(
         HM_PRESSES.map(function (p) {
           var spec = function () {
@@ -164,6 +176,8 @@ function hpSwitchPage(b, id) {
         })
       )
     );
+    }
+    draw();
     box.appendChild(
       hmActions([
         hmButton(_T("hm_delete"), "danger", function () {

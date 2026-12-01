@@ -251,6 +251,16 @@ function lightSyncPlays(id, seen) {
   return found;
 }
 
+/* Whether anything streams to the light or to a light of it: the bridge says so for every source (a TV's sync app, the Hue Sync desktop app, a sync box, this integration). */
+function lightStreaming(id, seen) {
+  if (A(id).mode === "streaming") return true;
+  seen = seen || {};
+  seen[id] = 1;
+  return (lightMembers(id) || []).some(function (m) {
+    return !seen[m] && lightStreaming(m, seen);
+  });
+}
+
 /* The brightness the Spotify sync `sw` plays at, for a light row that shows it. */
 function hsyncPct(sw) {
   var E = HUESYNC.entities(H(), sw);
