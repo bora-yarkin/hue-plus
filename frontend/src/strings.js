@@ -816,6 +816,7 @@ var PLUGIN_STRINGS = {
   "app_colors": "Colors",
   "app_scene_look": "Colors and effects",
   "app_scene_look_sub": "Colour wheel, white and effects for each light",
+  "app_scene_look_opening": "Opening…",
   "app_colors_sub": "Give the colors out to the lights again",
   "app_reset_scene": "Reset scene",
   "app_scene_brightness": "Scene brightness",

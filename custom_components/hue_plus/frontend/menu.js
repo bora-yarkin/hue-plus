@@ -913,6 +913,7 @@ var PLUGIN_STRINGS = {
   "app_colors": "Colors",
   "app_scene_look": "Colors and effects",
   "app_scene_look_sub": "Colour wheel, white and effects for each light",
+  "app_scene_look_opening": "Opening…",
   "app_colors_sub": "Give the colors out to the lights again",
   "app_reset_scene": "Reset scene",
   "app_scene_brightness": "Scene brightness",
@@ -996,6 +997,16 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .swhead~.hm-row,.sheet .swhead~div>.hm-row{padding-left:16px;padding-right:16px}\n" +
   ".sheet .btile .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}\n" +
   ".sheet .btile b{font-size:var(--fs-s);font-weight:500;text-align:center;padding:0 6px}\n" +
+  ".sheet .hm-row.busy{pointer-events:none}\n" +
+  ".sheet .hm-row.busy .hm-i{position:relative}\n" +
+  ".sheet .hm-row.busy .hm-i svg{visibility:hidden}\n" +
+  ".sheet .hm-row.busy .hm-i:after{content:'';position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--f-line2);border-top-color:var(--ink);animation:hpbusy .8s linear infinite}\n" +
+  "@keyframes hpbusy{to{transform:rotate(360deg)}}\n" +
+  "@media(prefers-reduced-motion:reduce){.sheet .hm-row.busy .hm-i:after{animation:none}}\n" +
+  ".sheet .hpk-list{margin:0 0 var(--sp);border-radius:var(--r-m);background:var(--f-raise);border:1px solid var(--f-line2);overflow:hidden}\n" +
+  ".sheet .hpk-n{font-size:var(--fs-l);font-weight:500}\n" +
+  ".sheet .hpk-s{font-size:var(--fs-s)}\n" +
+  ".sheet .rnname{width:100%;margin:0 0 var(--sp);padding:16px;border:1px solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);font-size:var(--fs-l)}\n" +
   ".sheet .selroom{display:flex;align-items:center;gap:12px;margin:0 0 var(--sp);padding:12px 14px;border-radius:var(--r-row);background:var(--f-raise);border:1px solid var(--f-line2)}\n" +
   ".sheet .selroom .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .selroom b{display:block;font-size:var(--fs-m);font-weight:600}\n" +
@@ -3589,16 +3600,31 @@ function hpScenePage(body, key) {
   if (!panel) {
     /* Home Control: the scene's own popup has playing, brightness and speed; this page has what changes the scene. */
     if (canEdit) {
-      var rows = [
-        hmRow({
+      /* The editor opens only after the bridge is read and the scene is shown on its lights: the row says so meanwhile, and a second tap does nothing. */
+      var opening = false,
+        busy = function (on) {
+          opening = on;
+          look.classList.toggle("busy", on);
+          look.setAttribute("aria-busy", on ? "true" : "false");
+          look.refresh();
+        },
+        look = hmRow({
           icon: "palette",
           title: _T("app_scene_look"),
-          sub: _T("app_scene_look_sub"),
+          sub: function () {
+            return _T(opening ? "app_scene_look_opening" : "app_scene_look_sub");
+          },
           tap: function () {
-            hueSceneEdit(sid);
+            if (opening) return;
+            busy(true);
+            var done = function () {
+              busy(false);
+            };
+            hueSceneEdit(sid).then(done, done);
           },
         }),
-      ];
+        rows = [look];
+      look.refresh();
       if (dyn)
         rows.push(
           hmRow({
@@ -11501,9 +11527,10 @@ function hueSceneEdit(id) {
   var uid = hueSceneUid(id);
   if (!uid) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
-  hueLoadData().then(
+  /* resolves when the editor is open, or when it was said why it cannot be */
+  return hueLoadData().then(
     function (data) {
       var scene = data.scenes.filter(function (s) {
         return s.id === uid;
@@ -11516,7 +11543,7 @@ function hueSceneEdit(id) {
       var room = data.groups.filter(function (g) {
         return g.id === scene.group_id;
       })[0];
-      hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
+      return hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
     },
     function () {
       toast(_T("hn_couldn_t_read_the_hue_bridge"));
@@ -11528,13 +11555,18 @@ function hueEditOpen(id, name, lights, candidates) {
   var uid = hueSceneUid(id);
   if (!uid || !lights.length) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
   /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
   var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id);
   if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
   else call("scene", "turn_on", { entity_id: id });
+  var opened;
+  var done = new Promise(function (resolve) {
+    opened = resolve;
+  });
   setTimeout(function () {
+    opened();
     editLights({
       name: name,
       icon: "palette",
@@ -11561,6 +11593,7 @@ function hueEditOpen(id, name, lights, candidates) {
       },
     });
   }, 900);
+  return done;
 }
 
 function hueSceneRename(id) {

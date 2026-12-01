@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 ### Fixed
 
 - A dimmer's button tiles show the Hue wordmark, and brighten and dim have their own pictures, all on one line.
+- In Home Control, *Colors and effects* shows that it is opening and ignores a second tap; the rows of *Selected lights* and the name field look like the other cards.
 
 ### Changed
 

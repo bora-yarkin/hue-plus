@@ -605,9 +605,10 @@ function hueSceneEdit(id) {
   var uid = hueSceneUid(id);
   if (!uid) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
-  hueLoadData().then(
+  /* resolves when the editor is open, or when it was said why it cannot be */
+  return hueLoadData().then(
     function (data) {
       var scene = data.scenes.filter(function (s) {
         return s.id === uid;
@@ -620,7 +621,7 @@ function hueSceneEdit(id) {
       var room = data.groups.filter(function (g) {
         return g.id === scene.group_id;
       })[0];
-      hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
+      return hueEditOpen(id, A(id).name || A(id).friendly_name || "", lights, room ? room.lights.map(hueLightEntity).filter(Boolean) : []);
     },
     function () {
       toast(_T("hn_couldn_t_read_the_hue_bridge"));
@@ -632,13 +633,18 @@ function hueEditOpen(id, name, lights, candidates) {
   var uid = hueSceneUid(id);
   if (!uid || !lights.length) {
     toast(_T("hn_no_hue_lights_here"));
-    return;
+    return Promise.resolve();
   }
   /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
   var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id);
   if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
   else call("scene", "turn_on", { entity_id: id });
+  var opened;
+  var done = new Promise(function (resolve) {
+    opened = resolve;
+  });
   setTimeout(function () {
+    opened();
     editLights({
       name: name,
       icon: "palette",
@@ -665,6 +671,7 @@ function hueEditOpen(id, name, lights, candidates) {
       },
     });
   }, 900);
+  return done;
 }
 
 function hueSceneRename(id) {

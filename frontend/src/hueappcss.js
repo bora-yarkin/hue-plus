@@ -35,6 +35,16 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .swhead~.hm-row,.sheet .swhead~div>.hm-row{padding-left:16px;padding-right:16px}\n" +
   ".sheet .btile .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}\n" +
   ".sheet .btile b{font-size:var(--fs-s);font-weight:500;text-align:center;padding:0 6px}\n" +
+  ".sheet .hm-row.busy{pointer-events:none}\n" +
+  ".sheet .hm-row.busy .hm-i{position:relative}\n" +
+  ".sheet .hm-row.busy .hm-i svg{visibility:hidden}\n" +
+  ".sheet .hm-row.busy .hm-i:after{content:'';position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--f-line2);border-top-color:var(--ink);animation:hpbusy .8s linear infinite}\n" +
+  "@keyframes hpbusy{to{transform:rotate(360deg)}}\n" +
+  "@media(prefers-reduced-motion:reduce){.sheet .hm-row.busy .hm-i:after{animation:none}}\n" +
+  ".sheet .hpk-list{margin:0 0 var(--sp);border-radius:var(--r-m);background:var(--f-raise);border:1px solid var(--f-line2);overflow:hidden}\n" +
+  ".sheet .hpk-n{font-size:var(--fs-l);font-weight:500}\n" +
+  ".sheet .hpk-s{font-size:var(--fs-s)}\n" +
+  ".sheet .rnname{width:100%;margin:0 0 var(--sp);padding:16px;border:1px solid var(--f-line2);border-radius:var(--r-row);background:var(--f-raise);font-size:var(--fs-l)}\n" +
   ".sheet .selroom{display:flex;align-items:center;gap:12px;margin:0 0 var(--sp);padding:12px 14px;border-radius:var(--r-row);background:var(--f-raise);border:1px solid var(--f-line2)}\n" +
   ".sheet .selroom .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .selroom b{display:block;font-size:var(--fs-m);font-weight:600}\n" +

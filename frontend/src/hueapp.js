@@ -277,16 +277,31 @@ function hpScenePage(body, key) {
   if (!panel) {
     /* Home Control: the scene's own popup has playing, brightness and speed; this page has what changes the scene. */
     if (canEdit) {
-      var rows = [
-        hmRow({
+      /* The editor opens only after the bridge is read and the scene is shown on its lights: the row says so meanwhile, and a second tap does nothing. */
+      var opening = false,
+        busy = function (on) {
+          opening = on;
+          look.classList.toggle("busy", on);
+          look.setAttribute("aria-busy", on ? "true" : "false");
+          look.refresh();
+        },
+        look = hmRow({
           icon: "palette",
           title: _T("app_scene_look"),
-          sub: _T("app_scene_look_sub"),
+          sub: function () {
+            return _T(opening ? "app_scene_look_opening" : "app_scene_look_sub");
+          },
           tap: function () {
-            hueSceneEdit(sid);
+            if (opening) return;
+            busy(true);
+            var done = function () {
+              busy(false);
+            };
+            hueSceneEdit(sid).then(done, done);
           },
         }),
-      ];
+        rows = [look];
+      look.refresh();
       if (dyn)
         rows.push(
           hmRow({
