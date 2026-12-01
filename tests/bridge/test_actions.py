@@ -417,7 +417,27 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
         ]
         return snap
 
-    async def test_the_editors_shuffle_colours_only_lights_that_are_on_without_an_effect(self):
+    async def test_a_scene_is_shown_still_by_a_static_recall(self):
+        calls, _ = await self.go("show_scene_still", {"scene": "Aurora"}, snap=self.moving_scene())
+        self.assertEqual(len(calls), 1)
+        self.assertIn("static", str(calls[0]))
+        self.assertIn("m1", str(calls[0]))
+
+    async def test_the_editors_shuffle_stops_a_picked_effect_and_keeps_one_the_scene_has(self):
+        snap = self.moving_scene()
+        states = {light["id"]: light for light in snap.light}
+        for light in states.values():
+            light["on"] = {"on": True}
+        states["l2"]["effects_v2"] = {"status": {"effect": "candle"}}
+        calls, result = await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
+        self.assertEqual(sorted(item["target"]["rid"] for item in result["actions"]), ["l1", "l2"])
+        self.assertTrue(all("effects_v2" not in item["action"] for item in result["actions"]), "what is saved has no effect in it")
+        self.assertEqual(str(calls).count("no_effect"), 1, "only the light that plays one is told to stop")
+        snap.scene[0]["actions"] = [{"target": {"rid": "l2", "rtype": "light"}, "action": {"effects_v2": {"action": {"effect": "candle"}}}}]
+        calls, result = await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
+        self.assertEqual([item["target"]["rid"] for item in result["actions"]], ["l1"])
+
+    async def test_the_editors_shuffle_colours_only_lights_that_are_on(self):
         snap = self.moving_scene()
         states = {light["id"]: light for light in snap.light}
         states["l1"]["on"] = {"on": True}

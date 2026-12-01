@@ -648,7 +648,8 @@ function hueEditOpen(id, name, lights, candidates) {
   /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
   var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id),
     shuffles = A(id).is_dynamic !== false && hueplus.has(H(), "preview_scene_colors");
-  if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
+  /* a plain recall of a scene that starts moving by itself plays it, so it is asked for still */
+  if (hueplus.has(H(), "show_scene_still")) call("hue_plus", "show_scene_still", { scene: uid });
   else call("scene", "turn_on", { entity_id: id });
   var opened;
   var done = new Promise(function (resolve) {

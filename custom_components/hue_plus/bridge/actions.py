@@ -477,7 +477,9 @@ async def update_scene(api, snap, data):
                 (a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("target") or {}).get("rtype") == "light"
             ]
             every = data["recolor"] == "reset" and data.get("lights") is None
-            actions = payloads.scene_recolor(scene, group["lights"] if every else own, data["recolor"], gradient=_gradient_lights(snap))
+            actions = payloads.scene_recolor(
+                scene, group["lights"] if every else own, data["recolor"], gradient=_gradient_lights(snap), coloured=_colour_lights(snap)
+            )
     elif data.get("actions") is not None:
         actions = _json(data["actions"], "actions")
     # A moving scene's palette names the effects its lights play.
@@ -493,13 +495,24 @@ def _gradient_lights(snap: models.Snapshot) -> frozenset[str]:
     return frozenset(light["id"] for light in snap.light if light.get("gradient"))
 
 
+def _colour_lights(snap: models.Snapshot) -> frozenset[str]:
+    return frozenset(light["id"] for light in snap.light if light.get("color"))
+
+
+@action("show_scene_still")
+async def show_scene_still(api, snap, data):
+    """Shows a scene without its colours moving, also one that starts moving by itself: a plain recall would play it."""
+    await api.put("scene", resolve(snap.scene, data["scene"], "scene")["id"], {"recall": {"action": "static"}})
+
+
 @action("preview_scene_colors", response=True)
 async def preview_scene_colors(api, snap, data):
     """The "Colors" and "Reset scene" of the Hue app before Save: the scene's palette is given out to the lights at once, and the scene is not
     changed. Returns the actions shown, for update_scene to keep.
 
-    With ``lights`` it is the shuffle of the colour editor: of those lights, the ones that are on and play no effect get a colour of the palette.
-    Their brightness, the lights that are off and the effects are what the person has chosen there, and are left as they are."""
+    With ``lights`` it is the shuffle of the colour editor: of those lights, every one that is on gets a colour of the palette, and an effect picked
+    for it is stopped. Only an effect the saved scene itself has for a light stays (that light is not touched). Brightness and the lights that are off
+    are left as they are."""
     scene = resolve(snap.scene, data["scene"], "scene")
     kind = scene.get("group", {}).get("rtype")
     group = next((g for g in models.groups(snap, kind) if g["id"] == scene["group"]["rid"]), None) if kind in ("room", "zone") else None
@@ -509,20 +522,30 @@ async def preview_scene_colors(api, snap, data):
     mode = data.get("mode", "shuffle")
     if data.get("lights"):
         wanted = [_light(snap, ref) for ref in data["lights"]]
+        built_in = {(a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("action") or {}).get("effects_v2")}
         free = [
             light["id"]
             for light in wanted
-            if light["id"] in group["lights"] and (light.get("on") or {}).get("on") and not payloads.light_effect(light)
+            if light["id"] in group["lights"] and (light.get("on") or {}).get("on") and light["id"] not in built_in
         ]
         if not free:
-            raise ValueError("No light that is on and without an effect to give a colour to")
-        actions = payloads.scene_recolor({**scene, "actions": []}, free, "shuffle", gradient=_gradient_lights(snap))
+            raise ValueError("No light that is on and without an effect of the scene's own to give a colour to")
+        actions = payloads.scene_recolor(
+            {**scene, "actions": []}, free, "shuffle", gradient=_gradient_lights(snap), coloured=_colour_lights(snap)
+        )
         for item in actions:
             item["action"].pop("dimming", None)
     else:
-        actions = payloads.scene_recolor(scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap))
+        actions = payloads.scene_recolor(
+            scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap), coloured=_colour_lights(snap)
+        )
+    playing = {light["id"] for light in snap.light if payloads.light_effect(light)}
     for item in actions:
-        await api.put("light", item["target"]["rid"], item["action"])
+        rid, action_body = item["target"]["rid"], item["action"]
+        # a colour alone does not stop an effect a light is playing
+        if rid in playing and "effects_v2" not in action_body:
+            action_body = {**action_body, "effects_v2": {"action": {"effect": "no_effect"}}}
+        await api.put("light", rid, action_body)
     return {"actions": actions}
 
 

@@ -168,13 +168,18 @@ SPEC: dict[str, dict[str, Any]] = {
             "auto_dynamic": f("bool", "Whether it starts moving when recalled."),
         },
     },
+    "show_scene_still": {
+        "description": "Shows a scene on its lights without its colours moving, also a scene that starts moving by itself.",
+        "fields": {"scene": f("text", "The scene (id or name).", True)},
+    },
     "preview_scene_colors": {
         "description": "Gives a moving scene's colours out to its lights again at once, without changing the scene.",
         "fields": {
             "scene": f("text", "The scene (id or name).", True),
             "mode": f("select", "Mix them, or the palette's own order.", default="shuffle", options=list(_actions.payloads.RECOLOR_MODES)),
             "lights": f(
-                "list", "Only these lights (names or ids), mixed: those that are on and play no effect get a colour, nothing else changes."
+                "list",
+                "Only these lights (names or ids), mixed: those that are on get a colour; only an effect the scene itself has stays.",
             ),
         },
     },

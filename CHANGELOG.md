@@ -4,6 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-01
+
+### Fixed
+
+- *Colors* in the colour editor gives every light that is on a colour and stops an effect you picked; only an effect the saved scene itself has stays.
+- Saving a scene with an effect no longer fails (*Both effects and effects_v2 palettes are mutually exclusive*).
+- The colour editor really holds a scene still, also one that starts moving by itself.
+- *Colors* and *Reset scene* give a light that can show colour one of the scene's colours, not its white, which stayed still while the scene played.
+- A saved effect keeps its colour without the unused white temperature the light also reports.
+
+### Added
+
+- A service to show a scene without its colours moving (`hue_plus.show_scene_still`).
+
 ## [0.26.0] - 2026-12-01
 
 ### Fixed

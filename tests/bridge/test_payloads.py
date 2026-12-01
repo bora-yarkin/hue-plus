@@ -325,6 +325,38 @@ class SceneRecording(unittest.TestCase):
         self.assertEqual(len(out["c"]["gradient"]["points"]), 2)
         self.assertEqual(p.palette_with_effects(scene["palette"], scene["actions"])["effects_v2"], [{"action": {"effect": "fire"}}])
 
+    def test_a_palette_gets_effects_v2_without_the_old_effects_list_the_bridge_refuses_beside_it(self):
+        palette = {"color": [], "effects": [], "effects_v2": [{"action": {"effect": "fire"}}]}
+        actions = [{"action": {"effects_v2": {"action": {"effect": "candle"}}}}]
+        self.assertEqual(p.palette_with_effects(palette, actions), {"color": [], "effects_v2": [{"action": {"effect": "candle"}}]})
+        same = [{"action": {"effects_v2": {"action": {"effect": "fire"}}}}]
+        self.assertIs(p.palette_with_effects(palette, same), palette)
+
+    def test_an_effect_in_a_colour_is_recorded_without_the_white_the_light_is_not_using(self):
+        status = {
+            "effect": "candle",
+            "parameters": {"color": {"xy": {"x": 0.25, "y": 0.1}}, "color_temperature": {"mirek": 153, "mirek_valid": False}, "speed": 0.5},
+        }
+        self.assertEqual(
+            p.light_effect({"effects_v2": {"status": status}}),
+            {"action": {"effect": "candle", "parameters": {"color": {"xy": {"x": 0.25, "y": 0.1}}, "speed": 0.5}}},
+        )
+
+    def test_a_light_that_can_show_colour_is_never_given_the_palettes_white(self):
+        scene = {
+            "palette": {
+                "color": [{"color": {"xy": {"x": 0.1, "y": 0.1}}}, {"color": {"xy": {"x": 0.2, "y": 0.2}}}],
+                "color_temperature": [{"color_temperature": {"mirek": 222}}],
+            }
+        }
+        ids = ["a", "b", "c", "d", "e", "f"]
+        for mode in ("reset", "shuffle"):
+            out = p.scene_recolor(scene, ids, mode, coloured=frozenset(ids[:5]))
+            by = {a["target"]["rid"]: a["action"] for a in out}
+            self.assertTrue(all("color" in by[i] for i in ids[:5]), mode)
+            xs = [by[i]["color"]["xy"]["x"] for i in ids[:5]]
+            self.assertEqual(sorted((xs.count(0.1), xs.count(0.2))), [2, 3], mode)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -248,6 +248,13 @@ create_scene:
       selector:
         boolean: {}
 
+show_scene_still:
+  fields:
+    "scene":
+      required: true
+      selector:
+        text: {}
+
 preview_scene_colors:
   fields:
     "scene":
