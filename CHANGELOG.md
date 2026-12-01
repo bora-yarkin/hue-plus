@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.26.2] - 2026-12-01
+
 ### Fixed
 
 - Saving a scene no longer replaces the list of effects it came with (a gallery scene's own).
