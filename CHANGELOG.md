@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-01
+
 ### Fixed
 
 - Opening a sensor's automation, or one of a kind added later, no longer shows an empty screen; the list of routines opens a switch's or sensor's own page.
