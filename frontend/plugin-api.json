@@ -70,7 +70,6 @@
   "ui.pageFill",
   "ui.pinPop",
   "ui.pop",
-  "ui.seg",
   "ui.sep",
   "ui.sliderRow",
   "ui.switchPill",
@@ -83,7 +82,6 @@
  ],
  "only_in_the_dashboard": [
   "popGuard",
-  "sheet",
-  "ui.seg"
+  "sheet"
  ]
 }

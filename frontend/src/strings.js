@@ -1,8 +1,6 @@
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
-  "hc_sensors": "Sensors",
-  "hc_switches_sensors": "Switches and sensors",
   "dv_syncing": "Syncing",
   "hrw_icon": "Icon",
   "hrw_a_living_room": "Living room",

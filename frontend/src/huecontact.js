@@ -272,17 +272,6 @@ function hpctChoice(title, on, pick) {
   return hmRow({ title: title, radio: true, check: on, tap: pick });
 }
 
-/* A scene belongs to its own room or zone: with other lights, what recalled one of the old lights recalls Bright of the new. */
-function hpctSetGroup(r, draft, g) {
-  if (draft.group === g.id) return;
-  var bright = hpctBright(r, g.id);
-  ["open", "close"].forEach(function (k) {
-    if (["all_off", "do_nothing", "previous_state"].indexOf(draft[k]) < 0) draft[k] = bright ? bright.id : "bright";
-  });
-  draft.group = g.id;
-  draft.kind = g.kind;
-}
-
 function hpctLightsPage(b, id) {
   hpctPage(b, id, function (box, r, draft) {
     box.appendChild(
@@ -294,7 +283,15 @@ function hpctLightsPage(b, id) {
               return draft.group === g.id;
             },
             function () {
-              hpctSetGroup(r, draft, g);
+              if (draft.group !== g.id) {
+                /* a scene belongs to its own room or zone: what recalled one of the old lights recalls Bright of the new */
+                var bright = hpctBright(r, g.id);
+                ["open", "close"].forEach(function (k) {
+                  if (["all_off", "do_nothing", "previous_state"].indexOf(draft[k]) < 0) draft[k] = bright ? bright.id : "bright";
+                });
+                draft.group = g.id;
+                draft.kind = g.kind;
+              }
               popBack();
             }
           );
