@@ -4,6 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.26.2] - 2026-12-01
+
+### Fixed
+
+- Saving a scene no longer replaces the list of effects it came with (a gallery scene's own).
+- *Colors* and *Reset scene* keep only the scene's own effects: an effect you picked is replaced by a colour, and in the colour editor a light the scene came with an effect for gets it again.
+
 ## [0.26.1] - 2026-12-01
 
 ### Fixed

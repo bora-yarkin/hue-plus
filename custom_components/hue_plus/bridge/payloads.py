@@ -75,17 +75,27 @@ def scene_actions_from_lights(lights: list[dict[str, Any]]) -> list[dict[str, An
     return actions
 
 
-def palette_with_effects(palette: dict[str, Any], actions: list[dict[str, Any]]) -> dict[str, Any]:
-    """A moving scene's palette naming the effects its lights play, each once, as the Hue app keeps them; its colours are untouched."""
-    effects: list[dict[str, Any]] = []
-    for item in actions:
+def built_in_effects(scene: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """The effects the scene came with, by light: those of its actions that its palette lists. A scene from the Hue gallery keeps its own effects
+    in ``palette.effects_v2``; an effect a person picked for a light is not there (a save never writes that list)."""
+    own = [entry.get("action") or {} for entry in (scene.get("palette") or {}).get("effects_v2") or []]
+
+    def listed(action: dict[str, Any]) -> bool:
+        colour = ((action.get("parameters") or {}).get("color") or {}).get("xy")
+        for entry in own:
+            other = ((entry.get("parameters") or {}).get("color") or {}).get("xy")
+            if entry.get("effect") != action.get("effect") or bool(colour) != bool(other):
+                continue
+            if not colour or max(abs(colour["x"] - other["x"]), abs(colour["y"] - other["y"])) < 0.005:
+                return True
+        return False
+
+    out = {}
+    for item in scene.get("actions") or []:
         effect = (item.get("action") or {}).get("effects_v2")
-        if effect and effect not in effects:
-            effects.append(effect)
-    if effects == (palette.get("effects_v2") or []):
-        return palette
-    # The bridge refuses a palette with both its old ``effects`` list, even an empty one, and ``effects_v2``.
-    return {**{k: v for k, v in palette.items() if k != "effects"}, "effects_v2": effects}
+        if effect and listed(effect.get("action") or {}):
+            out[(item.get("target") or {}).get("rid")] = item["action"]
+    return out
 
 
 RECOLOR_MODES = ("shuffle", "reset")
@@ -103,7 +113,8 @@ def scene_recolor(
 
     Every light of the scene's room or zone gets a colour of the palette, so a light the scene did not list (and which therefore kept one static
     colour) plays it too. ``reset`` hands the palette out in its order at the palette's own brightness; ``shuffle`` mixes the order, each colour
-    used as evenly as the lights allow, and keeps the brightness a light already had in the scene. A light the scene gives an effect keeps its action;
+    used as evenly as the lights allow, and keeps the brightness a light already had in the scene. A light the scene came with an effect for
+    (``built_in_effects``) keeps its action; an effect picked for a light is replaced by a colour;
     a light of ``gradient`` gets a gradient of the palette's colours. A light of ``coloured`` (one that can show a colour) gets one of the palette's
     colours, never its white: given the white it would stand still while the scene plays."""
     if mode not in RECOLOR_MODES:
@@ -142,9 +153,7 @@ def scene_recolor(
         (a.get("target") or {}).get("rid"): ((a.get("action") or {}).get("dimming") or {}).get("brightness")
         for a in scene.get("actions") or []
     }
-    effects = {
-        (a.get("target") or {}).get("rid"): a["action"] for a in scene.get("actions") or [] if (a.get("action") or {}).get("effects_v2")
-    }
+    effects = built_in_effects(scene)
     actions = []
     for light_id, index in zip(light_ids, order, strict=True):
         if light_id in effects:
@@ -198,13 +207,7 @@ def scene_post(
     return body
 
 
-def scene_put(
-    name: str | None,
-    speed: float | None,
-    auto_dynamic: bool | None,
-    actions: list[dict[str, Any]] | None,
-    palette: dict[str, Any] | None = None,
-) -> dict[str, Any]:
+def scene_put(name: str | None, speed: float | None, auto_dynamic: bool | None, actions: list[dict[str, Any]] | None) -> dict[str, Any]:
     body: dict[str, Any] = {}
     if name is not None:
         body["metadata"] = {"name": name}
@@ -214,8 +217,6 @@ def scene_put(
         body["auto_dynamic"] = auto_dynamic
     if actions is not None:
         body["actions"] = actions
-    if palette is not None:
-        body["palette"] = palette
     if not body:
         raise ValueError("Nothing to change")
     return body

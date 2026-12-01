@@ -482,13 +482,8 @@ async def update_scene(api, snap, data):
             )
     elif data.get("actions") is not None:
         actions = _json(data["actions"], "actions")
-    # A moving scene's palette names the effects its lights play.
-    palette = None
-    if actions is not None and (scene.get("palette") or {}).get("color") is not None:
-        palette = payloads.palette_with_effects(scene["palette"], actions)
-        if palette == scene["palette"]:
-            palette = None
-    await api.put("scene", scene["id"], payloads.scene_put(data.get("name"), data.get("speed"), data.get("auto_dynamic"), actions, palette))
+    # The palette is never written: its list of effects is the scene's own (built_in_effects), whatever is picked for a light.
+    await api.put("scene", scene["id"], payloads.scene_put(data.get("name"), data.get("speed"), data.get("auto_dynamic"), actions))
 
 
 def _gradient_lights(snap: models.Snapshot) -> frozenset[str]:
@@ -511,8 +506,8 @@ async def preview_scene_colors(api, snap, data):
     changed. Returns the actions shown, for update_scene to keep.
 
     With ``lights`` it is the shuffle of the colour editor: of those lights, every one that is on gets a colour of the palette, and an effect picked
-    for it is stopped. Only an effect the saved scene itself has for a light stays (that light is not touched). Brightness and the lights that are off
-    are left as they are."""
+    for it is stopped. A light the scene came with an effect for gets that effect again. Brightness and the lights that are off are left as they
+    are."""
     scene = resolve(snap.scene, data["scene"], "scene")
     kind = scene.get("group", {}).get("rtype")
     group = next((g for g in models.groups(snap, kind) if g["id"] == scene["group"]["rid"]), None) if kind in ("room", "zone") else None
@@ -522,19 +517,12 @@ async def preview_scene_colors(api, snap, data):
     mode = data.get("mode", "shuffle")
     if data.get("lights"):
         wanted = [_light(snap, ref) for ref in data["lights"]]
-        built_in = {(a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("action") or {}).get("effects_v2")}
-        free = [
-            light["id"]
-            for light in wanted
-            if light["id"] in group["lights"] and (light.get("on") or {}).get("on") and light["id"] not in built_in
-        ]
+        free = [light["id"] for light in wanted if light["id"] in group["lights"] and (light.get("on") or {}).get("on")]
         if not free:
-            raise ValueError("No light that is on and without an effect of the scene's own to give a colour to")
-        actions = payloads.scene_recolor(
-            {**scene, "actions": []}, free, "shuffle", gradient=_gradient_lights(snap), coloured=_colour_lights(snap)
-        )
+            raise ValueError("No light that is on to give a colour to")
+        actions = payloads.scene_recolor(scene, free, "shuffle", gradient=_gradient_lights(snap), coloured=_colour_lights(snap))
         for item in actions:
-            item["action"].pop("dimming", None)
+            item["action"] = {key: value for key, value in item["action"].items() if key != "dimming"}
     else:
         actions = payloads.scene_recolor(
             scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap), coloured=_colour_lights(snap)

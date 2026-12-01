@@ -316,21 +316,32 @@ class SceneRecording(unittest.TestCase):
     def test_shuffling_keeps_effects_and_gives_gradient_lights_a_gradient(self):
         effect = {"on": {"on": True}, "effects_v2": {"action": {"effect": "fire"}}}
         scene = {
-            "palette": {"color": [{"color": {"xy": {"x": 0.1, "y": 0.1}}}, {"color": {"xy": {"x": 0.2, "y": 0.2}}}]},
+            "palette": {
+                "color": [{"color": {"xy": {"x": 0.1, "y": 0.1}}}, {"color": {"xy": {"x": 0.2, "y": 0.2}}}],
+                "effects_v2": [{"action": {"effect": "fire"}}],
+            },
             "actions": [{"target": {"rid": "a", "rtype": "light"}, "action": effect}],
         }
         out = {a["target"]["rid"]: a["action"] for a in p.scene_recolor(scene, ["a", "b", "c"], "reset", gradient=frozenset({"c"}))}
-        self.assertEqual(out["a"], effect)
+        self.assertEqual(out["a"], effect, "an effect the palette lists is the scene's own")
         self.assertIn("color", out["b"])
         self.assertEqual(len(out["c"]["gradient"]["points"]), 2)
-        self.assertEqual(p.palette_with_effects(scene["palette"], scene["actions"])["effects_v2"], [{"action": {"effect": "fire"}}])
 
-    def test_a_palette_gets_effects_v2_without_the_old_effects_list_the_bridge_refuses_beside_it(self):
-        palette = {"color": [], "effects": [], "effects_v2": [{"action": {"effect": "fire"}}]}
-        actions = [{"action": {"effects_v2": {"action": {"effect": "candle"}}}}]
-        self.assertEqual(p.palette_with_effects(palette, actions), {"color": [], "effects_v2": [{"action": {"effect": "candle"}}]})
-        same = [{"action": {"effects_v2": {"action": {"effect": "fire"}}}}]
-        self.assertIs(p.palette_with_effects(palette, same), palette)
+    def test_only_an_effect_the_palette_lists_in_that_colour_is_the_scenes_own(self):
+        def played(x, effect="fire"):
+            return {"effects_v2": {"action": {"effect": effect, "parameters": {"color": {"xy": {"x": x, "y": 0.0882}}, "speed": 1}}}}
+
+        listed = {"effect": "fire", "parameters": {"color": {"xy": {"x": 0.2235604, "y": 0.0882293}}}}
+        scene = {
+            "palette": {"effects_v2": [{"action": listed}]},
+            "actions": [
+                {"target": {"rid": "own"}, "action": played(0.2236)},
+                {"target": {"rid": "other-colour"}, "action": played(0.4)},
+                {"target": {"rid": "other-effect"}, "action": played(0.2236, "candle")},
+                {"target": {"rid": "plain"}, "action": {"color": {}}},
+            ],
+        }
+        self.assertEqual(list(p.built_in_effects(scene)), ["own"])
 
     def test_an_effect_in_a_colour_is_recorded_without_the_white_the_light_is_not_using(self):
         status = {
