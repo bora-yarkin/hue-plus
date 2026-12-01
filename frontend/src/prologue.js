@@ -50,6 +50,7 @@
     pinPop = HC.ui.pinPop,
     pop = HC.ui.pop,
     sep = HC.ui.sep,
+    seg = HC.ui.seg,
     sliderRow = HC.ui.sliderRow,
     switchPill = HC.ui.switchPill,
     roomById = HC.room,

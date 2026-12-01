@@ -1253,6 +1253,7 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
     pinPop = HC.ui.pinPop,
     pop = HC.ui.pop,
     sep = HC.ui.sep,
+    seg = HC.ui.seg,
     sliderRow = HC.ui.sliderRow,
     switchPill = HC.ui.switchPill,
     roomById = HC.room,
@@ -1299,6 +1300,8 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
+  "hc_sensors": "Sensors",
+  "hc_switches_sensors": "Switches and sensors",
   "dv_syncing": "Syncing",
   "hrw_icon": "Icon",
   "hrw_a_living_room": "Living room",
@@ -6830,6 +6833,17 @@ function hpctChoice(title, on, pick) {
   return hmRow({ title: title, radio: true, check: on, tap: pick });
 }
 
+/* A scene belongs to its own room or zone: with other lights, what recalled one of the old lights recalls Bright of the new. */
+function hpctSetGroup(r, draft, g) {
+  if (draft.group === g.id) return;
+  var bright = hpctBright(r, g.id);
+  ["open", "close"].forEach(function (k) {
+    if (["all_off", "do_nothing", "previous_state"].indexOf(draft[k]) < 0) draft[k] = bright ? bright.id : "bright";
+  });
+  draft.group = g.id;
+  draft.kind = g.kind;
+}
+
 function hpctLightsPage(b, id) {
   hpctPage(b, id, function (box, r, draft) {
     box.appendChild(
@@ -6841,15 +6855,7 @@ function hpctLightsPage(b, id) {
               return draft.group === g.id;
             },
             function () {
-              if (draft.group !== g.id) {
-                /* a scene belongs to its own room or zone: what recalled one of the old lights recalls Bright of the new */
-                var bright = hpctBright(r, g.id);
-                ["open", "close"].forEach(function (k) {
-                  if (["all_off", "do_nothing", "previous_state"].indexOf(draft[k]) < 0) draft[k] = bright ? bright.id : "bright";
-                });
-                draft.group = g.id;
-                draft.kind = g.kind;
-              }
+              hpctSetGroup(r, draft, g);
               popBack();
             }
           );
@@ -7304,73 +7310,43 @@ function hpAutomationsTab(box) {
   });
 }
 
-/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's tabs, Automations, Sync and Settings (Home is the dashboard's own, with its own lights and colour wheel), each drawn by the
- panel's own page builder in Home Control's theme. */
+/* Home Control's Hue Plus menu, in the dashboard's Settings: Automations and Settings. Scenes and syncs are not here: they are rows, popups and the lights master of the dashboard itself. */
 
 var HP_ROOT_TAB = "settings";
-
-/* Sync: the Spotify sync and the HDMI sync box, which open their own pages (the same ones the Lights section opens). */
-function hpSyncMenuTab(box) {
-  var inner = mk("div");
-  box.appendChild(inner);
-  hmBox(inner);
-  var sync = hpSyncEntities(function (h, id) {
-      return HUESYNC.isSync(h, id);
-    }),
-    boxes = hpSyncEntities(function (h, id) {
-      return HUESYNCBOX.isBox(h, id);
-    });
-  inner.appendChild(hmLabel(_T("app_music")));
-  if (sync.length) inner.appendChild(hsyncRow({ id: sync[0], name: _T("spotify_sync"), icon: "syncring" }));
-  else inner.appendChild(hmCallout(_T("app_no_spotify_sync")));
-  inner.appendChild(hmLabel(_T("app_tv_and_games")));
-  if (boxes.length)
-    boxes.forEach(function (id) {
-      inner.appendChild(hsboxRow({ id: id, name: _T("hue_play_hdmi_sync_box"), icon: "syncring" }));
-    });
-  else inner.appendChild(hmCallout(_T("app_no_sync_box")));
-}
 
 function hpRootTabs() {
   return [
     { id: "automations", title: _T("automations"), build: hpAutomationsTab },
-    { id: "sync", title: _T("app_sync"), build: hpSyncMenuTab },
     { id: "settings", title: _T("app_settings"), build: hpSettingsTab },
   ];
 }
 
 function hpRootPage(b) {
-  hmBox(b);
-  var bar = mk("div", "htabs"),
-    body = mk("div", "htab"),
-    buttons = {};
+  var bar = mk("div"),
+    body = mk("div");
   function show(id) {
     HP_ROOT_TAB = id;
+    bar.innerHTML = "";
+    bar.appendChild(
+      seg(
+        hpRootTabs().map(function (t) {
+          return [t.id, t.title];
+        }),
+        id,
+        show
+      )
+    );
     body.innerHTML = "";
     hpRootTabs()
       .filter(function (t) {
         return t.id === id;
       })[0]
       .build(body);
-    Object.keys(buttons).forEach(function (k) {
-      buttons[k].classList.toggle("on", k === id);
-      buttons[k].setAttribute("aria-pressed", k === id ? "true" : "false");
-    });
     refresh();
   }
-  hpRootTabs().forEach(function (t) {
-    var button = mk("button", "htabb");
-    button.type = "button";
-    button.textContent = t.title;
-    button.addEventListener("click", function () {
-      show(t.id);
-    });
-    buttons[t.id] = button;
-    bar.appendChild(button);
-  });
   b.appendChild(bar);
   b.appendChild(body);
-  show(HP_ROOT_TAB);
+  show(hpRootTabs().some(function (t) { return t.id === HP_ROOT_TAB; }) ? HP_ROOT_TAB : "settings");
 }
 
 HP_PAGES["stg-hue"] = ["hue_plus", HP_ICON, hpRootPage];

@@ -54,8 +54,13 @@ ORDER = (
 )
 
 
+# Pages drawn with Home Control's own controls, which replace the panel's app pages there: built into menu.js only.
+HC_ONLY = ("hcdevices.js",)
+
+
 def build() -> str:
-    return "".join((SOURCES / name).read_text(encoding="utf-8").rstrip("\n") + "\n\n" for name in ORDER).rstrip("\n") + "\n"
+    names = ORDER[:-1] + HC_ONLY + ORDER[-1:]
+    return "".join((SOURCES / name).read_text(encoding="utf-8").rstrip("\n") + "\n\n" for name in names).rstrip("\n") + "\n"
 
 
 # The panel's own tabs run inside the pages' scope (they use the same helpers), just before the registration at the end.

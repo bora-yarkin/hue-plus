@@ -162,3 +162,14 @@ Status: HP-15.6 built; HP-15.1 in progress.
 
 - HP-14.1 in_progress (built and tested in the harness; not released): device list from services, room tiles with their switch, device page, every automation listed.
 - HP-14.2 in_progress (built and tested in the harness; not saved to a real sensor yet): the Contact Sensor editor (selected lights, one room or zone; opened and closed behaviour: scene, Bright, Off, Do nothing, Last on state; closed or after a set time; open-state time-out). Not copied from the app: its preview switch, making a new scene from the list, and "Custom behaviors" (AI).
+
+## HP-15 Home Control's Hue screens (D-35)
+
+Each is done when it is drawn with Home Control's controls, redraws without reopening its popup, shows loading where it waits, and has been looked at in the harness.
+
+- HP-15.1 in_progress (built, seen in the harness; not on the box): switches and sensors list, switch settings, sensor settings with the contact choices, Sync tab removed.
+- HP-15.2 planned: the switch's own choice pages (press, button controls, selected lights), rename.
+- HP-15.3 planned: the scene's edit page (Colors beside Colors and effects, a loading state while the colour editor opens), new scene.
+- HP-15.4 planned: Settings and Devices lists, automations and their editors.
+- HP-15.5 planned: bridge, software update, entertainment and MotionAware areas, smart home, applications.
+- HP-15.6 planned: pass over every screen in both Home Control and the panel for alignment and faults not reported.

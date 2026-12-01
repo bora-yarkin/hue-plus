@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+### Changed
+
+- In Home Control, switch settings and sensors use Home Control's own controls; choosing another button no longer closes and reopens the popup. Sensors are listed with the switches, with their contact sensor settings. The Sync tab is gone: syncs are on the dashboard.
+
 ### Added
 
 - Contact sensor settings as in the Hue app: which room or zone it acts on, what happens when it opens and closes, after a set time, and the time-out for something left open.

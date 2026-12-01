@@ -8,7 +8,7 @@ import test from "node:test";
 const SRC = new URL("../../frontend/src/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, SRC), "utf8");
 const MENU_FILES = ["huemenu.js", "huepicker.js", "huewizard.js", "hueedit.js", "humotion.js", "huerooms.js"];
-const SHARED_FILES = ["hueapp.js", "huesortable.js", "huesettings.js", "hueswitch.js", "huedevice.js", "huecontact.js", "huecycle.js", "huelightpage.js", "hueauto.js", "hueroot.js"];
+const SHARED_FILES = ["hueapp.js", "huesortable.js", "huesettings.js", "hueswitch.js", "huedevice.js", "huecontact.js", "hcdevices.js", "huecycle.js", "huelightpage.js", "hueauto.js", "hueroot.js"];
 const menu = [...MENU_FILES, ...SHARED_FILES].map(read).join("\n");
 // The plugin's own texts, and the few the dashboard has for everything (a word like "off" or "lights" is not repeated in every plugin).
 const strings = read("strings.js");
