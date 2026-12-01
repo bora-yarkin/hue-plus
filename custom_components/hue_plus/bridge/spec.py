@@ -173,6 +173,9 @@ SPEC: dict[str, dict[str, Any]] = {
         "fields": {
             "scene": f("text", "The scene (id or name).", True),
             "mode": f("select", "Mix them, or the palette's own order.", default="shuffle", options=list(_actions.payloads.RECOLOR_MODES)),
+            "lights": f(
+                "list", "Only these lights (names or ids), mixed: those that are on and play no effect get a colour, nothing else changes."
+            ),
         },
     },
     "update_scene": {

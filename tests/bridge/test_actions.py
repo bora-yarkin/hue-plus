@@ -417,6 +417,19 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
         ]
         return snap
 
+    async def test_the_editors_shuffle_colours_only_lights_that_are_on_without_an_effect(self):
+        snap = self.moving_scene()
+        states = {light["id"]: light for light in snap.light}
+        states["l1"]["on"] = {"on": True}
+        states["l2"]["on"] = {"on": False}
+        calls, result = await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
+        self.assertEqual([item["target"]["rid"] for item in result["actions"]], ["l1"])
+        self.assertNotIn("dimming", result["actions"][0]["action"])
+        self.assertEqual(len(calls), 1)
+        states["l1"]["on"] = {"on": False}
+        with self.assertRaisesRegex(ValueError, "No light"):
+            await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
+
     async def test_a_moving_scene_gives_its_palette_out_again_to_the_lights_it_has(self):
         snap = self.moving_scene()
         snap.scene[0]["actions"].append(

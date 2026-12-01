@@ -598,6 +598,10 @@
         "mode": {
           "name": "Mode",
           "description": "Mix them, or the palette's own order."
+        },
+        "lights": {
+          "name": "Lights",
+          "description": "Only these lights (names or ids), mixed: those that are on and play no effect get a colour, nothing else changes."
         }
       }
     },

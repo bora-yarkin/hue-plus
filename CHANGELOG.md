@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 ### Fixed
 
 - A dimmer's button tiles show the Hue wordmark, and brighten and dim have their own pictures, all on one line.
+- In Home Control, the color shuffle (*Colors*) is inside *Colors and effects*, not on the scene's page; it colors the lights that are on and play no effect, and leaving without saving sets a moving scene moving again (needs the Home Control release that goes with this one).
 - In Home Control, *Colors and effects* shows that it is opening and ignores a second tap; the rows of *Selected lights* and the name field look like the other cards.
 
 ### Changed

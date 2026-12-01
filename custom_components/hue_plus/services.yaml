@@ -259,6 +259,9 @@ preview_scene_colors:
       selector:
         select:
           options: ["shuffle", "reset"]
+    "lights":
+      selector:
+        object: {}
 
 update_scene:
   fields:

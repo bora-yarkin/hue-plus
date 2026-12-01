@@ -636,7 +636,8 @@ function hueEditOpen(id, name, lights, candidates) {
     return Promise.resolve();
   }
   /* The scene is shown still while its lights are set: playing, its colours would move under the person's choices and be recorded as they pass. */
-  var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id);
+  var moving = A(id).is_dynamic !== false && HUESCENES.active(H(), id),
+    shuffles = A(id).is_dynamic !== false && hueplus.has(H(), "preview_scene_colors");
   if (hueplus.has(H(), "activate_scene")) call("hue_plus", "activate_scene", { entity_id: id, dynamic: false });
   else call("scene", "turn_on", { entity_id: id });
   var opened;
@@ -651,6 +652,28 @@ function hueEditOpen(id, name, lights, candidates) {
       lights: lights,
       candidates: function () {
         return candidates;
+      },
+      /* "Colors" of a moving scene, as in the app's editor: its colours are given out to these lights again, at once; the checkmark keeps them. */
+      actions: shuffles
+        ? [
+            {
+              icon: "shuffle",
+              label: _T("app_colors"),
+              run: function (now) {
+                var ids = now.map(function (e) {
+                  return A(e).hue_light_id;
+                });
+                return serviceResponse("hue_plus", "preview_scene_colors", { scene: uid, lights: ids }).catch(function (e) {
+                  toast(_T("hm_the_bridge_did_not_accept_this"));
+                  throw e;
+                });
+              },
+            },
+          ]
+        : [],
+      /* left without saving, a scene that was moving moves again */
+      onCancel: function () {
+        if (moving) hueSceneStart(id, true);
       },
       /* The lights the editor ends with are the scene's lights, each as it looks now. */
       onSave: function (acts, ended) {

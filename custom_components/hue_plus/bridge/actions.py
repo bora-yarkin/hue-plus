@@ -496,7 +496,10 @@ def _gradient_lights(snap: models.Snapshot) -> frozenset[str]:
 @action("preview_scene_colors", response=True)
 async def preview_scene_colors(api, snap, data):
     """The "Colors" and "Reset scene" of the Hue app before Save: the scene's palette is given out to the lights at once, and the scene is not
-    changed. Returns the actions shown, for update_scene to keep."""
+    changed. Returns the actions shown, for update_scene to keep.
+
+    With ``lights`` it is the shuffle of the colour editor: of those lights, the ones that are on and play no effect get a colour of the palette.
+    Their brightness, the lights that are off and the effects are what the person has chosen there, and are left as they are."""
     scene = resolve(snap.scene, data["scene"], "scene")
     kind = scene.get("group", {}).get("rtype")
     group = next((g for g in models.groups(snap, kind) if g["id"] == scene["group"]["rid"]), None) if kind in ("room", "zone") else None
@@ -504,7 +507,20 @@ async def preview_scene_colors(api, snap, data):
         raise ValueError("This scene's room or zone was not found")
     own = [(a.get("target") or {}).get("rid") for a in scene.get("actions") or [] if (a.get("target") or {}).get("rtype") == "light"]
     mode = data.get("mode", "shuffle")
-    actions = payloads.scene_recolor(scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap))
+    if data.get("lights"):
+        wanted = [_light(snap, ref) for ref in data["lights"]]
+        free = [
+            light["id"]
+            for light in wanted
+            if light["id"] in group["lights"] and (light.get("on") or {}).get("on") and not payloads.light_effect(light)
+        ]
+        if not free:
+            raise ValueError("No light that is on and without an effect to give a colour to")
+        actions = payloads.scene_recolor({**scene, "actions": []}, free, "shuffle", gradient=_gradient_lights(snap))
+        for item in actions:
+            item["action"].pop("dimming", None)
+    else:
+        actions = payloads.scene_recolor(scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap))
     for item in actions:
         await api.put("light", item["target"]["rid"], item["action"])
     return {"actions": actions}

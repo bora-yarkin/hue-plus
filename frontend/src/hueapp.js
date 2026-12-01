@@ -302,17 +302,6 @@ function hpScenePage(body, key) {
         }),
         rows = [look];
       look.refresh();
-      if (dyn)
-        rows.push(
-          hmRow({
-            icon: "shuffle",
-            title: _T("app_colors"),
-            sub: _T("app_colors_sub"),
-            tap: function () {
-              recolour("shuffle");
-            },
-          })
-        );
       body.appendChild(hmGroup(rows));
     }
   } else if (lights.length || canEdit) {
