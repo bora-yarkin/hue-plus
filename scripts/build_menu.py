@@ -36,6 +36,7 @@ ORDER = (
     "huesettings.js",
     "hueswitch.js",
     "huedevice.js",
+    "huecontact.js",
     "huecycle.js",
     "huelightpage.js",
     "hueauto.js",

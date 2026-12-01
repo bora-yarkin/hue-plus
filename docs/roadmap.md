@@ -161,4 +161,4 @@ Status: HP-15.6 built; HP-15.1 in progress.
 ## HP-14 Every Hue device (D-32)
 
 - HP-14.1 in_progress (built and tested in the harness; not released): device list from services, room tiles with their switch, device page, every automation listed.
-- HP-14.2 blocked on samples: the Contact Sensor editor (selected lights; opened and closed behaviour: scene, Bright, Off, Do nothing, Last on state; closed or after a set time; open-state time-out). Needed: what the bridge stores for Bright, Last on state, After set time and the time-out.
+- HP-14.2 in_progress (built and tested in the harness; not saved to a real sensor yet): the Contact Sensor editor (selected lights, one room or zone; opened and closed behaviour: scene, Bright, Off, Do nothing, Last on state; closed or after a set time; open-state time-out). Not copied from the app: its preview switch, making a new scene from the list, and "Custom behaviors" (AI).

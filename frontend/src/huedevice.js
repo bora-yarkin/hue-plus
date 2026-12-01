@@ -101,7 +101,7 @@ function hpdvAutomations(r, id) {
 
 function hpDevicePage(b, id) {
   hmBox(b);
-  hmLoad(b, ["controls", "rooms", "zones", "automations"], function (box, r, again) {
+  hmLoad(b, ["controls", "rooms", "zones", "automations", "scenes"], function (box, r, again) {
     var d = hpdvFind(r, id);
     if (!d) {
       box.appendChild(hmCallout(_T("nothing_found")));
@@ -134,6 +134,10 @@ function hpDevicePage(b, id) {
       ])
     );
     if (d.reachable === false) box.appendChild(hmCallout(_T("dv_unreachable")));
+    var contact = (d.services || []).some(function (s) {
+      return s.type === "contact";
+    });
+    if (contact) hpctSection(box, r, d);
     box.appendChild(hmLabel(_T("dv_readings")));
     box.appendChild(
       hmGroup(
@@ -166,7 +170,10 @@ function hpDevicePage(b, id) {
           })
         )
       );
-    var autos = hpdvAutomations(r, id);
+    /* a contact sensor's own automation is set above; it can be deleted here, and any other is listed */
+    var autos = hpdvAutomations(r, id).filter(function (a) {
+      return !(contact && a.script === HPCT_SCRIPT);
+    });
     if (autos.length) {
       box.appendChild(hmLabel(_T("automations")));
       box.appendChild(
@@ -182,6 +189,24 @@ function hpDevicePage(b, id) {
         )
       );
     }
+    var own = contact
+      ? hpdvAutomations(r, id).filter(function (a) {
+          return a.script === HPCT_SCRIPT;
+        })[0]
+      : null;
+    if (own && isAdmin() && hueplus.has(H(), "delete_automation"))
+      box.appendChild(
+        hmActions([
+          hmButton(_T("hm_delete"), "danger", function () {
+            confirmDlg(_T("delete_this_routine_from_the_bridge"), function () {
+              delete HPCT[id];
+              hpCall("hue_plus", "delete_automation", { automation: own.id, confirm: true }).then(function () {
+                return hmReread("automations", own.id).then(popBack);
+              }, function () {});
+            });
+          }),
+        ])
+      );
   });
 }
 

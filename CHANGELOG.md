@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ### Added
 
+- Contact sensor settings as in the Hue app: which room or zone it acts on, what happens when it opens and closes, after a set time, and the time-out for something left open.
 - Contact and motion sensors, and any other Hue device that isn't a light, show among their room's controls, with a switch to turn sensing off and a page with readings, battery and automations.
 - The Automations tab lists every automation on the bridge, not only the seven kinds it knew.
 - A service to switch what a device senses on or off (`hue_plus.set_sensor_enabled`).
