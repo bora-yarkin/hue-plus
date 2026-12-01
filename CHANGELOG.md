@@ -4,8 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-01
+
 ### Fixed
 
+- *Colors* in the colour editor gives every light that is on a colour and stops an effect you picked; only an effect the saved scene itself has stays.
 - Saving a scene with an effect no longer fails (*Both effects and effects_v2 palettes are mutually exclusive*).
 - The colour editor really holds a scene still, also one that starts moving by itself.
 - *Colors* and *Reset scene* give a light that can show colour one of the scene's colours, not its white, which stayed still while the scene played.
