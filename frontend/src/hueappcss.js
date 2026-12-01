@@ -20,14 +20,18 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .hm-row .rend.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9}\n" +
   ".sheet .hm .hm-row.nochev .hm-c{display:none}\n" +
   /* a switch: its name with its picture, the buttons as tiles, the lights it acts on */
-  ".sheet .swhead{display:flex;align-items:center;gap:14px;padding:4px 6px 14px}\n" +
+  ".sheet .swhead{display:flex;align-items:center;gap:14px;padding:4px 16px 14px}\n" +
   ".sheet .swhead .ic{flex:none}\n" +
   ".sheet .swhead .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .swhead .nm{flex:1;font-size:22px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}\n" +
-  ".sheet .btiles{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}\n" +
+  ".sheet .btiles{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}\n" +
   ".sheet .btiles::-webkit-scrollbar{display:none}\n" +
-  ".sheet .btile{flex:none;width:96px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}\n" +
+  ".sheet .btile{flex:1 1 0;min-width:76px;height:104px;border-radius:var(--r-s);background:var(--f-raise);border:1px solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}\n" +
   ".sheet .btile.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}\n" +
+  /* the headings, their round buttons and the rows without a card share the inset of the text in the cards */
+  ".sheet .swhead~.lbrow,.sheet .swhead~div .lbrow{padding:0 16px;margin-left:0;margin-right:0}\n" +
+  ".sheet .swhead~.hm-label,.sheet .swhead~div .hm-label{padding-left:16px;margin-left:0}\n" +
+  ".sheet .swhead~.hm-row,.sheet .swhead~div>.hm-row{padding-left:16px;padding-right:16px}\n" +
   ".sheet .btile .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}\n" +
   ".sheet .btile b{font-size:var(--fs-s);font-weight:500;text-align:center;padding:0 6px}\n" +
   ".sheet .selroom{display:flex;align-items:center;gap:12px;margin:0 0 var(--sp);padding:12px 14px;border-radius:var(--r-row);background:var(--f-raise);border:1px solid var(--f-line2)}\n" +
@@ -51,7 +55,7 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .lightsbar{margin:var(--sp-head)}\n" +
   ".sheet .colorsbtn,.sheet .resetbtn,.sheet .deletebtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--f-line2);border-radius:999px;background:var(--f-raise);color:var(--ink);padding:10px 18px;font-size:var(--fs-m);font-weight:600;cursor:pointer}\n" +
   ".sheet .colorsbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n" +
-  ".sheet .resetbtn,.sheet .deletebtn{display:flex;margin:12px auto}\n" +
+  ".sheet .resetbtn,.sheet .deletebtn{display:flex;width:100%;margin:12px 0}\n" +
   ".sheet .deletebtn{border-color:#c0504e;color:#ff9b97}\n" +
   ".sheet .spsheet{padding:20px 16px 8px;text-align:center}\n" +
   ".sheet .spcap{display:block;font-size:var(--fs-xs);letter-spacing:.14em;color:var(--ink2)}\n" +

@@ -104,17 +104,28 @@ function hpSwitchPage(b, id) {
       t.querySelector(".ic").innerHTML = svg(look.icon);
       t.querySelector("b").textContent = look.name;
       hpActive(t, function () {
+        if (HPSW.sel[id] === btn.number) return;
         HPSW.sel[id] = btn.number;
-        showPopup("hue-switch:" + id, false);
+        selected = btn.number;
+        Array.prototype.forEach.call(tiles.children, function (other) {
+          other.classList.toggle("sel", other === t);
+        });
+        draw();
+        refresh();
       });
       tiles.appendChild(t);
     });
     box.appendChild(tiles);
+    /* what the chosen button does, drawn again where it is: the page is not opened again */
+    var part = mk("div");
+    box.appendChild(part);
+    function draw() {
+    part.innerHTML = "";
     var btn = buttons.filter(function (y) {
       return y.number === selected;
     })[0];
     if (!btn) return;
-    box.appendChild(
+    part.appendChild(
       hpDiscRow({
         title: _T("app_button_controls"),
         val: _T("lights"),
@@ -133,14 +144,14 @@ function hpSwitchPage(b, id) {
     lt.textContent = _T("app_selected_lights");
     lights.appendChild(lt);
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
-    box.appendChild(lights);
+    part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
     sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
-    box.appendChild(sel);
-    box.appendChild(hmLabel(_T("hm_behavior")));
-    box.appendChild(
+    part.appendChild(sel);
+    part.appendChild(hmLabel(_T("hm_behavior")));
+    part.appendChild(
       hmGroup(
         HM_PRESSES.map(function (p) {
           var spec = function () {
@@ -164,6 +175,8 @@ function hpSwitchPage(b, id) {
         })
       )
     );
+    }
+    draw();
     box.appendChild(
       hmActions([
         hmButton(_T("hm_delete"), "danger", function () {

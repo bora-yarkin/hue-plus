@@ -13,7 +13,7 @@ const SHARED_APP_FILES = ["hueapp.js", "huesortable.js", "huesettings.js", "hues
 const host = read("frontend/app/host.js");
 const bundle = read("custom_components/hue_plus/frontend/app.js");
 const PANEL_PAGES = [...APP_FILES, ...SHARED_APP_FILES];
-const plugin = [...APP_FILES, ...SHARED_APP_FILES, ...["huemenu.js", "huepicker.js", "huewizard.js", "hueedit.js", "humotion.js", "huerooms.js", "huesync.js", "huescenes.js", "huestyle.js"].map((f) => read(`frontend/src/${f}`))].join("\n");
+const plugin = [...APP_FILES, ...SHARED_APP_FILES, ...["huemenu.js", "huepicker.js", "huewizard.js", "hueedit.js", "humotion.js", "huerooms.js", "huesync.js", "huescenes.js", "huestyle.js", "huedevice.js", "huecontact.js"].map((f) => read(`frontend/src/${f}`))].join("\n");
 const strings = read("frontend/src/strings.js");
 
 // The words the host itself holds, the table (EN) in host.js.

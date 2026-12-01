@@ -75,6 +75,15 @@ function hpDevicesPage(b) {
         tap: "hue-switches",
         chev: true,
       }),
+      hmRow({
+        icon: "motion",
+        title: _T("hc_sensors"),
+        val: function () {
+          return HM.controls ? hpCount(hpdvSensors(HM).length) : "";
+        },
+        tap: "hue-sensors",
+        chev: true,
+      }),
     ])
   );
   if (E.search) b.dataset.search = "1";

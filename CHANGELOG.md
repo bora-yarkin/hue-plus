@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+### Changed
+
+- In Home Control, *Sensors* are listed in Settings, Devices; switch settings are aligned and change in place when you choose another button; the Sync tab is gone (syncs are on the dashboard).
+
 ### Added
 
 - Contact sensor settings as in the Hue app: which room or zone it acts on, what happens when it opens and closes, after a set time, and the time-out for something left open.

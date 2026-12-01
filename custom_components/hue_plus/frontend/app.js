@@ -1299,6 +1299,7 @@ var HOST_CSS = ":root{--bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#23242
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
+  "hc_sensors": "Sensors",
   "dv_syncing": "Syncing",
   "hrw_icon": "Icon",
   "hrw_a_living_room": "Living room",
@@ -2181,14 +2182,18 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .hm-row .rend.ico svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.9}\n" +
   ".sheet .hm .hm-row.nochev .hm-c{display:none}\n" +
   /* a switch: its name with its picture, the buttons as tiles, the lights it acts on */
-  ".sheet .swhead{display:flex;align-items:center;gap:0.875rem;padding:0.25rem 0.375rem 0.875rem}\n" +
+  ".sheet .swhead{display:flex;align-items:center;gap:0.875rem;padding:0.25rem 1rem 0.875rem}\n" +
   ".sheet .swhead .ic{flex:none}\n" +
   ".sheet .swhead .ic svg{width:1.875rem;height:1.875rem;fill:none;stroke:currentColor;stroke-width:1.8}\n" +
   ".sheet .swhead .nm{flex:1;font-size:1.375rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere}\n" +
-  ".sheet .btiles{display:flex;gap:0.625rem;overflow-x:auto;padding:0.25rem 0.125rem 0.875rem;scrollbar-width:none}\n" +
+  ".sheet .btiles{display:flex;gap:0.625rem;overflow-x:auto;padding:0.25rem 0 0.875rem;scrollbar-width:none}\n" +
   ".sheet .btiles::-webkit-scrollbar{display:none}\n" +
-  ".sheet .btile{flex:none;width:6rem;height:6.5rem;border-radius:var(--r-s);background:var(--f-raise);border:0.0625rem solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;cursor:pointer}\n" +
+  ".sheet .btile{flex:1 1 0;min-width:4.75rem;height:6.5rem;border-radius:var(--r-s);background:var(--f-raise);border:0.0625rem solid var(--f-line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;cursor:pointer}\n" +
   ".sheet .btile.sel{border-color:var(--acc);box-shadow:0 0 0 0.0625rem var(--acc)}\n" +
+  /* the headings, their round buttons and the rows without a card share the inset of the text in the cards */
+  ".sheet .swhead~.lbrow,.sheet .swhead~div .lbrow{padding:0 1rem;margin-left:0;margin-right:0}\n" +
+  ".sheet .swhead~.hm-label,.sheet .swhead~div .hm-label{padding-left:1rem;margin-left:0}\n" +
+  ".sheet .swhead~.hm-row,.sheet .swhead~div>.hm-row{padding-left:1rem;padding-right:1rem}\n" +
   ".sheet .btile .ic svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}\n" +
   ".sheet .btile b{font-size:var(--fs-s);font-weight:500;text-align:center;padding:0 0.375rem}\n" +
   ".sheet .selroom{display:flex;align-items:center;gap:0.75rem;margin:0 0 var(--sp);padding:0.75rem 0.875rem;border-radius:var(--r-row);background:var(--f-raise);border:0.0625rem solid var(--f-line2)}\n" +
@@ -2212,7 +2217,7 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .lightsbar{margin:var(--sp-head)}\n" +
   ".sheet .colorsbtn,.sheet .resetbtn,.sheet .deletebtn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;border:0.0625rem solid var(--f-line2);border-radius:62.4375rem;background:var(--f-raise);color:var(--ink);padding:0.625rem 1.125rem;font-size:var(--fs-m);font-weight:600;cursor:pointer}\n" +
   ".sheet .colorsbtn svg{width:1.0625rem;height:1.0625rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n" +
-  ".sheet .resetbtn,.sheet .deletebtn{display:flex;margin:0.75rem auto}\n" +
+  ".sheet .resetbtn,.sheet .deletebtn{display:flex;width:100%;margin:0.75rem 0}\n" +
   ".sheet .deletebtn{border-color:#c0504e;color:#ff9b97}\n" +
   ".sheet .spsheet{padding:1.25rem 1rem 0.5rem;text-align:center}\n" +
   ".sheet .spcap{display:block;font-size:var(--fs-xs);letter-spacing:.14em;color:var(--ink2)}\n" +
@@ -5227,6 +5232,15 @@ function hpDevicesPage(b) {
         tap: "hue-switches",
         chev: true,
       }),
+      hmRow({
+        icon: "motion",
+        title: _T("hc_sensors"),
+        val: function () {
+          return HM.controls ? hpCount(hpdvSensors(HM).length) : "";
+        },
+        tap: "hue-sensors",
+        chev: true,
+      }),
     ])
   );
   if (E.search) b.dataset.search = "1";
@@ -5936,17 +5950,28 @@ function hpSwitchPage(b, id) {
       t.querySelector(".ic").innerHTML = svg(look.icon);
       t.querySelector("b").textContent = look.name;
       hpActive(t, function () {
+        if (HPSW.sel[id] === btn.number) return;
         HPSW.sel[id] = btn.number;
-        showPopup("hue-switch:" + id, false);
+        selected = btn.number;
+        Array.prototype.forEach.call(tiles.children, function (other) {
+          other.classList.toggle("sel", other === t);
+        });
+        draw();
+        refresh();
       });
       tiles.appendChild(t);
     });
     box.appendChild(tiles);
+    /* what the chosen button does, drawn again where it is: the page is not opened again */
+    var part = mk("div");
+    box.appendChild(part);
+    function draw() {
+    part.innerHTML = "";
     var btn = buttons.filter(function (y) {
       return y.number === selected;
     })[0];
     if (!btn) return;
-    box.appendChild(
+    part.appendChild(
       hpDiscRow({
         title: _T("app_button_controls"),
         val: _T("lights"),
@@ -5965,14 +5990,14 @@ function hpSwitchPage(b, id) {
     lt.textContent = _T("app_selected_lights");
     lights.appendChild(lt);
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
-    box.appendChild(lights);
+    part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
     sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
-    box.appendChild(sel);
-    box.appendChild(hmLabel(_T("hm_behavior")));
-    box.appendChild(
+    part.appendChild(sel);
+    part.appendChild(hmLabel(_T("hm_behavior")));
+    part.appendChild(
       hmGroup(
         HM_PRESSES.map(function (p) {
           var spec = function () {
@@ -5996,6 +6021,8 @@ function hpSwitchPage(b, id) {
         })
       )
     );
+    }
+    draw();
     box.appendChild(
       hmActions([
         hmButton(_T("hm_delete"), "danger", function () {
@@ -6347,6 +6374,42 @@ HP_PAGES["app-btnctl"] = ["app_button_controls", "lights", hpButtonControlsPage]
 
 var HPDV_ICON = { contact: "contact", motion: "motion", camera_motion: "motion", convenience_area_motion: "motion", security_area_motion: "motion", temperature: "thermo", light_level: "bright", button: "switch", relative_rotary: "switch", tamper: "alert" };
 
+/* The devices that are not lights and have no buttons or dial: sensors and what Hue adds next. */
+function hpdvSensors(r) {
+  var switches = {};
+  (r.accessories || []).forEach(function (x) {
+    switches[x.id] = true;
+  });
+  return (r.controls || []).filter(function (x) {
+    return !switches[x.id];
+  });
+}
+
+/* Settings, Devices, Sensors: listed as the switches are. */
+function hpSensorsPage(b) {
+  hmBox(b);
+  hmLoad(b, ["controls", "accessories", "rooms", "zones"], function (box, r) {
+    var list = hpdvSensors(r);
+    if (!list.length) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    box.appendChild(
+      hmGroup(
+        list.map(function (x) {
+          var room = hpRoomOfDevice(r, x.id);
+          return hmRow({
+            icon: "motion",
+            title: x.name,
+            sub: [room ? room.name : "", hpdvLine(x)].filter(Boolean).join(" · "),
+            tap: "hue-device:" + x.id,
+          });
+        })
+      )
+    );
+  });
+}
+
 function hpdvFind(r, id) {
   return (r.controls || []).filter(function (d) {
     return d.id === id;
@@ -6555,6 +6618,7 @@ function hpDevicePage(b, id) {
 }
 
 HP_PAGES["hue-device"] = ["dv_device", "info", hpDevicePage];
+HP_PAGES["hue-sensors"] = ["hc_sensors", "motion", hpSensorsPage];
 
 /* The Contact Sensor automation, set as the Hue app sets it (its Sensor settings screens): the lights it acts on, what happens when the sensor opens and when it closes, closing or after a set
  time, and the time-out for something left open. What the bridge keeps (read from a bridge the app wrote to):
@@ -7304,37 +7368,14 @@ function hpAutomationsTab(box) {
   });
 }
 
-/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's tabs, Automations, Sync and Settings (Home is the dashboard's own, with its own lights and colour wheel), each drawn by the
+/* Home Control's Hue Plus menu, in the dashboard's Settings: the panel's Automations and Settings tabs (Home and the syncs are the dashboard's own: its lights, lights master, rows and popups), each drawn by the
  panel's own page builder in Home Control's theme. */
 
 var HP_ROOT_TAB = "settings";
 
-/* Sync: the Spotify sync and the HDMI sync box, which open their own pages (the same ones the Lights section opens). */
-function hpSyncMenuTab(box) {
-  var inner = mk("div");
-  box.appendChild(inner);
-  hmBox(inner);
-  var sync = hpSyncEntities(function (h, id) {
-      return HUESYNC.isSync(h, id);
-    }),
-    boxes = hpSyncEntities(function (h, id) {
-      return HUESYNCBOX.isBox(h, id);
-    });
-  inner.appendChild(hmLabel(_T("app_music")));
-  if (sync.length) inner.appendChild(hsyncRow({ id: sync[0], name: _T("spotify_sync"), icon: "syncring" }));
-  else inner.appendChild(hmCallout(_T("app_no_spotify_sync")));
-  inner.appendChild(hmLabel(_T("app_tv_and_games")));
-  if (boxes.length)
-    boxes.forEach(function (id) {
-      inner.appendChild(hsboxRow({ id: id, name: _T("hue_play_hdmi_sync_box"), icon: "syncring" }));
-    });
-  else inner.appendChild(hmCallout(_T("app_no_sync_box")));
-}
-
 function hpRootTabs() {
   return [
     { id: "automations", title: _T("automations"), build: hpAutomationsTab },
-    { id: "sync", title: _T("app_sync"), build: hpSyncMenuTab },
     { id: "settings", title: _T("app_settings"), build: hpSettingsTab },
   ];
 }

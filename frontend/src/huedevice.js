@@ -3,6 +3,42 @@
 
 var HPDV_ICON = { contact: "contact", motion: "motion", camera_motion: "motion", convenience_area_motion: "motion", security_area_motion: "motion", temperature: "thermo", light_level: "bright", button: "switch", relative_rotary: "switch", tamper: "alert" };
 
+/* The devices that are not lights and have no buttons or dial: sensors and what Hue adds next. */
+function hpdvSensors(r) {
+  var switches = {};
+  (r.accessories || []).forEach(function (x) {
+    switches[x.id] = true;
+  });
+  return (r.controls || []).filter(function (x) {
+    return !switches[x.id];
+  });
+}
+
+/* Settings, Devices, Sensors: listed as the switches are. */
+function hpSensorsPage(b) {
+  hmBox(b);
+  hmLoad(b, ["controls", "accessories", "rooms", "zones"], function (box, r) {
+    var list = hpdvSensors(r);
+    if (!list.length) {
+      box.appendChild(hmCallout(_T("nothing_found")));
+      return;
+    }
+    box.appendChild(
+      hmGroup(
+        list.map(function (x) {
+          var room = hpRoomOfDevice(r, x.id);
+          return hmRow({
+            icon: "motion",
+            title: x.name,
+            sub: [room ? room.name : "", hpdvLine(x)].filter(Boolean).join(" · "),
+            tap: "hue-device:" + x.id,
+          });
+        })
+      )
+    );
+  });
+}
+
 function hpdvFind(r, id) {
   return (r.controls || []).filter(function (d) {
     return d.id === id;
@@ -211,3 +247,4 @@ function hpDevicePage(b, id) {
 }
 
 HP_PAGES["hue-device"] = ["dv_device", "info", hpDevicePage];
+HP_PAGES["hue-sensors"] = ["hc_sensors", "motion", hpSensorsPage];
