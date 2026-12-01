@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+### Fixed
+
+- *Colors* in the colour editor sends the scene's own effect with the brightness the scene has for it.
+
 ## [0.26.2] - 2026-12-01
 
 ### Fixed
