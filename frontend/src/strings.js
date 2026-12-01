@@ -1,6 +1,7 @@
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
+  "dv_syncing": "Syncing",
   "hrw_icon": "Icon",
   "hrw_a_living_room": "Living room",
   "hrw_a_bedroom": "Bedroom",

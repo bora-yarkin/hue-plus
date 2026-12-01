@@ -54,6 +54,14 @@
   HC.registerPlayback({
     plays: function (id) {
       var sw = lightSyncPlays(id);
+      if (!sw && lightStreaming(id))
+        return {
+          entity: "",
+          label: _T("dv_syncing"),
+          pct: function () {
+            return Math.round((A(id).brightness || 0) / 2.55);
+          },
+        };
       return sw
         ? {
             entity: sw,

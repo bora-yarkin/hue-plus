@@ -96,6 +96,7 @@
 /* The text of this plugin's pages (the dashboard adds it to its own table when the plugin starts). */
 
 var PLUGIN_STRINGS = {
+  "dv_syncing": "Syncing",
   "hrw_icon": "Icon",
   "hrw_a_living_room": "Living room",
   "hrw_a_bedroom": "Bedroom",
@@ -9857,6 +9858,16 @@ function lightSyncPlays(id, seen) {
   return found;
 }
 
+/* Whether anything streams to the light or to a light of it: the bridge says so for every source (a TV's sync app, the Hue Sync desktop app, a sync box, this integration). */
+function lightStreaming(id, seen) {
+  if (A(id).mode === "streaming") return true;
+  seen = seen || {};
+  seen[id] = 1;
+  return (lightMembers(id) || []).some(function (m) {
+    return !seen[m] && lightStreaming(m, seen);
+  });
+}
+
 /* The brightness the Spotify sync `sw` plays at, for a light row that shows it. */
 function hsyncPct(sw) {
   var E = HUESYNC.entities(H(), sw);
@@ -11665,6 +11676,14 @@ function lpStylePopup(b, id) {
   HC.registerPlayback({
     plays: function (id) {
       var sw = lightSyncPlays(id);
+      if (!sw && lightStreaming(id))
+        return {
+          entity: "",
+          label: _T("dv_syncing"),
+          pct: function () {
+            return Math.round((A(id).brightness || 0) / 2.55);
+          },
+        };
       return sw
         ? {
             entity: sw,
