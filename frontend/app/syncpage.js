@@ -152,10 +152,11 @@ function hpSyColorCard(E) {
         t = mk("div", "sytile" + (V_(E.palette) === name ? " on" : ""), "<span class='dc'></span><b></b>"),
         dc = t.querySelector(".dc");
       t.querySelector("b").textContent = name === "auto" ? _T("app_automatic") : cap(name);
-      /* each palette is a tile filled with its colours (the app fills them with a picture), the chosen one ringed in white */
+      /* a palette is a dark tile with a round picture of its colours above its name (the app draws a photo there); the chosen one is filled with its colours */
+      var fill = name === "auto" ? "linear-gradient(160deg,#9ee8c8,#a58cf0 55%,#b0366f)" : grad ? grad.replace("90deg", "160deg") : "#555";
       if (name === "auto") dc.innerHTML = HP_AUTO_MARK;
-      else dc.style.display = "none";
-      t.style.background = name === "auto" ? "linear-gradient(160deg,#9ee8c8,#a58cf0 55%,#b0366f)" : grad ? grad.replace("90deg", "160deg") : "#555";
+      else dc.style.background = fill;
+      if (V_(E.palette) === name) t.style.background = fill;
       hpActive(t, function () {
         call("select", "select_option", { entity_id: E.palette, option: name });
         close();
