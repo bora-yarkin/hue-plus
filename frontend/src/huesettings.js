@@ -58,7 +58,7 @@ function hpDevicesPage(b) {
   b.appendChild(
     hmGroup([
       hmRow({
-        icon: "lamp",
+        icon: "i_huebulb",
         title: _T("hm_lights_and_smart_plugs"),
         val: function () {
           return hpCount(hueplus.lights(H()).length);
@@ -76,7 +76,7 @@ function hpDevicesPage(b) {
         chev: true,
       }),
       hmRow({
-        icon: "motion",
+        icon: "s_motion",
         title: _T("hc_sensors"),
         val: function () {
           return HM.controls ? hpCount(hpdvSensors(HM).length) : "";
@@ -132,7 +132,7 @@ function hpLightsListPage(b) {
     hmGroup(
       list.map(function (id) {
         return hmRow({
-          icon: "lamp",
+          icon: hpHueLightIcon(A(id).hue_light_id),
           title: hpName(id),
           sub: function () {
             var where = hpRoomOfLight(id);
@@ -503,6 +503,14 @@ function hpEndRow(x, id) {
   return row;
 }
 
+/* The icon of a light of the bridge by its type, when the panel has read the lights (the menu in Home Control has not). */
+function hpHueLightIcon(hue) {
+  var l = typeof HPLIGHTS !== "undefined" && HPLIGHTS ? HPLIGHTS.filter(function (x) {
+    return x.id === hue;
+  })[0] : null;
+  return (l && hpArchetypeIcon(l.archetype)) || "i_bulb";
+}
+
 /* The edit page of an area, as the app draws it: its icon and name, its lights (each can be taken out, a blue plus adds one), then placement, brightness balance, what happens when the sync stops, performance and Delete. */
 function hpAreaPage(b, id) {
   hmBox(b);
@@ -524,7 +532,9 @@ function hpAreaPage(b, id) {
     head.querySelector(".ic").innerHTML = svg(icon);
     head.appendChild(pen);
     box.appendChild(head);
-    var label = mk("div", "lbrow"),
+    /* the lights are a lighter band of their own, as the app draws them, with a dark gap under it */
+    var band = mk("div", "lband"),
+      label = mk("div", "lbrow"),
       text = mk("div", "lbtitle"),
       add = hpRound("plus", _T("app_add_a_light"), function () {
         showPopup("app-areaadd:" + id, true);
@@ -533,9 +543,10 @@ function hpAreaPage(b, id) {
     text.textContent = _T("hm_lights_label");
     label.appendChild(text);
     label.appendChild(add);
-    box.appendChild(label);
+    band.appendChild(label);
     var tiles = mk("div", "ltiles areal");
-    box.appendChild(tiles);
+    band.appendChild(tiles);
+    box.appendChild(band);
     function draw() {
       head.querySelector(".nm").textContent = hpAreaName(x);
       tiles.innerHTML = "";
@@ -544,7 +555,8 @@ function hpAreaPage(b, id) {
           minus = mk("button", "minus", svg("minus"));
         minus.type = "button";
         minus.setAttribute("aria-label", _T("app_remove"));
-        t.querySelector(".ic").innerHTML = svg("lamp");
+        var icon = hpHueLightIcon(l.light);
+        t.querySelector(".ic").innerHTML = svg(icon);
         t.querySelector("b").textContent = hpLightLabel(l.name, l.light);
         minus.addEventListener("click", function () {
           var rest = hpAreaLights(x).filter(function (o) {

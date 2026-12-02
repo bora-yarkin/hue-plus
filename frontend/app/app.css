@@ -454,8 +454,8 @@ svg.fl{fill:currentColor!important;stroke:none!important}
 .wheel::-webkit-scrollbar{display:none}
 .wheel .pad{height:72px}
 .wheel .wv{height:36px;line-height:36px;scroll-snap-align:center;font-size:17px;font-variant-numeric:tabular-nums}
-.pgrid .ptile{width:calc(50% - 6px);height:96px;border-radius:16px;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-size:13px}
-.pgrid .ptile .ic{width:44px;height:44px;border-radius:50%;background:#fff;color:#1b1c20;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.pgrid .ptile{width:calc(50% - 6px);height:148px;border-radius:16px;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-size:13px}
+.pgrid .ptile .ic{width:72px;height:72px;border-radius:50%;background:#fff;color:#1b1c20;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px}
 .ptile.sm{position:relative;flex:none;width:92px;height:112px;border-radius:14px;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:12px;font-weight:500;text-align:center;cursor:pointer}
 .ptile.sm .ic svg{width:24px;height:24px}
 .ptile.sm b{font-weight:500;padding:0 6px}
@@ -707,3 +707,15 @@ body{width:100%;height:100%}
 
 /* Settings has no warm top (the Hue app's Settings is the plain page) */
 #hp[data-tab=settings]{background:var(--bg)}
+
+/* A page's bar lifts off the page with a shadow, and its first block starts below a dark gap, as the Hue app's pages do */
+.pg .pbar{box-shadow:0 2px 14px rgba(0,0,0,.4)}
+.pg .pbody.hm:has(>.hm-group:first-child){padding-top:20px}
+
+/* The edit page of an area: the lights are a lighter band; their tiles are tall with a lighter panel under the icon, as in the Hue app */
+.lband{background:var(--row);padding:6px 0 20px;margin:0 0 22px}
+.lband .lbrow{margin-top:8px}
+.ptile.sm{width:102px;height:160px;justify-content:flex-start;padding-top:28px;gap:14px;font-size:12px}
+.ptile.sm .ic svg{width:34px;height:34px}
+.ptile.sm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;background:rgba(255,255,255,.035);pointer-events:none}
+.ptile.sm .minus{z-index:1;bottom:14px}

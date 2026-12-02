@@ -45,7 +45,10 @@ var HP_EXTRA_ICONS = {
   s_sync: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round' d='M19.3 7.6A8.7 8.7 0 1 0 20.7 13'/><circle cx='12' cy='12' r='3.6'/>",
   s_smart: "<!--f--><path d='M12 2.2 2.5 9.4V21h19V9.4z'/><path style='fill:none;stroke:#25262a;stroke-width:1.8;stroke-linecap:round' d='M7.4 13.6a6.6 6.6 0 0 1 9.2 0M9.4 16a3.8 3.8 0 0 1 5.2 0'/><circle cx='12' cy='18.2' r='1.1' fill='#25262a'/>",
   s_update: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round' d='M20.4 11.6a8.4 8.4 0 1 1-3.1-6.3'/><path d='M2.4 13.2l1.4-5.6 4.8 3.4z'/>",
-  s_puzzle: "<!--f--><path d='M9.6 3.4a2.4 2.4 0 0 1 4.8 0V5H19v4.4h-1.4a2.4 2.4 0 1 0 0 4.8H19V19h-4.4v-1.4a2.4 2.4 0 1 0-4.8 0V19H5v-4.6h1.4a2.4 2.4 0 1 0 0-4.8H5V5h4.6z'/>"
+  s_puzzle: "<!--f--><path d='M9.6 3.4a2.4 2.4 0 0 1 4.8 0V5H19v4.4h-1.4a2.4 2.4 0 1 0 0 4.8H19V19h-4.4v-1.4a2.4 2.4 0 1 0-4.8 0V19H5v-4.6h1.4a2.4 2.4 0 1 0 0-4.8H5V5h4.6z'/>",
+  i_huebulb: "<!--f--><path d='M8.2 2h7.6a1 1 0 0 1 1 1.1L15.9 12.4H8.1L7.2 3.1A1 1 0 0 1 8.2 2z'/><rect x='8.6' y='13.4' width='6.8' height='2.2' rx='1.1'/><path d='M9.4 16.8h5.2l-.5 2.6a2.1 2.1 0 0 1-2.1 1.7 2.1 2.1 0 0 1-2.1-1.7z'/>",
+  headphones: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round' d='M4 15v-3a8 8 0 0 1 16 0v3'/><rect x='2.6' y='13.4' width='5' height='8' rx='2'/><rect x='16.4' y='13.4' width='5' height='8' rx='2'/>",
+  lamp: "<!--f--><path d='M8.2 3.5h7.6l2 7.5H6.2z'/><rect x='11.1' y='11' width='1.8' height='6.5' rx='.9'/><rect x='7.5' y='17' width='9' height='2.5' rx='1.25'/>",
 };
 
 /* How much the browser has zoomed the page, when it reports what it measures (a rectangle, a pointer's place) in zoomed units while a style's px is not zoomed (Safari's page zoom): a measured length
