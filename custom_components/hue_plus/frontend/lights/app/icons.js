@@ -1,6 +1,17 @@
 /* Icons: the built-in icon set, drawing an icon, loading Material Design Icons from ./mdi, and the icon picker. */
 
 var IC = {
+  /* The solid icons of the light types, as the Hue app draws them (the same shapes as the panel's i_* icons): the panel names a tile's icon and this frame draws it. */
+  i_bar: "<g transform='rotate(-20 12 12)'><path fill-rule='evenodd' d='M4.2 8.3h15.6a2.7 2.7 0 0 1 2.7 2.7v2a2.7 2.7 0 0 1-2.7 2.7H4.2A2.7 2.7 0 0 1 1.5 13v-2a2.7 2.7 0 0 1 2.7-2.7zM6.2 10.3h11.6v3.4H6.2z'/><rect x='1.5' y='8.3' width='4.2' height='7.4' rx='2' opacity='.55'/></g>",
+  i_pendant: "<rect x='11.2' y='2' width='1.6' height='5' rx='.8'/><path fill-rule='evenodd' d='M2.5 12.4C2.5 10.4 6.8 8.8 12 8.8s9.5 1.6 9.5 3.6v2.4c0 2-4.3 3.6-9.5 3.6s-9.5-1.6-9.5-3.6zM5.3 12.5c0 1 3 1.9 6.7 1.9s6.7-.9 6.7-1.9S15.7 10.6 12 10.6s-6.7.9-6.7 1.9z'/>",
+  i_ceiling: "<path d='M2.5 12.5a9.5 7.5 0 0 1 19 0z'/><rect x='2.5' y='13.8' width='19' height='2.4' rx='1.2'/>",
+  i_strip: "<path fill-rule='evenodd' d='M4 6.8h16a2.2 2.2 0 0 1 2.2 2.2v6a2.2 2.2 0 0 1-2.2 2.2H4A2.2 2.2 0 0 1 1.8 15V9A2.2 2.2 0 0 1 4 6.8zM4.2 9.2v5.6h15.6V9.2z'/><rect x='6' y='10.9' width='2.2' height='2.2' rx='.7'/><rect x='9.9' y='10.9' width='2.2' height='2.2' rx='.7'/><rect x='13.8' y='10.9' width='2.2' height='2.2' rx='.7'/>",
+  i_tube: "<path fill-rule='evenodd' d='M6 7.5h12a4.5 4.5 0 0 1 0 9H6a4.5 4.5 0 0 1 0-9zM6 9.8a2.2 2.2 0 0 0 0 4.4h12a2.2 2.2 0 0 0 0-4.4z'/>",
+  i_iris: "<path d='M3.6 12.6 14.6 4.8a8.6 8.6 0 0 1 4.6 11.4z'/><rect x='9' y='18.4' width='7.6' height='2.4' rx='1.2'/>",
+  i_desk: "<path d='M13.6 3.2l6.8 3.4-2.9 5.8-6.8-3.4z'/><path style='fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round' d='M8.5 19.6l3.2-6.6M8.5 19.6 6.6 13.8'/><rect x='4.5' y='19.2' width='9' height='2.4' rx='1.2'/>",
+  i_floor: "<path d='M7.3 2.5h9.4l-1.7 6.8H9z'/><rect x='11.1' y='9.3' width='1.8' height='10.2' rx='.9'/><rect x='7.3' y='19' width='9.4' height='2.5' rx='1.25'/>",
+  i_table: "<path d='M8.2 3.5h7.6l2 7.5H6.2z'/><rect x='11.1' y='11' width='1.8' height='6.5' rx='.9'/><rect x='7.5' y='17' width='9' height='2.5' rx='1.25'/>",
+  i_bulb: "<path d='M12 2.4a6.6 6.6 0 0 0-3.7 12.1V17h7.4v-2.5A6.6 6.6 0 0 0 12 2.4z'/><rect x='8.8' y='18.2' width='6.4' height='2.2' rx='1.1'/><rect x='10' y='21' width='4' height='1.4' rx='.7'/>",
   light:
     "<path d='M9 18h6M10 21h4'/><path d='M8 14a6 6 0 1 1 8 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z'/>",
   lamp: "<path d='M8 21h8M12 21v-6'/><path d='M7 15h10l-2-9H9z'/>",
@@ -157,7 +168,7 @@ function iconFromSvg(text) {
 }
 
 function svg(n) {
-  if (IC[n]) return "<svg viewBox='0 0 24 24'>" + IC[n] + "</svg>";
+  if (IC[n]) return "<svg" + (/^i_/.test(n) ? " class='fl'" : "") + " viewBox='0 0 24 24'>" + IC[n] + "</svg>";
   var p = STORE.icons && STORE.icons[n];
   if (p && pathOk(p))
     return "<svg viewBox='0 0 24 24'><path fill='currentColor' stroke='none' d='" + p + "'/></svg>";

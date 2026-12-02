@@ -802,6 +802,8 @@
     /* A popup's page that was opened from another page of the popup goes back to it. */
     var under = LAYERS.length > 1 && LAYERS[LAYERS.length - 1] === layer ? LAYERS[LAYERS.length - 2] : null;
     root.classList.toggle("subpg", !!(modal && under && under.key && isModalKey(under.key)));
+    /* the picker of the Sync page's area is a short sheet from the bottom, as in the app */
+    root.classList.toggle("halfpg", /^app-syncarea(:|$)/.test(String(key)));
     if (modal) {
       root.classList.add("modalpg");
       okb.textContent = T("done");

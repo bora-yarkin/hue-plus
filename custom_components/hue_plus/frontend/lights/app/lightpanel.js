@@ -1607,6 +1607,7 @@ function lpFxPane(S, pane, fx) {
     tiles = [],
     adds = [];
   pane.appendChild(box);
+  box.appendChild(mk("div", "lp-fxtitle")).textContent = _T("effects");
   /* The page is drawn again (a tile was added or removed in the settings above it) where it was scrolled to. */
   function rebuild() {
     var top = box.scrollTop;

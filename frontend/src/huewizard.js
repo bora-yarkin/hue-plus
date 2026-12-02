@@ -60,7 +60,7 @@ function hwGroups(r) {
   return out;
 }
 
-function hwGroupRows(box, groups, isOn, pick) {
+function hwGroupRows(box, groups, isOn, pick, radio) {
   [["room", "hn_rooms", "home"], ["zone", "hn_zones", "target"]].forEach(function (t) {
     var list = groups.filter(function (g) {
       return g.type === t[0];
@@ -71,7 +71,8 @@ function hwGroupRows(box, groups, isOn, pick) {
       hmGroup(
         list.map(function (g) {
           return hmRow({
-            icon: t[2],
+            icon: radio ? undefined : t[2],
+            radio: !!radio,
             title: g.name,
             sub: cntS(g.lights.length, _T("hm_light"), _T("hm_lights")),
             check: function () {
@@ -138,6 +139,7 @@ function hwMinutesText(n) {
 function hwNamePage(b) {
   if (!hwOpen(b, "hue-wz-name")) return;
   b.appendChild(hmTitle(HW.icon || "edit", HW.nameHeading));
+  if (HW.nameHint) hwHint(b, HW.nameHint);
   var w = mk("div", "hw-field"),
     lab = mk("span", "hw-flabel"),
     inp = mk("input", "hw-input"),

@@ -29,7 +29,7 @@ function hpDiscOf(colours) {
 }
 
 function hpKindIcon(kind) {
-  return { time: "clock", cycle: "swap", scene: "palette", brighten: "btnbright", dim: "btndim", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
+  return { time: "i_clock", cycle: "swap", scene: "i_palette", brighten: "btnbright", dim: "btndim", off: "i_off", homeoff: "i_off", nothing: "i_minus" }[kind] || "i_palette";
 }
 
 function hpKindTitle(kind) {
@@ -130,7 +130,7 @@ function hpSwitchPage(b, id) {
       hpDiscRow({
         title: _T("app_button_controls"),
         val: _T("lights"),
-        icon: "lights",
+        icon: "i_huebulb",
         tap: "app-btnctl:" + x.id + "|" + btn.number,
       })
     );
@@ -516,7 +516,7 @@ function hpButtonControlsPage(b, id) {
     ask.appendChild(document.createTextNode(_T("app_control_with_post")));
     box.appendChild(ask);
     box.appendChild(hmLabel(_T("app_button_controls")));
-    var row = hmRow({ icon: "lights", title: _T("lights"), sub: _T("app_lights_sub"), check: function () { return true; } });
+    var row = hmRow({ icon: "i_huebulb", title: _T("lights"), sub: _T("app_lights_sub"), check: function () { return true; } });
     row.classList.add("discic");
     box.appendChild(hmGroup([row]));
   });

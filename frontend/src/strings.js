@@ -489,6 +489,8 @@ var PLUGIN_STRINGS = {
   "hmw_where_are_the_lights": "Where are the lights that you want to detect motion?",
   "hmw_device_selected": "device selected",
   "hmw_devices_selected": "devices selected",
+  "hmw_choose_what_it_does": "Choose what your area does",
+  "hmw_name_hint": "Be specific! The name you choose is the one you’ll see in notifications and in the app. You can always change it later.",
   "hmw_where_hint": "MotionAware areas require at least 3 devices. Outdoor spaces are not recommended.",
   "hmw_where_hint_2": "Some of your devices may not be currently compatible with Hue MotionAware™, e.g. they have outdated software.",
   "hmw_available_device": "available device",

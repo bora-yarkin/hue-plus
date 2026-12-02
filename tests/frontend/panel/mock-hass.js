@@ -246,6 +246,7 @@ export function makeHass(query) {
     callService(domain, service, data = {}) {
       calls.push({ domain, service, data });
       if (domain === "light") lightService(service, data);
+      if (domain === "hue_plus" && service === "create_motion_area") resources.motion_areas.areas.push({ id: "ma-" + (resources.motion_areas.areas.length + 1), metadata: { name: data.name }, enabled: false, health: "healthy" });
       if (domain === "switch") set(data.entity_id, {}, service === "turn_on" ? "on" : service === "turn_off" ? "off" : states[data.entity_id].state === "on" ? "off" : "on");
       if (domain === "number") set(data.entity_id, {}, String(data.value));
       if (domain === "select") set(data.entity_id, {}, data.option);

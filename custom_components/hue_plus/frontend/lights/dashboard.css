@@ -1150,3 +1150,8 @@ body.rwall .hsky{display:none}
 .rrow>.rm-beside>.rm-spk{min-height:54px;padding-top:0;padding-bottom:0}
 .rm-under,.rm-only{margin-bottom:var(--sp)}
 
+
+svg.fl{fill:currentColor!important;stroke:none!important}
+@font-face{font-family:"HueDisplay";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/Montserrat-Bold.woff2") format("woff2")}
+.lp-fxtitle{font:700 26px/1.1 "HueDisplay","Avenir Next",system-ui,sans-serif;margin:6px 0 16px}
+.lp-fxh-n{font-family:"HueDisplay","Avenir Next",system-ui,sans-serif}
