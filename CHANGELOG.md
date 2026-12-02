@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ### Changed
 
+- The white wheel, and the colour a white temperature shows in on a tile, a marker or a card, are the Hue app's (read off its screenshot) instead of a physical blackbody colour, which was too orange.
 - The tiles are the size and look of Home Control's, which were matched to the Hue app's light panel (they replace the room page's smaller gold tiles), with the lighter panel under the switch.
 
 ## [0.27.0] - 2026-12-02

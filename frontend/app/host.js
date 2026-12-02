@@ -663,16 +663,19 @@
     return rgb ? "rgb(" + Math.round(rgb[0]) + "," + Math.round(rgb[1]) + "," + Math.round(rgb[2]) + ")" : "";
   }
 
-  /* The colour of a white at a temperature in kelvin (Tanner Helland's approximation). */
+  /* The colours of the Hue app's white wheel, read off its screenshot: from warm at the top (2000 K) through white to cool blue at the bottom (6500 K), as a position from 0 to 1 and a colour. A white temperature is shown in the colour the wheel has at its place, so a light's tile and marker match the wheel. */
+  var KELVIN_WHEEL = [[0,[239,106,50]],[0.05,[239,125,63]],[0.1,[240,151,83]],[0.15,[242,172,87]],[0.2,[243,183,95]],[0.25,[243,191,105]],[0.3,[245,200,115]],[0.35,[244,209,127]],[0.4,[246,217,139]],[0.45,[248,225,157]],[0.5,[250,231,173]],[0.55,[248,236,188]],[0.6,[254,244,208]],[0.65,[254,247,219]],[0.7,[253,248,226]],[0.75,[255,252,237]],[0.8,[255,255,247]],[0.85,[253,255,254]],[0.9,[232,249,255]],[0.95,[191,234,251]],[1,[140,208,250]]];
+
   function kelvinRgb(k) {
-    var t = Math.max(1000, Math.min(40000, k)) / 100,
-      r = t <= 66 ? 255 : 329.698727446 * Math.pow(t - 60, -0.1332047592),
-      g = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * Math.pow(t - 60, -0.0755148492),
-      b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
-    function c(v) {
-      return Math.max(0, Math.min(255, v));
-    }
-    return [c(r), c(g), c(b)];
+    var f = Math.max(0, Math.min(1, (k - 2000) / 4500)),
+      i = 1;
+    while (i < KELVIN_WHEEL.length - 1 && KELVIN_WHEEL[i][0] < f) i++;
+    var a = KELVIN_WHEEL[i - 1],
+      b = KELVIN_WHEEL[i],
+      t = (f - a[0]) / (b[0] - a[0]);
+    return a[1].map(function (v, n) {
+      return Math.round(v + (b[1][n] - v) * t);
+    });
   }
 
   /* The colour of an xy pair at full brightness (the wide RGB D65 conversion that Hue documents). */

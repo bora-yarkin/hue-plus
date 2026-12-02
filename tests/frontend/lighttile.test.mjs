@@ -23,3 +23,12 @@ test("a tile a sync plays on is drawn as the sync tile, and the colours of a sce
   assert.match(panel, /t\.el\.classList\.toggle\("syncglow", sync\)/);
   assert.match(panel, /lpLiveGradient\(t\.fxl, live\)/);
 });
+
+test("the white wheel and the colour a white shows in (tiles, markers) come from one palette, the Hue app's", () => {
+  const stops = JSON.parse(/var KELVIN_WHEEL = (\[\[.*?\]\]);/s.exec(lights)[1]);
+  assert.deepEqual(stops[0], [0, [239, 106, 50]]);
+  assert.equal(stops.at(-1)[0], 1);
+  assert.ok(stops.every((s, i) => i === 0 || s[0] > stops[i - 1][0]), "positions rise");
+  assert.match(panel, /KELVIN_WHEEL\.map\(function \(s\)/);
+  assert.doesNotMatch(panel, /kelvinRgb\(2200\)/);
+});
