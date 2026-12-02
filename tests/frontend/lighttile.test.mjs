@@ -32,3 +32,13 @@ test("the white wheel and the colour a white shows in (tiles, markers) come from
   assert.match(panel, /KELVIN_WHEEL\.map\(function \(s\)/);
   assert.doesNotMatch(panel, /kelvinRgb\(2200\)/);
 });
+
+test("a lit tile darkens from top to bottom by the Hue app's profile, and 2700 K is the Hue app's colour for it", () => {
+  const shade = JSON.parse(/var LP_SHADE = (\[[^\]]*\]);/.exec(panel)[1]);
+  assert.equal(shade.length, 11);
+  assert.ok(shade.every((v, i) => i === 0 || v < shade[i - 1]), "darker all the way down");
+  assert.match(panel, /t\.el\.style\.background = lpTileGradient\(cs\[0\]\)/);
+  const kelvinRgb = new Function(lights.match(/function kelvinPos[\s\S]*?\n}\n\nfunction kelvinAt[\s\S]*?\n}\n/)[0] + "var KELVIN_WARM=" + /var KELVIN_WARM = (\d+);/.exec(lights)[1] + ";var KELVIN_WHEEL=" + /var KELVIN_WHEEL = (\[\[.*?\]\]);/s.exec(lights)[1] + ";" + lights.match(/function kelvinRgb[\s\S]*?\n}\n/)[0] + "return kelvinRgb;")();
+  const [r, g, b] = kelvinRgb(2700);
+  assert.ok(Math.abs(r - 251) <= 4 && Math.abs(g - 225) <= 4 && Math.abs(b - 151) <= 4, `2700 K is ${r},${g},${b}`);
+});
