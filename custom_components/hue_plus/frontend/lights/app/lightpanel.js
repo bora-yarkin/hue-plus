@@ -1489,7 +1489,14 @@ function lpFxRun(S, id, draft) {
   }
   var st = name === "off" ? {} : draft || lpFxLook(id),
     step = name === "off" ? 0 : st.speed,
-    bri = name === "off" ? 0 : lpFxBri(name, st),
+    /* In a scene editor a light keeps its brightness, unless the look has one of its own. It is sent with the effect: some effects change a light's brightness themselves. */
+    keep = name !== "off" && S.keepBri && !st.bri,
+    kept = keep
+      ? lights.map(function (e) {
+          return { entity_id: e, brightness: V_(e) === "on" ? A(e).brightness : undefined };
+        })
+      : [],
+    bri = name === "off" || keep ? 0 : lpFxBri(name, st),
     /* A colour or a speed with an effect is the plus integration's to play (Home Assistant's light entity takes neither): the lights it owns, one by one. */
     src = (lpFxCat(name) || {}).src,
     ours =
@@ -1505,6 +1512,13 @@ function lpFxRun(S, id, draft) {
     if (step) d.speed = lpFxBridgeSpeed(name, step);
     call(src.id, src.set_effect, d);
     if (bri) call("light", "turn_on", { entity_id: lights, brightness_pct: bri });
+    kept.forEach(function (k) {
+      if (k.brightness) call("light", "turn_on", k);
+    });
+  } else if (keep) {
+    kept.forEach(function (k) {
+      call("light", "turn_on", k.brightness ? { entity_id: k.entity_id, effect: name, brightness: k.brightness } : { entity_id: k.entity_id, effect: name });
+    });
   } else {
     var t = { entity_id: lights, effect: name };
     if (bri) t.brightness_pct = bri;
@@ -2097,6 +2111,143 @@ function lpTileDoing(n, dyn) {
   return words.length > 1 ? _T("tile_mixed") : words[0] || "";
 }
 
+/* Pressing and holding a tile turns it into a brightness slider until the finger lets go (what the Hue app does): dragging up or down changes the brightness of its lights from what it was, and on release the tile is as before. The release is not a tap. The switch is left alone, and a finger that moves before the hold is recognised is a scroll of the row. The slider is measured on a recording of the Hue app: it stays put until the finger has moved LP_HOLD_STICK px and then trails it, settling about LP_HOLD_LAG ms behind. */
+var LP_HOLD_MS = 450,
+  LP_HOLD_SLOP = 10,
+  LP_HOLD_STICK = 8,
+  LP_HOLD_LAG = 100;
+function lpTileHold(S, n, el) {
+  var bar = mk("div", "lp-hb", "<i></i>"),
+    fill = bar.firstChild,
+    label = mk("div", "lp-hp");
+  el.appendChild(bar);
+  el.appendChild(label);
+  var timer = 0,
+    frame = 0,
+    clock = 0,
+    holding = false,
+    swallow = false,
+    x0 = 0,
+    y0 = 0,
+    start = 0,
+    target = 0,
+    shown = 0,
+    pct = 0;
+  function draw() {
+    fill.style.height = pct + "%";
+    label.textContent = pct > 0 ? pct + "%" : _T("off");
+  }
+  function send(v, final) {
+    var data = { entity_id: lightTargets(n.cmd, lpAll(S)), brightness_pct: v };
+    if (final) {
+      if (v <= 0) call("light", "turn_off", { entity_id: data.entity_id });
+      else if (!pluginSceneDim(n.cmd, v, true)) call("light", "turn_on", data);
+    } else if (v > 0 && !pluginSceneDim(n.cmd, v, false)) callLive("lph:" + n.key, "light", "turn_on", data);
+  }
+  /* each frame the fill moves a share of the way to where the finger is, so it eases in and out */
+  function follow() {
+    if (frame) return;
+    clock = performance.now();
+    frame = requestAnimationFrame(function step(now) {
+      frame = 0;
+      shown += (target - shown) * (1 - Math.exp(-(now - clock) / LP_HOLD_LAG));
+      clock = now;
+      if (Math.abs(target - shown) < 0.2) shown = target;
+      var next = Math.round(shown);
+      if (next !== pct) {
+        pct = next;
+        draw();
+        if (holding) send(pct, false);
+      }
+      if (shown !== target) frame = requestAnimationFrame(step);
+    });
+  }
+  function stop(e, final) {
+    clearTimeout(timer);
+    el.classList.remove("pressing");
+    if (!holding) return;
+    holding = false;
+    swallow = true;
+    el.classList.remove("holding");
+    if (e && e.pointerId !== undefined && el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    pct = Math.round(target);
+    draw();
+    if (final) send(pct, true);
+  }
+  el.addEventListener("pointerdown", function (e) {
+    if (e.button || e.target.closest(".lp-sw, .lp-rm")) return;
+    swallow = false;
+    x0 = e.clientX;
+    y0 = e.clientY;
+    clearTimeout(timer);
+    el.classList.add("pressing");
+    timer = setTimeout(function () {
+      holding = true;
+      el.classList.remove("pressing");
+      start = lightsMasterPct(n.cmd);
+      target = shown = pct = start;
+      draw();
+      /* The tile is full size at once: while it still scaled it would be the pill's containing block. The row clips what leaves it, so the pill is placed on the screen above the tile; a panel that is moving or scaled becomes its containing block, so the pill is put at two places to learn where and at what scale it lands. */
+      el.classList.add("holding");
+      var box = el.getBoundingClientRect(),
+        wantX = box.left + box.width / 2,
+        wantY = box.top - 27;
+      var landed = function (x, y) {
+        label.style.left = x + "px";
+        label.style.top = y + "px";
+        var g = label.getBoundingClientRect();
+        return { x: g.left + g.width / 2, y: g.top };
+      };
+      var a0 = landed(0, 0),
+        a1 = landed(100, 100);
+      label.style.left = ((wantX - a0.x) * 100) / (a1.x - a0.x) + "px";
+      label.style.top = ((wantY - a0.y) * 100) / (a1.y - a0.y) + "px";
+      el.setPointerCapture(e.pointerId);
+    }, LP_HOLD_MS);
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (!holding) {
+      if (timer && Math.hypot(e.clientX - x0, e.clientY - y0) > LP_HOLD_SLOP) {
+        clearTimeout(timer);
+        el.classList.remove("pressing");
+      }
+      return;
+    }
+    var dy = y0 - e.clientY,
+      moved = Math.sign(dy) * Math.max(Math.abs(dy) - LP_HOLD_STICK, 0);
+    target = Math.max(0, Math.min(100, start + (moved / el.getBoundingClientRect().height) * 100));
+    follow();
+  });
+  el.addEventListener("pointerup", function (e) {
+    stop(e, true);
+  });
+  el.addEventListener("pointercancel", function (e) {
+    stop(e, false);
+  });
+  /* the row scrolls sideways under a finger: once the hold is on, the finger belongs to the slider */
+  el.addEventListener(
+    "touchmove",
+    function (e) {
+      if (holding) e.preventDefault();
+    },
+    { passive: false }
+  );
+  el.addEventListener("contextmenu", function (e) {
+    if (holding || swallow) e.preventDefault();
+  });
+  el.addEventListener(
+    "click",
+    function (e) {
+      if (!swallow) return;
+      swallow = false;
+      e.stopPropagation();
+    },
+    true
+  );
+}
+
 function lpTileColours(n) {
   var one = n.cmd.length === 1 ? lightStops(n.cmd[0]) : null;
   if (one && one.length > 1) return one;
@@ -2387,6 +2538,7 @@ function lpTray(S) {
     var levels = mk("div", "lp-ts lp-tl");
     el.appendChild(levels);
     el.appendChild(sw);
+    lpTileHold(S, n, el);
     el.addEventListener("click", function () {
       S.reveal(n);
       /* A tap on a group opens it beside its tile: its lights come out to the right of it. Tapping it again closes it. */
@@ -2786,6 +2938,8 @@ function lightPanel(b, root, o) {
     any = colorOk || whiteOk,
     S = lpState(root, colorOk && whiteOk, !!o.groups);
   S.maker = !!o.maker;
+  /* the scene lights editor: choosing an effect there does not change a light's brightness */
+  S.keepBri = !!o.keepBri;
   /* colours that only stand still (an auto scene): their own brightness, no way of playing to choose */
   S.still = !!o.still;
   S.members = o.members || null;
