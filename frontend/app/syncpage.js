@@ -301,8 +301,8 @@ function hpSpotifyScreen(outer, id, E) {
   );
   var bar = mk("div", "sybar"),
     what = mk("div", "sywhat", "<span class='sc'>" + HP_SPOTIFY_MARK + "</span><i></i><b></b>"),
-    go = mk("button", "sygo", svg("syncring")),
-    wh = mk("button", "sywhere", "<span class='sc'>" + svg("lights") + "</span><i></i><b></b>");
+    go = mk("button", "sygo", svg("s_sync")),
+    wh = mk("button", "sywhere", "<span class='sc'>" + svg("i_huebulb") + "</span><i></i><b></b>");
   what.querySelector("i").textContent = _T("app_what");
   what.querySelector("b").textContent = "Spotify";
   wh.querySelector("i").textContent = _T("app_where");

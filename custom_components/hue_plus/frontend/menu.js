@@ -3493,6 +3493,9 @@ var HP_EXTRA_ICONS = {
   i_bolt: "<!--f--><path d='M13.8 1.8 4.6 13.4h6.2L9.6 22.2l9.8-12.6h-6.4z'/>",
   i_off: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.8' d='M12 3.6a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8z'/><circle cx='12' cy='12' r='2.1'/>",
   i_minus: "<!--f--><rect x='4' y='9.6' width='16' height='4.8' rx='2.4'/>",
+  i_sunrise: "<!--f--><path d='M5 17a7 7 0 0 1 14 0z'/><path style='fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round' d='M12 3v2.6M4.4 6.8l1.8 1.8M19.6 6.8l-1.8 1.8M2.5 13.2H5M19 13.2h2.5'/><rect x='3' y='18.6' width='18' height='2.3' rx='1.15'/>",
+  i_clock: "<!--f--><path fill-rule='evenodd' d='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM10.9 6.4h2.2v5.1l3.3 2-1.1 1.8-4.4-2.6z'/>",
+  i_moon: "<!--f--><path d='M20.6 14.6A9 9 0 1 1 9.4 3.4a7.2 7.2 0 0 0 11.2 11.2z'/>",
 };
 
 /* How much the browser has zoomed the page, when it reports what it measures (a rectangle, a pointer's place) in zoomed units while a style's px is not zoomed (Safari's page zoom): a measured length
@@ -6250,13 +6253,13 @@ HP_PAGES["hue-bridge"] = ["app_bridge_settings", "plug", hmBridge];
  its time and name, the days it repeats, and a switch. A card opens the automation's own page (the Hue Plus menu's); the plus is the new-automation wizard. */
 
 var HP_AUTO_KINDS = [
-  ["wake_up", "app_k_wake_up", "bright"],
-  ["go_to_sleep", "hw_go_to_sleep", "moon"],
+  ["wake_up", "app_k_wake_up", "i_sunrise"],
+  ["go_to_sleep", "hw_go_to_sleep", "i_moon"],
   ["coming_home", "hw_coming_home", "home"],
   ["leaving_home", "hw_leaving_home", "leave"],
   ["mimic_presence", "hw_mimic_presence", "home"],
-  ["timer", "hw_timer", "clock"],
-  ["schedule", "hw_lighting_schedule", "clock"],
+  ["timer", "hw_timer", "i_clock"],
+  ["schedule", "hw_lighting_schedule", "i_clock"],
 ];
 
 var HP_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];

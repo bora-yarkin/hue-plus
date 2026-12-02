@@ -2,13 +2,13 @@
  its time and name, the days it repeats, and a switch. A card opens the automation's own page (the Hue Plus menu's); the plus is the new-automation wizard. */
 
 var HP_AUTO_KINDS = [
-  ["wake_up", "app_k_wake_up", "bright"],
-  ["go_to_sleep", "hw_go_to_sleep", "moon"],
+  ["wake_up", "app_k_wake_up", "i_sunrise"],
+  ["go_to_sleep", "hw_go_to_sleep", "i_moon"],
   ["coming_home", "hw_coming_home", "home"],
   ["leaving_home", "hw_leaving_home", "leave"],
   ["mimic_presence", "hw_mimic_presence", "home"],
-  ["timer", "hw_timer", "clock"],
-  ["schedule", "hw_lighting_schedule", "clock"],
+  ["timer", "hw_timer", "i_clock"],
+  ["schedule", "hw_lighting_schedule", "i_clock"],
 ];
 
 var HP_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
