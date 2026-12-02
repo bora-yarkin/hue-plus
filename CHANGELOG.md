@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.27.1] - 2026-12-02
+
+### Fixed
+
+- The brightness slider that opens when you hold a tile has the tile's own corner shape, so the tile's colour no longer shows at its corners.
+
 ## [0.27.0] - 2026-12-02
 
 ### Added
