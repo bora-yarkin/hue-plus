@@ -10,6 +10,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 - The Automations tab lists only automations (wake up, go to sleep, coming home, leaving home, mimic presence, timer, schedule). It also listed what the bridge keeps for a device's settings (a contact sensor, a switch) and for an entertainment area (its *When sync stops* setting, which the bridge keeps as a behaviour named `state_after_streaming`); those are on the device's page in its room and on the area's page.
 - The switch on an automation's card has its knob in the middle of the switch: the card's text style moved it down by 2 px.
+- Questions the panel asks itself (leaving an area with changes that are not saved, confirming a delete) no longer fail: the panel could not open their sheet.
+- DONE on a page opened from another page of the popup goes back to that page, as the X does, instead of closing the whole popup.
+
+### Changed
+
+- *When sync stops* on an entertainment area is drawn as the Hue app draws it: the question, then tiles (Pause on last light, Off, Last on state; the app's Bright, Dimmed and Nightlight scenes; the Light recipes Relax, Read, Concentrate and Energize), the chosen one white. A scene tile stands for the scene of that name in the area's rooms and is dimmed when there is none. The area's page shows the choice in words with its picture in a dark square, an area made for a screen has the TV icon, and *Delete* is a dark red button.
 
 ## [0.28.1] - 2026-12-02
 

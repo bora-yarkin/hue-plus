@@ -425,6 +425,9 @@ function hpSheetOpen(scrim, sheet, after) {
   return close;
 }
 
+/* The host's own questions (unsaved changes, confirmations) are sheets too. */
+HueHost.sheetOpen = hpSheetOpen;
+
 /* The list under the three dots of the room's page, as the app's: a sheet from the bottom with its choices and Cancel. */
 function hpActions(items) {
   var scrim = mk("div", "scrim"),

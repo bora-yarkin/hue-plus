@@ -20,3 +20,27 @@ test("a card's text rule does not reach the knob of its switch, which is an <i> 
   assert.match(panelCss, /^\.acard \.tx i\{/m);
   assert.doesNotMatch(panelCss, /^\.acard i\{/m);
 });
+
+const host = readFileSync(new URL("../app/host.js", src), "utf8");
+const home = readFileSync(new URL("../app/home.js", src), "utf8");
+const menu = readFileSync(new URL("huemenu.js", src), "utf8");
+const strings = readFileSync(new URL("strings.js", src), "utf8");
+
+test("the host's own questions open their sheet through the pages' hpSheetOpen: the host cannot see the pages' scope", () => {
+  assert.match(host, /close = HOST\.sheetOpen\(bg, d\);/);
+  assert.doesNotMatch(host, /=\s*hpSheetOpen\(/);
+  assert.match(home, /HueHost\.sheetOpen = hpSheetOpen;/);
+});
+
+test("DONE on a page opened from another page of the popup goes back to it, as the X does", () => {
+  assert.match(host, /else if \(root\.classList\.contains\("subpg"\)\) popBack\(\);\s*else closePopup\(\);/);
+});
+
+test("When sync stops offers the app's own tiles under the app's own names (screens 07 and 08 of the Hue app)", () => {
+  for (const name of ["Pause on last light", "Off", "Last on state", "Bright", "Dimmed", "Nightlight", "Relax", "Read", "Concentrate", "Energize", "Defaults", "Light recipes"])
+    assert.ok(strings.includes(`"${name}"`), `${name} is not a text`);
+  assert.match(strings, /"end_row_last_state": "Last on"/);
+  assert.match(menu, /section\("hm_end_defaults"\)/);
+  assert.match(menu, /section\("hm_end_recipes"\)/);
+  assert.doesNotMatch(menu, /hue-escene|hmEndScene\b/);
+});

@@ -218,7 +218,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .hm .hm-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .hm .hm-btn.primary{background:var(--acc)}
 .hm .hm-btn.ghost{background:var(--tile)}
-.hm .hm-btn.danger{background:transparent;color:#ff6b62;border:1.5px solid #e5484d}
+.hm .hm-btn.danger{background:rgb(53,31,34);color:#fffcfe;border:1.5px solid rgb(215,59,60)}
 .hm .hm-chips{display:flex;gap:8px;margin:0 16px 10px}
 .hm .hm-chip{flex:1;padding:10px 0;border-radius:999px;border:0;background:var(--tile);color:#fff;font:inherit;font-size:var(--fs-m);font-weight:600;cursor:pointer;transition:background .2s}
 .hm .hm-chip.on{background:var(--acc)}

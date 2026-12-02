@@ -485,6 +485,24 @@ hmSaveArea = function (id, ch) {
   });
 };
 
+/* The row that says what the lights do when a sync stops: the choice in words and a dark square with its picture, as the app draws it. */
+function hpEndRow(x, id) {
+  var row = hmRow({
+    title: _T("hm_when_sync_stops"),
+    val: function () {
+      var end = hmAreaEnd(x);
+      return end.end_state === "scene" ? end.name || _T("end_row_scene") : _T("end_row_" + end.end_state);
+    },
+    /* the picture follows the choice, as the words do */
+    endicon: function () {
+      return { pause: "minus", off: "rec", scene: "scene" }[hmAreaEnd(x).end_state] || "undo";
+    },
+    tap: "hue-end:" + id,
+  });
+  row.querySelector(".hm-edisc").classList.add("box");
+  return row;
+}
+
 /* The edit page of an area, as the app draws it: its icon and name, its lights (each can be taken out, a blue plus adds one), then placement, brightness balance, what happens when the sync stops, performance and Delete. */
 function hpAreaPage(b, id) {
   hmBox(b);
@@ -502,7 +520,8 @@ function hpAreaPage(b, id) {
           refresh();
         });
       });
-    head.querySelector(".ic").innerHTML = svg("headphones");
+    var icon = x.type === "screen" ? "tv" : "headphones";
+    head.querySelector(".ic").innerHTML = svg(icon);
     head.appendChild(pen);
     box.appendChild(head);
     var label = mk("div", "lbrow"),
@@ -570,13 +589,7 @@ function hpAreaPage(b, id) {
           },
           tap: "app-balance:" + id,
         }),
-        hmRow({
-          title: _T("hm_when_sync_stops"),
-          val: function () {
-            return _T("end_" + hmAreaEnd(x).end_state);
-          },
-          tap: "hue-end:" + id,
-        }),
+        hpEndRow(x, id),
         hmRow({
           title: _T("hm_performance"),
           val: function () {

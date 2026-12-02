@@ -30,8 +30,9 @@ test("every text of the menu is defined", () => {
     hm_fn_: ["decorative", "functional", "mixed"],
     fn_: ["decorative", "functional", "mixed"],
     hm_pw_: ["safety", "last_on_state", "powerfail", "custom"],
-    hm_end_: ["last_state", "off", "pause", "scene"],
-    end_: ["last_state", "off", "pause", "scene"],
+    end_: ["last_state", "off", "pause"],
+    end_row_: ["last_state", "off", "pause", "scene"],
+    end_n_: ["bright", "dimmed", "nightlight", "relax", "read", "concentrate", "energize"],
     hm_: ["horizontal", "vertical", "forward", "reversed"],
     hp_: ["sunrise", "sunset", "no_effect"],
     hm_kind_: ["brighten", "dim", "off", "nothing", "scene", "cycle", "time"],
@@ -115,7 +116,7 @@ test("a device of the menu asks when it is left with changes that are not saved,
     assert.match(menu, new RegExp(`function ${page}\\(b, id\\) \\{\\s*hmBox\\(b\\);\\s*hmGuard\\(hmdKey\\("[a-z]+", id\\)\\);`), `${page} is not a guarded device`);
   assert.match(menu, /function hpSwitchPage\(b, id\) \{\s*hmBox\(b\);\s*hmGuard\(hmdKey\("acc", id\)\);/);
   assert.match(menu, /function hpAreaPage\(b, id\) \{\s*hmBox\(b\);\s*hmGuard\(hpAreaKey\(id\)\);/);
-  for (const page of ["hpPressPage", "hpPressScenePage", "hpCyclePage", "hmTimePage", "hmCycleSlot", "hmTimeSlot", "hmEnd", "hmEndScene", "hmPerf"])
+  for (const page of ["hpPressPage", "hpPressScenePage", "hpCyclePage", "hmTimePage", "hmCycleSlot", "hmTimeSlot", "hmEnd", "hmPerf"])
     assert.match(menu, new RegExp(`function ${page}\\(b, id\\) \\{\\s*hmBox\\(b\\);\\s*hmGuard\\([^;]*, true\\);`), `${page} is not an inner page of a device`);
   assert.match(menu, /var cfg = HM_PICKS\[kind\],\s*key = hmdKey\("light", id\);\s*hmGuard\(key, true\);/);
 });

@@ -120,9 +120,11 @@ function hmRow(o) {
   if (o.disc) r.querySelector(".hm-disc").style.background = o.disc;
   if (o.ldisc) r.querySelector(".hm-ldisc").style.background = o.ldisc;
   /* a round dark picture at the end of the row (what a choice does), as the app draws them */
+  var edisc = null;
   if (o.endicon) {
-    var edisc = mk("span", "hm-edisc");
-    edisc.innerHTML = svg(o.endicon);
+    edisc = mk("span", "hm-edisc");
+    var icon = typeof o.endicon === "function" ? o.endicon() : o.endicon;
+    edisc.innerHTML = svg(icon);
     r.appendChild(edisc);
   }
   if (o.tap || o.toggle) {
@@ -146,6 +148,10 @@ function hmRow(o) {
     var s = typeof o.sub === "function" ? o.sub() : o.sub;
     sb.textContent = s || "";
     sb.style.display = s ? "" : "none";
+    if (edisc && typeof o.endicon === "function") {
+      var icon = o.endicon();
+      edisc.innerHTML = svg(icon);
+    }
     var v = typeof o.val === "function" ? o.val() : o.val;
     vl.textContent = v === undefined || v === null ? "" : v;
     if (o.toggle) {
@@ -864,70 +870,131 @@ function hmRoutines(b) {
 
 /* ---- entertainment areas ---- */
 
-var HM_END = ["last_state", "off", "pause", "scene"];
+/* What the lights do when a sync stops, as the app draws it: what the lights keep or do, then the app's own scenes (Defaults, Light recipes) as round tiles. A scene tile stands for the scene of that name in the area's rooms; with none, its tile is dimmed. */
+var HM_END_KEEP = [
+  ["pause", "end_pause", "minus", "#0c0d11"],
+  ["off", "end_off", "rec", "#0c0d11"],
+  ["last_state", "end_last_state", "undo", "#0c0d11"],
+];
 
-/* What happens when a sync stops: the area's own setting is staged, and sent when the area is saved. */
+var HM_END_SCENES = [
+  ["hm_end_defaults", [["bright", "end_n_bright", "bright", "linear-gradient(#fff3dd,#fdd57b)"], ["dimmed", "end_n_dimmed", "bright", "linear-gradient(#bf9037,#754b23)"], ["nightlight", "end_n_nightlight", "moon", "linear-gradient(#cd4617,#8a3a23)"]]],
+  [
+    "hm_end_recipes",
+    [
+      ["relax", "end_n_relax", "moon", "linear-gradient(#f6b444,#ffd96a)"],
+      ["read", "end_n_read", "note", "linear-gradient(#f8efaa,#f8d67f)"],
+      ["concentrate", "end_n_concentrate", "target", "linear-gradient(#cff4fa,#94d7dd)"],
+      ["energize", "end_n_energize", "bright", "linear-gradient(#7abcca,#96dce4)"],
+    ],
+  ],
+];
+
+/* The scene of the area's rooms that has an app scene's name: the one with most of the area's lights. */
+function hmEndSceneOf(x, scenes, name) {
+  var mine = hpAreaLights(x).map(function (l) {
+      return l.light;
+    }),
+    best = null,
+    score = -1;
+  scenes.forEach(function (s) {
+    if (!s.group_id || String(s.name || "").toLowerCase() !== name) return;
+    var n = (s.lights || []).filter(function (l) {
+      return mine.indexOf(l) >= 0;
+    }).length;
+    if (n > score) {
+      best = s;
+      score = n;
+    }
+  });
+  return best;
+}
+
+function hmEndTile(label, icon, fill, tap) {
+  var t = mk("button", "hm-etile" + (tap ? "" : " none"), "<span class='hm-etdisc'></span><b></b>");
+  t.type = "button";
+  t.querySelector(".hm-etdisc").style.background = fill;
+  t.querySelector(".hm-etdisc").innerHTML = svg(icon);
+  t.querySelector("b").textContent = label;
+  if (tap) t.addEventListener("click", tap);
+  else t.disabled = true;
+  return t;
+}
+
 function hmEnd(b, id) {
   hmBox(b);
   hmGuard(hmdKey("area", id), true);
-  hmLoad(b, ["entertainment_areas", "scenes"], function (box) {
+  hmLoad(b, ["entertainment_areas", "scenes"], function (box, r) {
     var x = hmEntArea(id);
     if (!x) {
       box.appendChild(hmCallout(_T("nothing_found")));
       return;
     }
-    box.appendChild(
-      hmGroup(
-        HM_END.map(function (v) {
-          return hmRow({
-            title: _T("end_" + v),
-            sub: _T("hm_end_" + v),
-            check: function () {
-              return hmAreaEnd(x).end_state === v;
-            },
-            tap: function () {
-              if (v === "scene") {
-                showPopup("hue-escene:" + id, true);
-                return;
-              }
-              hmdStage(hmdKey("area", id), "end", { end_state: v }, { end_state: x.end_state || "last_state" });
-              popBack();
-            },
-          });
-        })
-      )
-    );
-  });
-}
-
-function hmEndScene(b, id) {
-  hmBox(b);
-  hmGuard(hmdKey("area", id), true);
-  hmLoad(b, ["entertainment_areas", "scenes"], function (box, r) {
-    var x = hmEntArea(id),
-      scenes = (r.scenes || []).filter(function (s) {
-        return s.group_id;
+    var scenes = r.scenes || [],
+      chosen = [],
+      ask = mk("p", "hm-eask");
+    ask.appendChild(document.createTextNode(_T("hm_end_ask_1")));
+    ask.appendChild(mk("b", "")).textContent = _T("hm_end_ask_2");
+    ask.appendChild(document.createTextNode(_T("hm_end_ask_3")));
+    box.appendChild(ask);
+    /* the tile that stands for what the area does now is the white one */
+    function paint() {
+      chosen.forEach(function (c) {
+        c.tile.classList.toggle("on", c.is(hmAreaEnd(x)));
       });
-    if (!x) {
-      box.appendChild(hmCallout(_T("nothing_found")));
-      return;
     }
-    if (!scenes.length) box.appendChild(hmCallout(_T("nothing_found")));
-    box.appendChild(
-      hmGroup(
-        scenes.map(function (s) {
-          return hmRow({
-            icon: "scene",
-            title: s.name,
-            tap: function () {
-              hmdStage(hmdKey("area", id), "end", { end_state: "scene", scene: s.id }, { end_state: x.end_state || "last_state" });
-              popBack();
-              popBack();
-            },
-          });
-        })
-      )
-    );
+    function add(grid, label, icon, fill, is, value) {
+      var tile = hmEndTile(
+        label,
+        icon,
+        fill,
+        value &&
+          function () {
+            hmdStage(hmdKey("area", id), "end", value, { end_state: x.end_state || "last_state" });
+            paint();
+          }
+      );
+      chosen.push({ tile: tile, is: is });
+      grid.appendChild(tile);
+    }
+    function section(title) {
+      box.appendChild(mk("div", "hm-esec")).textContent = _T(title);
+      var grid = mk("div", "hm-egrid");
+      box.appendChild(grid);
+      return grid;
+    }
+    function addScenes(grid, list) {
+      list.forEach(function (k) {
+        var s = hmEndSceneOf(x, scenes, k[0]);
+        add(
+          grid,
+          _T(k[1]),
+          k[2],
+          k[3],
+          function (now) {
+            return !!s && now.end_state === "scene" && now.scene === s.id;
+          },
+          s && { end_state: "scene", scene: s.id, name: _T(k[1]) }
+        );
+      });
+    }
+    /* the app puts the three ways of ending and the three Defaults scenes under one heading */
+    var defaults = section("hm_end_defaults");
+    HM_END_KEEP.forEach(function (k) {
+      add(
+        defaults,
+        _T(k[1]),
+        k[2],
+        k[3],
+        function (now) {
+          return now.end_state === k[0];
+        },
+        { end_state: k[0] }
+      );
+    });
+    addScenes(defaults, HM_END_SCENES[0][1]);
+    addScenes(section("hm_end_recipes"), HM_END_SCENES[1][1]);
+    paint();
   });
 }
 
@@ -1451,7 +1518,6 @@ HP_PAGES["hue-apps"] = ["hm_applications", "lock", hmApps];
 HP_PAGES["hue-routines"] = ["routines_and_automations", "clock", hmRoutines];
 HP_PAGES["hue-end"] = ["hm_when_sync_stops", "target", hmEnd];
 HP_PAGES["hue-perf"] = ["hm_performance", "target", hmPerf];
-HP_PAGES["hue-escene"] = ["hp_scene", "scene", hmEndScene];
 HP_PAGES["hue-motion"] = ["hm_motionaware_areas", "motion", hmMotion];
 
 /* ---- a light's name and type, its device info (the Hue app's Light settings), and the lights a button acts on ---- */
