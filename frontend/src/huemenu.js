@@ -559,6 +559,7 @@ function hmLight(b, id) {
     b.appendChild(hmGroup(general));
   }
   if (a().hue_function || a().hue_gradient_order) b.appendChild(hmExperimental("experimental_not_yet_tried_on_a_real_bridge"));
+  if (!HC.hueApp) b.appendChild(hmCallout(_T("hm_edit_many_hint")));
   /* Support: the device's details are a page of their own, as in the Hue app. */
   b.appendChild(hmLabel(_T("app_support")));
   b.appendChild(hmGroup([hmRow({ icon: "info", title: _T("hm_device_info"), tap: "app-devinfo:" + id })]));

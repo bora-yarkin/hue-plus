@@ -50,3 +50,20 @@ test("a light's tile on the room page becomes a brightness slider on press and h
   assert.match(home, /callLive\("hp-hold-" \+ lid, "light", "turn_on"/);
   assert.match(home, /call\("light", "turn_off", \{ entity_id: lid \}\)/);
 });
+
+test("a room or zone can be hidden from its menu, Home folds the hidden ones under Hidden, and the choice is kept on the device", () => {
+  assert.match(home, /deviceSet\("hp_hidden_groups"/);
+  assert.match(home, /return A\(id\)\.hue_type === t\[0\] && !hpIsHidden\(id\);/);
+  assert.match(home, /hpSetHidden\(id, !hpIsHidden\(id\)\);/);
+  assert.match(strings, /"app_hide_room": "Hide room"/);
+});
+
+test("the pages close a popup with closeSheet, the only close the panel gives them", () => {
+  for (const file of ["huesettings.js", "huemenu.js", "huecontact.js"]) assert.doesNotMatch(readFileSync(new URL(file, src), "utf8"), /\bclosePopup\(\)/, `${file} calls closePopup`);
+  assert.doesNotMatch(home, /\bclosePopup\(\)/);
+});
+
+test("the headings use the bundled Montserrat Bold, whose licence ships beside it", () => {
+  assert.match(panelCss, /@font-face\{font-family:"HueDisplay"[^}]*Montserrat-Bold\.woff2/);
+  assert.match(panelCss, /\.hm \.hm-tt b[^{]*\{font-family:"HueDisplay"/);
+});

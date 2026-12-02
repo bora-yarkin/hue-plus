@@ -223,11 +223,30 @@ function hpRoomCard(id) {
   return card;
 }
 
+/* Rooms and zones the person hides are kept on this device, as the app keeps them in the app: Home lists them under Hidden, folded. */
+function hpHiddenList() {
+  var v = deviceGet("hp_hidden_groups", []);
+  return Array.isArray(v) ? v : [];
+}
+
+function hpIsHidden(id) {
+  return hpHiddenList().indexOf(A(id).hue_type + "|" + A(id).friendly_name) >= 0;
+}
+
+function hpSetHidden(id, hide) {
+  var key = A(id).hue_type + "|" + A(id).friendly_name,
+    list = hpHiddenList().filter(function (k) {
+      return k !== key;
+    });
+  if (hide) list.push(key);
+  deviceSet("hp_hidden_groups", list.slice(0, 200));
+}
+
 function hpHomeTab(box) {
   hpLoadArchetypes();
   var groups = hpGroups();
   HPAPP.sigOf = function () {
-    return hpGroups().join("|");
+    return hpGroups().join("|") + "#" + hpHiddenList().join("|");
   };
   var rooms = groups.filter(function (id) {
     return A(id).hue_type === "room";
@@ -256,7 +275,7 @@ function hpHomeTab(box) {
     ["zone", "hn_zones"],
   ].forEach(function (t) {
     var list = groups.filter(function (id) {
-      return A(id).hue_type === t[0];
+      return A(id).hue_type === t[0] && !hpIsHidden(id);
     });
     if (!list.length) return;
     box.appendChild(mk("div", "lb")).textContent = _T(t[1]);
@@ -266,6 +285,25 @@ function hpHomeTab(box) {
     });
     box.appendChild(grid);
   });
+  /* the hidden ones, folded under their own heading with a round button that opens them */
+  var hidden = groups.filter(hpIsHidden);
+  if (!hidden.length) return;
+  var bar = mk("div", "hhead", "<span class='lb'></span>"),
+    fold = hpRound("chev", _T("app_fold"), function () {
+      HPAPP.hiddenOpen = !HPAPP.hiddenOpen;
+      bar.classList.toggle("open", !!HPAPP.hiddenOpen);
+      shown.style.display = HPAPP.hiddenOpen ? "" : "none";
+    }),
+    shown = mk("div", "rooms");
+  bar.querySelector(".lb").textContent = _T("app_hidden");
+  bar.appendChild(fold);
+  hidden.forEach(function (id) {
+    shown.appendChild(hpRoomCard(id));
+  });
+  bar.classList.toggle("open", !!HPAPP.hiddenOpen);
+  shown.style.display = HPAPP.hiddenOpen ? "" : "none";
+  box.appendChild(bar);
+  box.appendChild(shown);
 }
 
 /* ---- a room's page ---- */
@@ -616,6 +654,15 @@ function hpRoomPage(body, id) {
               /* The app's edit mode of the room: its tiles are chosen, then moved, edited or deleted. */
               HPAPP.editRoom = id;
               showPopup("app-room:" + id, false);
+            },
+          },
+          {
+            label: _T(hpIsHidden(id) ? (zone ? "app_show_zone" : "app_show_room") : zone ? "app_hide_zone" : "app_hide_room"),
+            fn: function () {
+              hpSetHidden(id, !hpIsHidden(id));
+              HPAPP.lastSig = null;
+              closeSheet();
+              hpShowTab("home");
             },
           },
           {

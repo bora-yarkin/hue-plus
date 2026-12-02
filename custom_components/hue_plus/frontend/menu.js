@@ -267,7 +267,7 @@ var PLUGIN_STRINGS = {
   "entertainment_areas": "Entertainment areas",
   "experimental_not_yet_tried_on_a_real_bridge": "Experimental: not yet tried on a real bridge",
   "experimental_only_the_last_state_has_been_seen_on_a_real_bridge": "Experimental: only “last state” has been seen on a real bridge",
-  "fn_decorative": "Decoration",
+  "fn_decorative": "For decoration",
   "fn_functional": "Everyday light",
   "fn_mixed": "Both",
   "hdmi_input": "HDMI input",
@@ -953,6 +953,12 @@ var PLUGIN_STRINGS = {
   "app_add_devices": "Add devices",
   "app_add_automation": "Add automation",
   "app_add_motionaware": "Add MotionAware area",
+  "app_hidden": "Hidden",
+  "hm_edit_many_hint": "You can edit multiple lights at once by selecting them all in the Room/Zone while in edit mode.",
+  "app_hide_room": "Hide room",
+  "app_show_room": "Show room",
+  "app_hide_zone": "Hide zone",
+  "app_show_zone": "Show zone",
   "app_tap_to_add": "Tap the item you want to add to ",
   "app_music": "Music",
   "app_tv_and_games": "TV and games",
@@ -979,6 +985,7 @@ HUE_PLUS_CSS += "\nsvg.fl{fill:currentColor!important;stroke:none!important}\n";
 HUE_PLUS_CSS += "\n.hm-row.discic.goldic .hm-i{background:#f6d98a;color:#fff}\n.hm-row.discic.goldic:last-child .hm-i svg{opacity:0}\n";
 HUE_PLUS_CSS += "\n.hw-cards{display:flex;flex-direction:column;gap:12px;padding:6px 16px 24px}\n.hw-card{position:relative;min-height:158px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;cursor:pointer;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}\n.hw-card::before{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.7) 100%)}\n.hw-card b{position:relative;font-size:19px;font-weight:600}\n.hw-card i{position:relative;font-style:normal;font-size:13.5px;color:rgba(255,255,255,.82);margin-top:3px}\n";
 HUE_PLUS_CSS += "\n.hm-egrid2{grid-template-columns:repeat(auto-fill,102px)}\n.hm-egrid2 .hm-etile{height:120px}\n";
+HUE_PLUS_CSS += "\n.hm .hm-bigi{width:40px;height:40px;border-radius:0;background:none}\n.hm .hm-bigi svg{width:38px;height:38px}\n.hm .hm-row.good .hm-ck{background:#7cc245;color:#fff;border-radius:50%;width:26px;height:26px;padding:5px;opacity:1}\n";
 
 /* The pieces of the panel's pages, drawn in Home Control's own theme (its raised surfaces, thin lines, rounded rows and accent). They apply inside Home Control's popup only (`.sheet`): the panel draws the same pages in the Hue
  app's way with its own style sheet. */
@@ -2223,6 +2230,7 @@ function hmLight(b, id) {
     b.appendChild(hmGroup(general));
   }
   if (a().hue_function || a().hue_gradient_order) b.appendChild(hmExperimental("experimental_not_yet_tried_on_a_real_bridge"));
+  if (!HC.hueApp) b.appendChild(hmCallout(_T("hm_edit_many_hint")));
   /* Support: the device's details are a page of their own, as in the Hue app. */
   b.appendChild(hmLabel(_T("app_support")));
   b.appendChild(hmGroup([hmRow({ icon: "info", title: _T("hm_device_info"), tap: "app-devinfo:" + id })]));
@@ -4341,6 +4349,16 @@ function hpUpdateTime(E) {
   return box;
 }
 
+/* The picture of a device in the update list: the bridge's, or the type of the light of that name. */
+function hpUpdateIcon(id) {
+  var name = hpName(id).replace(/ (bridge )?firmware$/i, "");
+  if (/bridge/i.test(hpName(id))) return "s_bridge";
+  var light = hueplus.lights(H()).filter(function (l) {
+    return hpName(l) === name;
+  })[0];
+  return light ? hpHueLightIcon(A(light).hue_light_id) : "i_bulb";
+}
+
 function hpUpdatesPage(b) {
   hmBox(b);
   var E = hpBridgeEnts(),
@@ -4383,6 +4401,7 @@ function hpUpdatesPage(b) {
     hmGroup(
       list.map(function (id) {
         return hmRow({
+          icon: hpUpdateIcon(id),
           title: hpName(id).replace(/ (bridge )?firmware$/i, ""),
           sub: function () {
             return A(id).installed_version || "";
@@ -4755,7 +4774,7 @@ function hpAreaPage(b, id) {
             hmdDiscard(hpAreaKey(id));
             call("hue_plus", "delete_entertainment_area", { area: id, confirm: true });
             HM_READY = false;
-            closePopup();
+            closeSheet();
             hmEnsure();
           });
         }),

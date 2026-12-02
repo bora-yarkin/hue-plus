@@ -20,8 +20,8 @@ function light(id, name, extra = {}, value = "on") {
 
 export function makeHass(query) {
   const states = Object.fromEntries([
-    light("desk_lamp", "Desk Lamp"),
-    light("shelf_strip", "Shelf Strip"),
+    light("desk_lamp", "Desk Lamp", { hue_function: "decorative" }),
+    light("shelf_strip", "Shelf Strip", { hue_function: "decorative", hue_gradient_orientation: "horizontal", hue_gradient_orientation_configurable: true }),
     light("floor_lamp", "Floor Lamp"),
     light("bed_light", "Bed Light", {}, "off"),
     light("ceiling_light", "Ceiling Light", {}, "off"),
@@ -55,6 +55,10 @@ export function makeHass(query) {
     state("sensor.bridge_home_and_away", "configured", { friendly_name: "Home and Away" }),
     state("sensor.bridge_firmware", "1976154040", { friendly_name: "Firmware" }),
     state("update.bridge_firmware", "off", { friendly_name: "Bridge firmware", installed_version: "1976154040", latest_version: "1976154040" }),
+    state("time.bridge_automatic_update_time", "16:00:00", { friendly_name: "Automatic update time" }),
+    state("update.bed_light_firmware", "off", { friendly_name: "Bed Light firmware", installed_version: "1.163.5", latest_version: "1.163.5" }),
+    state("update.ceiling_light_firmware", "off", { friendly_name: "Ceiling Light firmware", installed_version: "1.164.2", latest_version: "1.164.2" }),
+    state("update.desk_lamp_firmware", "off", { friendly_name: "Desk Lamp firmware", installed_version: "1.163.1", latest_version: "1.163.1" }),
     state("switch.living_room_box_sync", "on", { friendly_name: "Living room box" }),
     state("select.living_room_box_mode", "video", { friendly_name: "Mode", options: ["video", "game", "music", "passthrough", "powersave"] }),
     state("select.living_room_box_hdmi_input", "Console", { friendly_name: "HDMI input", options: ["Console", "TV box", "input3", "input4"] }),
@@ -94,6 +98,10 @@ export function makeHass(query) {
     reg("sensor.bridge_home_and_away", "hue_plus", `${BRIDGE}_home_and_away`, "dev-bridge", { entity_category: "diagnostic" }),
     reg("sensor.bridge_firmware", "hue_plus", `${BRIDGE}_firmware`, "dev-bridge", { entity_category: "diagnostic" }),
     reg("update.bridge_firmware", "hue_plus", `${BRIDGE}_bridge_update`, "dev-bridge"),
+    reg("time.bridge_automatic_update_time", "hue_plus", `${BRIDGE}_auto_update_time`, "dev-bridge"),
+    reg("update.bed_light_firmware", "hue_plus", `${BRIDGE}_firmware_hl-bed_light`, "dev-bed_light"),
+    reg("update.ceiling_light_firmware", "hue_plus", `${BRIDGE}_firmware_hl-ceiling_light`, "dev-ceiling_light"),
+    reg("update.desk_lamp_firmware", "hue_plus", `${BRIDGE}_firmware_hl-desk_lamp`, "dev-desk_lamp"),
     reg("switch.living_room_box_sync", "hue_plus", `${BOX}_syncbox_sync`, "dev-box"),
     reg("select.living_room_box_mode", "hue_plus", `${BOX}_syncbox_mode`, "dev-box"),
     reg("select.living_room_box_hdmi_input", "hue_plus", `${BOX}_syncbox_source`, "dev-box"),

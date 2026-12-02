@@ -204,6 +204,16 @@ function hpUpdateTime(E) {
   return box;
 }
 
+/* The picture of a device in the update list: the bridge's, or the type of the light of that name. */
+function hpUpdateIcon(id) {
+  var name = hpName(id).replace(/ (bridge )?firmware$/i, "");
+  if (/bridge/i.test(hpName(id))) return "s_bridge";
+  var light = hueplus.lights(H()).filter(function (l) {
+    return hpName(l) === name;
+  })[0];
+  return light ? hpHueLightIcon(A(light).hue_light_id) : "i_bulb";
+}
+
 function hpUpdatesPage(b) {
   hmBox(b);
   var E = hpBridgeEnts(),
@@ -246,6 +256,7 @@ function hpUpdatesPage(b) {
     hmGroup(
       list.map(function (id) {
         return hmRow({
+          icon: hpUpdateIcon(id),
           title: hpName(id).replace(/ (bridge )?firmware$/i, ""),
           sub: function () {
             return A(id).installed_version || "";
@@ -618,7 +629,7 @@ function hpAreaPage(b, id) {
             hmdDiscard(hpAreaKey(id));
             call("hue_plus", "delete_entertainment_area", { area: id, confirm: true });
             HM_READY = false;
-            closePopup();
+            closeSheet();
             hmEnsure();
           });
         }),

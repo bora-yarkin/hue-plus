@@ -29,3 +29,10 @@ Ask the owner for these (open the screen in the Hue app and take a screenshot):
 - Scene editor pages (a scene's lights, fade in, brightness), the scene menu items.
 - The Hue Sync box, the Applications (authorised apps) page, Matter details, the unsaved changes and delete confirmations, the Explore tab (Hue Plus has none).
 - The empty states (no rooms, no scenes in a zone, no automations) and the home-wide master menu.
+
+## Closed on Dec 2 (second pass)
+
+- Headings: Montserrat Bold, chosen from a comparison of eight free faces.
+- Hidden rooms and zones: done in the panel.
+- The harness now has the update time, the firmware list, and a light's function and orientation, so those pages are compared with data.
+- Still Signify's artwork and not copied: room illustrations, scene photos, brand logos (monogram discs stand in).

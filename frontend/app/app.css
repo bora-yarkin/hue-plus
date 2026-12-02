@@ -737,3 +737,13 @@ body{width:100%;height:100%}
 .hm-egrid2 .hm-etile{height:120px}
 
 .hm .hm-tt b,.pg.wizpg .hm .hm-tt b,.pg.wizpg .hm-tt b,.hm-bigi+b{font-family:"HueDisplay","Avenir Next","Century Gothic",Futura,"Segoe UI",system-ui,sans-serif}
+
+/* Home: the hidden rooms are folded under their heading, which has a round button at its end */
+.hhead{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
+.hhead .lb{margin:0}
+.hhead .rbt svg{transition:transform .2s}
+.hhead.open .rbt svg{transform:rotate(180deg)}
+
+.hm .hm-bigi{width:40px;height:40px;border-radius:0;background:none}
+.hm .hm-bigi svg{width:38px;height:38px}
+.hm .hm-row.good .hm-ck{background:#7cc245;color:#fff;border-radius:50%;width:26px;height:26px;padding:5px;opacity:1}
