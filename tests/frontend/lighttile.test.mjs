@@ -18,3 +18,8 @@ test("only the scene lights editor keeps a light's brightness when an effect is 
   assert.match(panel, /S\.keepBri = !!o\.keepBri;/);
   assert.match(panel, /keep = name !== "off" && S\.keepBri && !st\.bri/);
 });
+
+test("a tile a sync plays on is drawn as the sync tile, and the colours of a scene or effect move across the others", () => {
+  assert.match(panel, /t\.el\.classList\.toggle\("syncglow", sync\)/);
+  assert.match(panel, /lpLiveGradient\(t\.fxl, live\)/);
+});

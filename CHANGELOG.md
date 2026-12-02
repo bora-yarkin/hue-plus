@@ -4,11 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
-## [0.27.1] - 2026-12-02
+## [0.28.0] - 2026-12-02
 
-### Fixed
+### Added
 
-- The brightness slider that opens when you hold a tile has the tile's own corner shape, so the tile's colour no longer shows at its corners.
+- A light's tile in the light panel shows what the light is doing, as in the Hue app: the colours of a scene or effect move across it, and a tile a sync plays on is grey with a glow that grows out of its icon.
+
+### Changed
+
+- The tiles are the size and look of Home Control's, which were matched to the Hue app's light panel (they replace the room page's smaller gold tiles), with the lighter panel under the switch.
 
 ## [0.27.0] - 2026-12-02
 
