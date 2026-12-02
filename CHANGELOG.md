@@ -19,6 +19,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ### Changed
 
+- The icons of light types, rooms, Settings and sensors are solid shapes like the Hue app's, and each light shows the icon of its type (Hue Play bar, pendant, Iris, flexible lamp, floor lamp, tube, strip, bulb). Colours of tiles, cards and the page bar are measured on the app's screens; a page's bar casts a shadow and its first block starts below a dark gap.
+- *Add* on a room is the app's page (a heading and four large tiles); *New automation* shows the kinds as large cards; a contact sensor's pages use the right-hand check mark and plain hint texts, and its behavior choice is tiles; *Light placement* and the area page show the lights' own icons in a lighter band.
 - A lit light tile and a lit room card are shaded from top to bottom as the Hue app's are (measured on its screenshots), the colour of a white is the Hue app's, and the text and icons on a lit light tile are white.
 - *When sync stops* on an entertainment area is drawn as the Hue app draws it: the question, then tiles (Pause on last light, Off, Last on state; the app's Bright, Dimmed and Nightlight scenes; the Light recipes Relax, Read, Concentrate and Energize), the chosen one white. A scene tile stands for the scene of that name in the area's rooms and is dimmed when there is none. The area's page shows the choice in words with its picture in a dark square, an area made for a screen has the TV icon, and *Delete* is a dark red button.
 

@@ -9,14 +9,14 @@ The reference is `hue/app-screens/` (the owner's screenshots of the Hue app; `IN
 | Lights popup (wheel, tray, white page) | `04/01..05` | compared (colour wheel, 2700 K tile, tile shading) |
 | Effects, effect settings | `04/06..08` | drawn from the screenshot, not measured |
 | Scenes popup, new scene, scene edit, gallery | `05/01..09` | drawn from the screenshot, not measured |
-| Switch settings, button controls, press options, scene cycle | `06/01..12` | drawn from the screenshot, not measured |
-| Contact sensor: settings, closed, after set time, duration, opened, behavior | `09/01..06` | drawn from the screenshot, not measured |
-| Automations tab, new automation kinds, wizards for wake up, go to sleep, mimic presence, timer, schedule | `07/01..19` | tab compared (list, switch knob); wizards not measured |
+| Switch settings | `06/01` | compared (layout matches); button controls, press options and scene cycle not measured |
+| Contact sensor: settings, closed, after set time, duration, opened, behavior | `09/01..06` | compared: right-hand check marks, plain hint texts with the bold phrase, tiles for the behavior choice; the Show preview row and the zone icon on the behavior row are not drawn |
+| Automations tab, new automation kinds, wizards for wake up, go to sleep, mimic presence, timer, schedule | `07/01..19` | tab, kind cards (colour cards instead of the app's pictures) and the first wizard page compared; the other wizard pages not reached |
 | Sync (Spotify) and its pickers | `08/01..06` | drawn from the screenshot, not measured |
 | Entertainment area edit page, When sync stops | `08/07`, `08/08`, `01/12..16` | compared (tiles, row, delete) |
-| Settings, devices, bridges, smart home, software update | `01/01..11` | not measured |
-| MotionAware wizard and area | `02/01..14` | not measured |
-| Light settings, power on, name and type, device info, group popup, room edit mode | `03/05..15` | not measured |
+| Settings, devices, bridges, smart home, software update, entertainment area list | `01/01..12` | compared side by side (Dec 2): solid icons, the bar's shadow and gap, plain Settings page; missing on purpose: account, homes, members, security rows, the Explore tab; software update's time wheel and device list need data the harness lacks |
+| MotionAware wizard and area | `02/01..14` | wizard pages compared only as far as the harness reaches them (they need the wizard's state); illustrations are Signify's artwork and are not copied |
+| Light settings, power on, name and type, device info, add menu | `03/06,11..15` | compared: add menu, power on discs, device info; light settings lacks the Function and Orientation rows in the harness; the icon picker shows one icon per group, not one per type |
 
 ## Screens Hue Plus has that no screenshot shows
 
