@@ -14,7 +14,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 -apple-s
 hue-plus-panel{display:block;height:100vh}
 button{font:inherit;color:inherit}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-svg.fl{fill:currentColor;stroke:none}
+svg.fl{fill:currentColor!important;stroke:none!important}
 .ic{display:flex;align-items:center;justify-content:center;flex:none}
 .ic svg{width:24px;height:24px}
 
@@ -704,3 +704,6 @@ body{width:100%;height:100%}
 .hold-bar i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(rgb(216 209 189),rgb(107 102 84)) bottom/100% 158px no-repeat}
 .hold-pill{position:fixed;transform:translateX(-50%);z-index:3;padding:3px 8px;border-radius:999px;background:rgb(58 61 59/.92);color:rgb(214 216 214);font:600 10px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.14em;opacity:0;pointer-events:none;transition:opacity .2s}
 .ltile.holding>.hold-bar,.ltile.holding>.hold-pill{opacity:1}
+
+/* Settings has no warm top (the Hue app's Settings is the plain page) */
+#hp[data-tab=settings]{background:var(--bg)}

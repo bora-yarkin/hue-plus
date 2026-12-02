@@ -33,16 +33,16 @@ function hpSettingsTab(box) {
     list.appendChild(hmLabel(_T("hm_in_this_home")));
     list.appendChild(
       hmGroup([
-        hmRow({ icon: "lights", title: _T("hm_devices"), tap: "hue-devices" }),
-        hmRow({ icon: "plug", title: _T("hm_bridges"), tap: "app-bridges" }),
-        hmRow({ icon: "motion", title: _T("hm_motionaware_areas"), tap: "hue-motion" }),
-        hmRow({ icon: "target", title: _T("entertainment_areas"), tap: "hue-ent" }),
-        hmRow({ icon: "scene", title: _T("hm_smart_home"), tap: "hue-matter" }),
-        hmRow({ icon: "restart", title: _T("hm_software_update"), tap: "hue-updates" }),
+        hmRow({ icon: "s_devices", title: _T("hm_devices"), tap: "hue-devices" }),
+        hmRow({ icon: "s_bridge", title: _T("hm_bridges"), tap: "app-bridges" }),
+        hmRow({ icon: "s_motion", title: _T("hm_motionaware_areas"), tap: "hue-motion" }),
+        hmRow({ icon: "s_sync", title: _T("entertainment_areas"), tap: "hue-ent" }),
+        hmRow({ icon: "s_smart", title: _T("hm_smart_home"), tap: "hue-matter" }),
+        hmRow({ icon: "s_update", title: _T("hm_software_update"), tap: "hue-updates" }),
       ])
     );
     list.appendChild(hmLabel(_T("hm_advanced")));
-    list.appendChild(hmGroup([hmRow({ icon: "lock", title: _T("hm_applications"), tap: "hue-apps" })]));
+    list.appendChild(hmGroup([hmRow({ icon: "s_puzzle", title: _T("hm_applications"), tap: "hue-apps" })]));
   });
 }
 
