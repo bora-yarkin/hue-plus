@@ -4,7 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
-## [0.28.0] - 2026-12-02
+## [0.28.1] - 2026-12-02
+
+The changes of 0.28.0, whose release carried the wrong version in its manifest (0.27.1) and was withdrawn.
 
 ### Added
 
