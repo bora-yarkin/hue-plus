@@ -104,12 +104,12 @@ function hueStartMaker(scope) {
 }
 
 function hueAddScenePage(b) {
-  var grid = mk("div", "gridl g2"),
+  var grid = mk("div", "gridl g2 nosub"),
     items = [
-      ["edit", "hn_custom_scene", "hn_custom_scene_sub", "custom"],
-      ["check", "hn_save_current", "hn_save_current_sub", "current"],
-      ["clock", "hn_all_day", "hn_all_day_sub", "allday"],
-      ["cam", "hn_from_photo", "hn_from_photo_sub", "photo"],
+      ["i_pencil", "hn_custom_scene", "hn_custom_scene_sub", "custom"],
+      ["i_tick", "hn_save_current", "hn_save_current_sub", "current"],
+      ["i_clock", "hn_all_day", "hn_all_day_sub", "allday"],
+      ["i_cam", "hn_from_photo", "hn_from_photo_sub", "photo"],
     ];
   /* the title and the line under it, as the app has them, then the ways to make a scene as tiles */
   if (b.parentNode && b.parentNode.querySelector && b.parentNode.querySelector(".pbar")) {

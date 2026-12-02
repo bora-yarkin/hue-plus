@@ -54,6 +54,11 @@ var HP_EXTRA_ICONS = {
   i_off: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.8' d='M12 3.6a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8z'/><circle cx='12' cy='12' r='2.1'/>",
   i_minus: "<!--f--><rect x='4' y='9.6' width='16' height='4.8' rx='2.4'/>",
   i_sunrise: "<!--f--><path d='M5 17a7 7 0 0 1 14 0z'/><path style='fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round' d='M12 3v2.6M4.4 6.8l1.8 1.8M19.6 6.8l-1.8 1.8M2.5 13.2H5M19 13.2h2.5'/><rect x='3' y='18.6' width='18' height='2.3' rx='1.15'/>",
+  i_pencil: "<!--f--><path d='M3.5 20.5l1.1-5L15.2 4.9l4 4L8.6 19.4zM16.6 3.5l1.2-1.2a1.6 1.6 0 0 1 2.3 0l1.6 1.6a1.6 1.6 0 0 1 0 2.3l-1.2 1.2z'/>",
+  i_tick: "<!--f--><path d='M9.3 18.3 4.2 13.2 2.4 15l6.9 6.9L21.6 9.6 19.8 7.8z'/>",
+  i_cam: "<!--f--><path fill-rule='evenodd' d='M8.6 3.5 7.3 5.5H4.5A2.5 2.5 0 0 0 2 8v9.5A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5V8a2.5 2.5 0 0 0-2.5-2.5h-2.8l-1.3-2zM12 8.3a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6z'/>",
+  i_sunclock: "<!--f--><path d='M9.2 2h1.6v2.8H9.2zM2 10.2h2.8v1.6H2zM4.1 4.9 5.2 3.8l2 2-1.1 1.1zM15.3 3.8l1.1 1.1-2 2-1.1-1.1zM4.1 17.1l2-2 1.1 1.1-2 2z'/><path d='M10 6.5a4.2 4.2 0 0 0-1 8.3A6.6 6.6 0 0 1 14 7.4 4.2 4.2 0 0 0 10 6.5z'/><path fill-rule='evenodd' d='M16.5 10.5a5.6 5.6 0 1 0 0 11.2 5.6 5.6 0 0 0 0-11.2zM15.7 13h1.6v3.2l2 1.2-.8 1.3-2.8-1.7z'/>",
+  i_swap: "<!--f--><path d='M4 8.3h12.3V5.4l5 4.4-5 4.4v-2.9H4zM20 15.7H7.7v-2.9l-5 4.4 5 4.4v-2.9H20z'/>",
   i_clock: "<!--f--><path fill-rule='evenodd' d='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM10.9 6.4h2.2v5.1l3.3 2-1.1 1.8-4.4-2.6z'/>",
   i_moon: "<!--f--><path d='M20.6 14.6A9 9 0 1 1 9.4 3.4a7.2 7.2 0 0 0 11.2 11.2z'/>",
 };
