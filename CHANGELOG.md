@@ -4,6 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-02
+
+### Added
+
+- Press and hold a light's tile in the light panel to turn it into a brightness slider until you let go, as in the Hue app: the fill follows your finger with a little lag, the level shows in a pill above the tile, and the lights are set live and turned off at 0.
+- Choosing an effect in a scene's lights editor keeps each light's brightness instead of changing it.
+
 ## [0.26.3] - 2026-12-02
 
 ### Fixed

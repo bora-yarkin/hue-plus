@@ -952,6 +952,17 @@ body.pinhdr:not(.editing) .wrap::before{content:"";position:fixed;top:0;left:0;r
 .lp-tcol svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 50%}
 .lp-ts{font-size:11px;line-height:1.1;min-height:12px;margin-top:-2px;opacity:.78;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lp-tile{height:150px}
+/* Press and hold, from the Hue app's recording: the tile shrinks a little while pressed; held, it becomes a slider whose fill is a light gradient (fixed to the tile, shown from the bottom up to the level) over the tile's own colour darkened, with the percentage in a pill above the tile; on release the content fades back in. */
+.lp-tile{transition:box-shadow .2s,color .2s,transform .15s}
+.lp-tile.pressing{transform:scale(.95);box-shadow:0 0 0 5px rgba(6,8,10,.45)}
+.lp-tile>*:not(.lp-tfx):not(.lp-hb):not(.lp-hp){transition:opacity .15s}
+.lp-tile.holding>*:not(.lp-tfx):not(.lp-hb):not(.lp-hp){opacity:0}
+.lp-hb{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:rgb(0 0 0/.57);z-index:2;opacity:0;pointer-events:none;transition:opacity .2s;touch-action:none}
+.lp-hb i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(rgb(216 209 189),rgb(107 102 84)) bottom/100% 146px no-repeat}
+.lp-hp{position:fixed;transform:translateX(-50%);z-index:3;padding:3px 8px;border-radius:999px;background:rgb(58 61 59/.92);color:rgb(214 216 214);font:600 10px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-shadow:none;opacity:0;pointer-events:none;transition:opacity .2s}
+.lp-tile.holding>.lp-hb,.lp-tile.holding>.lp-hp{opacity:1}
+.lp-tile.holding{transform:none;transition:box-shadow .2s,color .2s}
+.lp-tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .ml-list,.ml-kids{display:flex;flex-direction:column;gap:8px}
 .ml-more{overflow:hidden;transition:height .24s cubic-bezier(.2,.9,.3,1)}
 .ml-kids{padding:8px 0 0 22px}
