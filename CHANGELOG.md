@@ -13,8 +13,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 - Questions the panel asks itself (leaving an area with changes that are not saved, confirming a delete) no longer fail: the panel could not open their sheet.
 - DONE on a page opened from another page of the popup goes back to that page, as the X does, instead of closing the whole popup.
 
+### Added
+
+- Press and hold a light's tile on the room page and it becomes a brightness slider until you let go, as in the Hue app (the wheel need not be open).
+
 ### Changed
 
+- A lit light tile and a lit room card are shaded from top to bottom as the Hue app's are (measured on its screenshots), the colour of a white is the Hue app's, and the text and icons on a lit light tile are white.
 - *When sync stops* on an entertainment area is drawn as the Hue app draws it: the question, then tiles (Pause on last light, Off, Last on state; the app's Bright, Dimmed and Nightlight scenes; the Light recipes Relax, Read, Concentrate and Energize), the chosen one white. A scene tile stands for the scene of that name in the area's rooms and is dimmed when there is none. The area's page shows the choice in words with its picture in a dark square, an area made for a screen has the TV icon, and *Delete* is a dark red button.
 
 ## [0.28.1] - 2026-12-02

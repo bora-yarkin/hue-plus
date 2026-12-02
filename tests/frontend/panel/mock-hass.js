@@ -26,9 +26,9 @@ export function makeHass(query) {
     light("bed_light", "Bed Light", {}, "off"),
     light("ceiling_light", "Ceiling Light", {}, "off"),
     light("desk_top", "Desk Top"),
-    state("light.living_room", "on", { friendly_name: "Living room", brightness: 150, is_hue_group: true, hue_type: "room", entity_id: [], lights: ["Desk Lamp", "Shelf Strip", "Floor Lamp"] }),
-    state("light.bedroom", "off", { friendly_name: "Bedroom", is_hue_group: true, hue_type: "room", entity_id: [], lights: ["Bed Light", "Ceiling Light"] }),
-    state("light.desk_area", "on", { friendly_name: "Desk area", brightness: 200, is_hue_group: true, hue_type: "zone", entity_id: [], lights: ["Desk Top", "Desk Lamp"] }),
+    state("light.living_room", "on", { friendly_name: "Living room", brightness: 150, is_hue_group: true, hue_type: "room", entity_id: ["light.desk_lamp", "light.shelf_strip", "light.floor_lamp"], lights: ["Desk Lamp", "Shelf Strip", "Floor Lamp"] }),
+    state("light.bedroom", "off", { friendly_name: "Bedroom", is_hue_group: true, hue_type: "room", entity_id: ["light.bed_light", "light.ceiling_light"], lights: ["Bed Light", "Ceiling Light"] }),
+    state("light.desk_area", "on", { friendly_name: "Desk area", brightness: 200, is_hue_group: true, hue_type: "zone", entity_id: ["light.desk_top", "light.desk_lamp"], lights: ["Desk Top", "Desk Lamp"] }),
     state("scene.living_room_arctic_aurora", "unknown", { friendly_name: "Living room Arctic aurora", name: "Arctic aurora", is_dynamic: true, group_name: "Living room", group_type: "room", speed: 0.5, brightness: 200 }),
     state("scene.living_room_reading", "unknown", { friendly_name: "Living room Reading", name: "Reading", is_dynamic: false, group_name: "Living room", group_type: "room" }),
     state("scene.living_room_relax", "unknown", { friendly_name: "Living room Relax", name: "Relax", is_dynamic: false, group_name: "Living room", group_type: "room" }),
@@ -114,8 +114,8 @@ export function makeHass(query) {
       { id: "auto-sx", name: "state_after_streaming", enabled: true, script: "Light state after streaming", status: "running", configuration: { end_state: "last_state" } },
       { id: "auto-2", name: "Evening timer", enabled: false, script: "Timers", status: "disabled" },
     ],
-    rooms: [{ id: "room-1", name: "Living room", children: [{ id: "dev-lamp", name: "Desk lamp" }, { id: "dev-bed", name: "Bed Light" }, { id: "dev-cl", name: "Ceiling Light L" }, { id: "dev-cr", name: "Ceiling Light R" }, { id: "dev-door", name: "Wardrobe" }, { id: "dev-new", name: "Something new" }], lights: ["light-1", "light-2", "light-3"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }, { id: "light-2", name: "Floor lamp", archetype: "floor_shade" }, { id: "light-3", name: "Shelf strip", archetype: "hue_lightstrip" }] }],
-    zones: [{ id: "zone-1", name: "Desk area", children: [], lights: ["light-1"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }] }], smart_scenes: [], scenes: [
+    rooms: [{ id: "room-1", name: "Living room", archetype: "living_room", lights: ["hl-desk_lamp", "hl-shelf_strip", "hl-floor_lamp"], children: [{ id: "dev-lamp", name: "Desk lamp" }, { id: "dev-bed", name: "Bed Light" }, { id: "dev-cl", name: "Ceiling Light L" }, { id: "dev-cr", name: "Ceiling Light R" }, { id: "dev-door", name: "Wardrobe" }, { id: "dev-new", name: "Something new" }], lights: ["light-1", "light-2", "light-3"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }, { id: "light-2", name: "Floor lamp", archetype: "floor_shade" }, { id: "light-3", name: "Shelf strip", archetype: "hue_lightstrip" }] }],
+    zones: [{ id: "zone-1", name: "Desk area", archetype: "office", children: [], lights: ["light-1"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }] }], smart_scenes: [], scenes: [
       { id: "scene-1", name: "Arctic aurora", group_id: "room-1", group_type: "room", lights: ["hl-desk_lamp", "hl-shelf_strip"], speed: 0.6, auto_dynamic: true, colours: [{ xy: [0.17, 0.35] }, { xy: [0.2, 0.2] }, { xy: [0.25, 0.5] }] },
       { id: "scene-2", name: "Reading", group_id: "room-1", group_type: "room", lights: ["hl-desk_lamp", "hl-shelf_strip"], speed: 0.5, auto_dynamic: false, colours: [{ mirek: 300 }] },
       { id: "scene-3", name: "Relax", group_id: "room-1", group_type: "room", lights: ["hl-desk_lamp", "hl-shelf_strip", "hl-floor_lamp"], speed: 0.5, auto_dynamic: false, colours: [{ mirek: 400 }, { xy: [0.5, 0.42] }] },

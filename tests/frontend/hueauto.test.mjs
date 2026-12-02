@@ -44,3 +44,9 @@ test("When sync stops offers the app's own tiles under the app's own names (scre
   assert.match(menu, /section\("hm_end_recipes"\)/);
   assert.doesNotMatch(menu, /hue-escene|hmEndScene\b/);
 });
+
+test("a light's tile on the room page becomes a brightness slider on press and hold, with the wheel closed", () => {
+  assert.match(home, /t\.querySelector\("\.dn"\)\.appendChild\(hpLightToggle\(lid, name\)\);\s*hpTileHold\(lid, t\);/);
+  assert.match(home, /callLive\("hp-hold-" \+ lid, "light", "turn_on"/);
+  assert.match(home, /call\("light", "turn_off", \{ entity_id: lid \}\)/);
+});
