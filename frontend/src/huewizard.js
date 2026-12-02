@@ -631,8 +631,8 @@ function hwStartPage(b) {
   }
   b.appendChild(
     hwCards([
-      row(false, "clock", _T("hw_at_a_certain_time"), _T("hw_at_a_certain_time_sub")),
-      row(true, "play", _T("hw_with_a_button_press"), _T("hw_with_a_button_press_sub")),
+      row(false, "i_clock", _T("hw_at_a_certain_time")),
+      row(true, "switch", _T("hw_with_a_button_press")),
     ])
   );
 }
@@ -662,7 +662,7 @@ function hwHomeWhenPage(b) {
   b.appendChild(
     hmGroup([
       row("always", "bright", _T("hw_always"), _T("hw_always_sub")),
-      row("nighttime", "moon", _T("hw_at_night"), _T("hw_at_night_sub")),
+      row("nighttime", "i_sunrise", _T("hw_at_night"), _T("hw_at_night_sub")),
     ])
   );
   if (!hwHasLocation()) b.appendChild(hmCallout(_T("hw_sun_needs_home_location")));
@@ -692,7 +692,7 @@ function hwMimicPage(b) {
   b.appendChild(
     hwCards([
       row("24h", "bright", _T("hw_all_day"), _T("hw_all_day_sub")),
-      row("nighttime", "moon", _T("hw_only_when_its_dark"), _T("hw_only_when_its_dark_sub")),
+      row("nighttime", "i_sunrise", _T("hw_only_when_its_dark"), _T("hw_only_when_its_dark_sub")),
     ])
   );
 }

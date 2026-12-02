@@ -677,9 +677,7 @@ var PLUGIN_STRINGS = {
   "hw_mimic_intro_text": "Set your lights to turn on and off to make it look like you're home when you're away. Lights are switched at a default schedule, which is based on the room types you choose for this automation.",
   "hw_how_should_go_to_sleep_start": "How should Go to sleep start?",
   "hw_at_a_certain_time": "At a certain time",
-  "hw_at_a_certain_time_sub": "Schedule Go to sleep for a certain time.",
   "hw_with_a_button_press": "With a button press",
-  "hw_with_a_button_press_sub": "Tap the play button to start Go to sleep.",
   "hw_when_should_your_lights_turn_on": "When should your lights turn on?",
   "hw_always": "Always",
   "hw_always_sub": "Your lights will turn on every time you come home.",
@@ -7324,8 +7322,8 @@ function hwStartPage(b) {
   }
   b.appendChild(
     hwCards([
-      row(false, "clock", _T("hw_at_a_certain_time"), _T("hw_at_a_certain_time_sub")),
-      row(true, "play", _T("hw_with_a_button_press"), _T("hw_with_a_button_press_sub")),
+      row(false, "i_clock", _T("hw_at_a_certain_time")),
+      row(true, "switch", _T("hw_with_a_button_press")),
     ])
   );
 }
@@ -7355,7 +7353,7 @@ function hwHomeWhenPage(b) {
   b.appendChild(
     hmGroup([
       row("always", "bright", _T("hw_always"), _T("hw_always_sub")),
-      row("nighttime", "moon", _T("hw_at_night"), _T("hw_at_night_sub")),
+      row("nighttime", "i_sunrise", _T("hw_at_night"), _T("hw_at_night_sub")),
     ])
   );
   if (!hwHasLocation()) b.appendChild(hmCallout(_T("hw_sun_needs_home_location")));
@@ -7385,7 +7383,7 @@ function hwMimicPage(b) {
   b.appendChild(
     hwCards([
       row("24h", "bright", _T("hw_all_day"), _T("hw_all_day_sub")),
-      row("nighttime", "moon", _T("hw_only_when_its_dark"), _T("hw_only_when_its_dark_sub")),
+      row("nighttime", "i_sunrise", _T("hw_only_when_its_dark"), _T("hw_only_when_its_dark_sub")),
     ])
   );
 }
