@@ -145,7 +145,8 @@ var PLUGIN_STRINGS = {
   "hrw_a_other": "Other",
   "ct_opened": "Sensor opened",
   "ct_closed": "Sensor closed",
-  "ct_open_hint": "Set the behavior you want to occur when the contact sensor opens.",
+  "ct_open_hint": "Set the behavior you want to occur when the Contact sensor opens",
+  "ct_open_hint_bold": "Contact sensor opens",
   "ct_what_next": "What happens next?",
   "ct_after_set_time": "After set time",
   "ct_after": "After\u2026",
@@ -154,6 +155,7 @@ var PLUGIN_STRINGS = {
   "ct_open_timeout": "Open state time-out",
   "ct_duration": "Duration",
   "ct_disabled": "Disabled",
+  "ct_timeout_hint_bold": "Sensor closed",
   "ct_timeout_hint": "Set a time-out behavior if the sensor is placed on something that may occasionally stay open. After this duration of time, the lights will go to the Sensor closed setting.",
   "ct_my_scenes": "My scenes",
   "ct_suggestions": "Suggestions",
@@ -974,6 +976,9 @@ HUE_PLUS_CSS += "\n/* Wizard pages, as the app draws them: cards with rounded co
 HUE_PLUS_CSS += "\n/* Pieces the pages of this plugin draw in the Hue app's way (round pictures at the ends of rows, round marks for a choice, cards, tiles, wheel labels) */\n.hm-row.discic .hm-i{width:44px;height:44px;border-radius:50%;background:#0d0e10;box-shadow:0 2px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;margin-right:2px}\n.hm-row.discic .hm-i svg{width:20px;height:20px}\n.hm .hm-row.keepchev .hm-c{display:flex!important}\n.hm .hm-row.good .hm-ck{width:22px;height:22px;border-radius:50%;background:#7fcc5c;color:#1c1d21;align-items:center;justify-content:center}\n.hm .hm-row.good .hm-ck svg{width:13px;height:13px;stroke-width:2.6}\n.hm .hm-row.radio .hm-ck{order:-1;opacity:1;width:24px;height:24px;margin-right:14px;border-radius:50%;border:2px solid #6c6d74;align-items:center;justify-content:center;display:flex}\n.hm .hm-row.radio .hm-ck svg{width:13px;height:13px;opacity:0;stroke:#fff;stroke-width:3}\n.hm .hm-row.radio.checked .hm-ck{background:#2f6bff;border-color:#2f6bff;color:#fff}\n.hm .hm-row.radio.checked .hm-ck svg{opacity:1}\n.hm-group.cards{background:none!important;box-shadow:none;margin-left:16px;margin-right:16px;overflow:visible;border-radius:0}\n.hm-group.cards .hm-row{background:var(--f-raise,#26272b);border-radius:14px;margin-bottom:12px;min-height:78px}\n.hm-group.cards .hm-row:before{display:none}\n.hm-group.cards .hm-ck{display:none}\n.hm-edisc{flex:none;width:36px;height:36px;border-radius:50%;background:#0d0e10;display:flex;align-items:center;justify-content:center;margin-left:8px}\n.hm-edisc svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}\n.mwcard{margin:8px 16px;border-radius:14px;background:var(--f-raise,#26272b);overflow:hidden}\n.mwc-h{padding:14px 16px 4px}.mwc-h b{display:block;font-size:12px;font-weight:600}.mwc-h i{display:block;font-style:normal;font-size:10px;color:var(--ink2)}\n.mwtiles{padding:12px 12px 14px!important}\n.mwtiles .hpk-tile{width:100px;height:130px}\n.hwe-wheel.dur{position:relative}\n.hwe-wheel.dur:before,.hwe-wheel.dur:after{position:absolute;top:50%;margin-top:-7px;font-size:10px;font-weight:600;z-index:2;pointer-events:none}\n.hwe-wheel.dur:before{content:attr(data-h);left:calc(50% - 52px + 20px)}\n.hwe-wheel.dur:after{content:attr(data-m);left:calc(50% + 52px + 20px)}\n.hm-ldisc{flex:none;width:46px;height:46px;border-radius:50%;margin-right:12px}\n";
 HUE_PLUS_CSS += "/* When sync stops (huemenu.js hmEnd), drawn from the app's screen: the question, two headings and round-picture tiles, the chosen one white */\n.hm-eask{margin:30px 16px 22px;font-size:16px;line-height:1.4;color:var(--ink2)}\n.hm-eask b{color:var(--ink);font-weight:600}\n.hm-esec{margin:26px 16px 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}\n.hm-egrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 12px}\n.hm-etile{border:0;border-radius:13px;background:#313236;color:#fff;height:110px;display:flex;flex-direction:column;align-items:center;padding:12px 4px 0;font:inherit;font-size:11.5px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}\n.hm-etile b{font-weight:500;margin-top:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.hm-etile.on{background:linear-gradient(#fefefe,#969696);color:#1b1c20}\n.hm-etile.none{opacity:.4;cursor:default}\n.hm-etdisc{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center}\n.hm-etdisc svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.hm-edisc.box{width:40px;height:40px;border-radius:10px}\n";
 HUE_PLUS_CSS += "\nsvg.fl{fill:currentColor!important;stroke:none!important}\n";
+HUE_PLUS_CSS += "\n.hm-row.discic.goldic .hm-i{background:#f6d98a;color:#fff}\n.hm-row.discic.goldic:last-child .hm-i svg{opacity:0}\n";
+HUE_PLUS_CSS += "\n.hw-cards{display:flex;flex-direction:column;gap:12px;padding:6px 16px 24px}\n.hw-card{position:relative;min-height:158px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;cursor:pointer;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}\n.hw-card::before{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.7) 100%)}\n.hw-card b{position:relative;font-size:19px;font-weight:600}\n.hw-card i{position:relative;font-style:normal;font-size:13.5px;color:rgba(255,255,255,.82);margin-top:3px}\n";
+HUE_PLUS_CSS += "\n.hm-egrid2{grid-template-columns:repeat(auto-fill,102px)}\n.hm-egrid2 .hm-etile{height:120px}\n";
 
 /* The pieces of the panel's pages, drawn in Home Control's own theme (its raised surfaces, thin lines, rounded rows and accent). They apply inside Home Control's popup only (`.sheet`): the panel draws the same pages in the Hue
  app's way with its own style sheet. */
@@ -2306,7 +2311,7 @@ var HM_PICKS = {
     },
     tip: "hm_pw_tip",
     icon: function (v) {
-      return { safety: "bright", last_on_state: "undo", powerfail: "bolt", custom: "palette" }[v] || "bolt";
+      return { safety: "bright", last_on_state: "undo", powerfail: "i_bolt", custom: "rec" }[v] || "i_bolt";
     },
   },
   "hue-or": {
@@ -2354,6 +2359,8 @@ function hmPick(kind) {
             },
           });
           if (cfg.icon) row.classList.add("discic");
+          /* the Hue app draws its warm white and the custom colour as gold discs, the other choices as black ones */
+          if (v === "safety" || v === "custom") row.classList.add("goldic");
           return row;
         })
       )
@@ -2531,8 +2538,8 @@ function hmRoutines(b) {
 
 /* What the lights do when a sync stops, as the app draws it: what the lights keep or do, then the app's own scenes (Defaults, Light recipes) as round tiles. A scene tile stands for the scene of that name in the area's rooms; with none, its tile is dimmed. */
 var HM_END_KEEP = [
-  ["pause", "end_pause", "minus", "#0c0d11"],
-  ["off", "end_off", "rec", "#0c0d11"],
+  ["pause", "end_pause", "i_minus", "#0c0d11"],
+  ["off", "end_off", "i_off", "#0c0d11"],
   ["last_state", "end_last_state", "undo", "#0c0d11"],
 ];
 
@@ -3482,6 +3489,10 @@ var HP_EXTRA_ICONS = {
   i_huebulb: "<!--f--><path d='M8.2 2h7.6a1 1 0 0 1 1 1.1L15.9 12.4H8.1L7.2 3.1A1 1 0 0 1 8.2 2z'/><rect x='8.6' y='13.4' width='6.8' height='2.2' rx='1.1'/><path d='M9.4 16.8h5.2l-.5 2.6a2.1 2.1 0 0 1-2.1 1.7 2.1 2.1 0 0 1-2.1-1.7z'/>",
   headphones: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round' d='M4 15v-3a8 8 0 0 1 16 0v3'/><rect x='2.6' y='13.4' width='5' height='8' rx='2'/><rect x='16.4' y='13.4' width='5' height='8' rx='2'/>",
   lamp: "<!--f--><path d='M8.2 3.5h7.6l2 7.5H6.2z'/><rect x='11.1' y='11' width='1.8' height='6.5' rx='.9'/><rect x='7.5' y='17' width='9' height='2.5' rx='1.25'/>",
+  i_palette: "<!--f--><path d='M12 2.5a9.5 9.5 0 1 0 0 19c1.5 0 2.3-1 2-2.1-.3-1 .2-1.9 1.4-1.9H18a3.5 3.5 0 0 0 3.5-3.5C21.5 6.5 17.3 2.5 12 2.5z'/><circle cx='7.4' cy='11.2' r='1.5' fill='#101114'/><circle cx='9.4' cy='6.9' r='1.5' fill='#101114'/><circle cx='14.6' cy='6.5' r='1.5' fill='#101114'/><circle cx='18' cy='10.2' r='1.5' fill='#101114'/>",
+  i_bolt: "<!--f--><path d='M13.8 1.8 4.6 13.4h6.2L9.6 22.2l9.8-12.6h-6.4z'/>",
+  i_off: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.8' d='M12 3.6a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8z'/><circle cx='12' cy='12' r='2.1'/>",
+  i_minus: "<!--f--><rect x='4' y='9.6' width='16' height='4.8' rx='2.4'/>",
 };
 
 /* How much the browser has zoomed the page, when it reports what it measures (a rectangle, a pointer's place) in zoomed units while a style's px is not zoomed (Safari's page zoom): a measured length
@@ -4618,7 +4629,7 @@ function hpEndRow(x, id) {
     },
     /* the picture follows the choice, as the words do */
     endicon: function () {
-      return { pause: "minus", off: "rec", scene: "scene" }[hmAreaEnd(x).end_state] || "undo";
+      return { pause: "i_minus", off: "i_off", scene: "scene" }[hmAreaEnd(x).end_state] || "undo";
     },
     tap: "hue-end:" + id,
   });
@@ -5730,7 +5741,7 @@ function hpctDisc(r, value) {
     return x.id === value;
   })[0];
   if (s) return { disc: hpDiscOf(s.colours) };
-  return { icon: { all_off: "power", do_nothing: "minus", previous_state: "back", bright: "bright" }[value] || "palette" };
+  return { icon: { all_off: "i_off", do_nothing: "i_minus", previous_state: "undo", bright: "bright" }[value] || "palette" };
 }
 
 function hpctRow(r, title, value, tap) {
@@ -5882,8 +5893,24 @@ function hpctPage(b, id, draw) {
   });
 }
 
+/* A sentence with one phrase in bold, written as the app writes it: no box around it. */
+function hpctText(key, boldKey, big) {
+  var p = mk("div", big ? "pintro big" : "pintro small"),
+    full = _T(key),
+    bold = _T(boldKey),
+    at = full.indexOf(bold);
+  if (at < 0) {
+    p.textContent = full;
+    return p;
+  }
+  p.appendChild(document.createTextNode(full.slice(0, at)));
+  p.appendChild(mk("b", "")).textContent = bold;
+  p.appendChild(document.createTextNode(full.slice(at + bold.length)));
+  return p;
+}
+
 function hpctChoice(title, on, pick) {
-  return hmRow({ title: title, radio: true, check: on, tap: pick });
+  return hmRow({ title: title, check: on, tap: pick });
 }
 
 function hpctLightsPage(b, id) {
@@ -5918,7 +5945,7 @@ function hpctLightsPage(b, id) {
 function hpctOpenPage(b, id) {
   hpctPage(b, id, function (box, r, draft) {
     hpctFollow("hue-ct-open:" + id, draft);
-    box.appendChild(hmCallout(_T("ct_open_hint")));
+    box.appendChild(hpctText("ct_open_hint", "ct_open_hint_bold", true));
     box.appendChild(hmLabel(_T("hm_behavior")));
     var group = hpctGroup(r, draft.group);
     box.appendChild(hmGroup([hpctRow(r, group ? group.name : "", draft.open, "hue-ct-act:" + id + "|open")]));
@@ -5949,7 +5976,6 @@ function hpctClosePage(b, id) {
         hmRow({
           title: _T("ct_after_set_time"),
           val: draft.mode === "after" ? hpctMinutes(draft.after) : "",
-          radio: true,
           check: function () {
             return draft.mode === "after";
           },
@@ -5964,7 +5990,7 @@ function hpctClosePage(b, id) {
     if (draft.mode !== "closed") return;
     box.appendChild(hmLabel(_T("ct_open_timeout")));
     box.appendChild(hmGroup([hmRow({ title: _T("ct_duration"), val: draft.timeout ? hpctMinutes(draft.timeout) : _T("ct_disabled"), tap: "hue-ct-timeout:" + id })]));
-    box.appendChild(hmCallout(_T("ct_timeout_hint")));
+    box.appendChild(hpctText("ct_timeout_hint", "ct_timeout_hint_bold", false));
   });
 }
 
@@ -6016,35 +6042,34 @@ function hpctActPage(b, key) {
     id = p[0],
     part = p[1] === "close" ? "close" : "open";
   hpctPage(b, id, function (box, r, draft) {
-    function choice(title, value, look) {
-      var row = hpDiscRow(Object.assign({ title: title, tap: function () {
-        draft[part] = value;
-        popBack();
-      } }, look || hpctDisc(r, value)));
-      row.classList.toggle("chosen", draft[part] === value);
-      return row;
+    /* what the sensor does is a tile, the chosen one white, as the app draws the choices of its lights */
+    var grid;
+    function tile(title, value) {
+      var look = hpctDisc(r, value),
+        t = hmEndTile(title, look.icon || "i_off", look.disc || (value === "bright" ? "linear-gradient(#fff3dd,#fdd57b)" : "#0c0d11"), function () {
+          draft[part] = value;
+          popBack();
+        });
+      if (look.disc) t.querySelector(".hm-etdisc").innerHTML = "";
+      t.classList.toggle("on", draft[part] === value);
+      grid.appendChild(t);
     }
     var scenes = hpctScenes(r, draft.group);
     if (scenes.length) {
       box.appendChild(hmLabel(_T("ct_my_scenes")));
-      box.appendChild(
-        hmGroup(
-          scenes.map(function (s) {
-            return choice(s.name, s.id);
-          })
-        )
-      );
+      grid = mk("div", "hm-egrid hm-egrid2");
+      scenes.forEach(function (s) {
+        tile(s.name, s.id);
+      });
+      box.appendChild(grid);
     }
     box.appendChild(hmLabel(_T("ct_suggestions")));
-    box.appendChild(
-      hmGroup(
-        (hpctBright(r, draft.group) ? [] : [choice(_T("ct_bright"), "bright")]).concat([
-          choice(_T("dv_off"), "all_off"),
-          choice(_T("hm_do_nothing"), "do_nothing"),
-          choice(_T("ct_last_on_state"), "previous_state"),
-        ])
-      )
-    );
+    grid = mk("div", "hm-egrid hm-egrid2");
+    if (!hpctBright(r, draft.group)) tile(_T("ct_bright"), "bright");
+    tile(_T("dv_off"), "all_off");
+    tile(_T("hm_do_nothing"), "do_nothing");
+    tile(_T("ct_last_on_state"), "previous_state");
+    box.appendChild(grid);
   });
 }
 
@@ -6882,25 +6907,35 @@ function hwExisting(a) {
     : null;
 }
 
+/* The colours of each kind's card: the app draws a picture there (a room at dusk, a car in a drive); here the card has the dusk's colours, darker at the foot where the name is. */
+var HW_CARD_COLOURS = {
+  wake_up: ["#4a3a45", "#a37a58"],
+  go_to_sleep: ["#3a1f27", "#8c4a37"],
+  coming_home: ["#2a3447", "#8a6a55"],
+  leaving_home: ["#2b3140", "#6d5a55"],
+  mimic_presence: ["#2f2a40", "#7a5a6a"],
+  timer: ["#233342", "#4d7284"],
+  schedule: ["#2a2f3a", "#5a6270"],
+};
+
 function hwNewAutomation(b) {
   hmBox(b);
-  b.appendChild(hmTitle("plus", _T("hw_what_kind_of_automation")));
+  b.appendChild(hmTitle("", _T("hw_what_kind_of_automation")));
   hwHint(b, _T("hw_what_kind_of_automation_sub"));
-  b.appendChild(
-    hmGroup(
-      HW_AUTOMATIONS.map(function (a) {
-        var have = hwExisting(a);
-        return hmRow({
-          icon: a.icon,
-          title: _T(a.title),
-          sub: have ? _T("hw_one_only") : _T(a.sub),
-          tap: function () {
-            hwStartAutomation(a.kind, have || null);
-          },
-        });
-      })
-    )
-  );
+  var cards = mk("div", "hw-cards");
+  HW_AUTOMATIONS.forEach(function (a) {
+    var have = hwExisting(a),
+      colours = HW_CARD_COLOURS[a.kind] || ["#2a2f3a", "#5a6270"],
+      card = mk("div", "hw-card", "<b></b><i></i>");
+    card.style.background = "linear-gradient(180deg," + colours[1] + "," + colours[0] + ")";
+    card.querySelector("b").textContent = _T(a.title);
+    card.querySelector("i").textContent = have ? _T("hw_one_only") : _T(a.sub);
+    hpActive(card, function () {
+      hwStartAutomation(a.kind, have || null);
+    });
+    cards.appendChild(card);
+  });
+  b.appendChild(cards);
 }
 
 /* The answers of an automation wizard, from a routine on the bridge when it is being changed, else the Hue app's starting values. */

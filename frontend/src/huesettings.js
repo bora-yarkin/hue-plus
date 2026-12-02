@@ -495,7 +495,7 @@ function hpEndRow(x, id) {
     },
     /* the picture follows the choice, as the words do */
     endicon: function () {
-      return { pause: "minus", off: "rec", scene: "scene" }[hmAreaEnd(x).end_state] || "undo";
+      return { pause: "i_minus", off: "i_off", scene: "scene" }[hmAreaEnd(x).end_state] || "undo";
     },
     tap: "hue-end:" + id,
   });

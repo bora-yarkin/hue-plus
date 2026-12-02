@@ -94,9 +94,9 @@ svg.fl{fill:currentColor!important;stroke:none!important}
 .ctile i{display:block;font-style:normal;font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctile:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .addgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:6px 16px 24px}
-.addgrid .atile{aspect-ratio:1.5;border-radius:var(--r-m);background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;font-size:14px;font-weight:500;color:#fff}
-.atile .ci{width:48px;height:48px;border-radius:50%;background:#101114;display:flex;align-items:center;justify-content:center}
-.atile .ci svg{width:24px;height:24px}
+.addgrid .atile{aspect-ratio:1.28;border-radius:var(--r-m);background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;font-size:14px;font-weight:500;color:#fff}
+.atile .ci{width:70px;height:70px;border-radius:50%;background:#101114;display:flex;align-items:center;justify-content:center}
+.atile .ci svg{width:34px;height:34px}
 .atile:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* ---- a light: the panel of Home Control's colour wheel, in a frame under the bar ---- */
@@ -264,7 +264,7 @@ svg.fl{fill:currentColor!important;stroke:none!important}
 /* ---- scene folders: two rows that scroll sideways ---- */
 .frows{display:grid;grid-template-columns:repeat(var(--cols,3),102px);grid-auto-rows:102px;column-gap:12px;row-gap:20px;overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
 .frows::-webkit-scrollbar{display:none}
-.ftile{position:relative;border-radius:12px;background:var(--tile);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 6px 11px;cursor:pointer;overflow:hidden;transition:background .3s,transform .12s}
+.ftile{position:relative;border-radius:12px;background:#43423e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 6px 11px;cursor:pointer;overflow:hidden;transition:background .3s,transform .12s}
 .ftile:active{transform:scale(.96)}
 .ftile.lit{background:linear-gradient(180deg,var(--gold1) 0%,color-mix(in srgb,var(--gold1) 97.8%,#000) 20%,color-mix(in srgb,var(--gold1) 89.6%,#000) 40%,color-mix(in srgb,var(--gold1) 79.5%,#000) 60%,color-mix(in srgb,var(--gold1) 69%,#000) 80%,color-mix(in srgb,var(--gold1) 54.5%,#000) 100%);color:var(--gold-ink)}
 .ftile .dots{position:absolute;left:0;right:0;top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:7px 6px;padding:0 8px}
@@ -719,3 +719,17 @@ body{width:100%;height:100%}
 .ptile.sm .ic svg{width:34px;height:34px}
 .ptile.sm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;background:rgba(255,255,255,.035);pointer-events:none}
 .ptile.sm .minus{z-index:1;bottom:14px}
+
+.hm-row.discic.goldic .hm-i{background:#f6d98a;color:#fff}
+.hm-row.discic.goldic:last-child .hm-i svg{opacity:0}
+
+.pintro.big{font-size:16.5px;line-height:1.45;padding:28px 18px 14px}
+
+.hw-cards{display:flex;flex-direction:column;gap:12px;padding:6px 16px 24px}
+.hw-card{position:relative;min-height:158px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;cursor:pointer;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hw-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.7) 100%)}
+.hw-card b{position:relative;font-size:19px;font-weight:600}
+.hw-card i{position:relative;font-style:normal;font-size:13.5px;color:rgba(255,255,255,.82);margin-top:3px}
+
+.hm-egrid2{grid-template-columns:repeat(auto-fill,102px)}
+.hm-egrid2 .hm-etile{height:120px}

@@ -244,25 +244,35 @@ function hwExisting(a) {
     : null;
 }
 
+/* The colours of each kind's card: the app draws a picture there (a room at dusk, a car in a drive); here the card has the dusk's colours, darker at the foot where the name is. */
+var HW_CARD_COLOURS = {
+  wake_up: ["#4a3a45", "#a37a58"],
+  go_to_sleep: ["#3a1f27", "#8c4a37"],
+  coming_home: ["#2a3447", "#8a6a55"],
+  leaving_home: ["#2b3140", "#6d5a55"],
+  mimic_presence: ["#2f2a40", "#7a5a6a"],
+  timer: ["#233342", "#4d7284"],
+  schedule: ["#2a2f3a", "#5a6270"],
+};
+
 function hwNewAutomation(b) {
   hmBox(b);
-  b.appendChild(hmTitle("plus", _T("hw_what_kind_of_automation")));
+  b.appendChild(hmTitle("", _T("hw_what_kind_of_automation")));
   hwHint(b, _T("hw_what_kind_of_automation_sub"));
-  b.appendChild(
-    hmGroup(
-      HW_AUTOMATIONS.map(function (a) {
-        var have = hwExisting(a);
-        return hmRow({
-          icon: a.icon,
-          title: _T(a.title),
-          sub: have ? _T("hw_one_only") : _T(a.sub),
-          tap: function () {
-            hwStartAutomation(a.kind, have || null);
-          },
-        });
-      })
-    )
-  );
+  var cards = mk("div", "hw-cards");
+  HW_AUTOMATIONS.forEach(function (a) {
+    var have = hwExisting(a),
+      colours = HW_CARD_COLOURS[a.kind] || ["#2a2f3a", "#5a6270"],
+      card = mk("div", "hw-card", "<b></b><i></i>");
+    card.style.background = "linear-gradient(180deg," + colours[1] + "," + colours[0] + ")";
+    card.querySelector("b").textContent = _T(a.title);
+    card.querySelector("i").textContent = have ? _T("hw_one_only") : _T(a.sub);
+    hpActive(card, function () {
+      hwStartAutomation(a.kind, have || null);
+    });
+    cards.appendChild(card);
+  });
+  b.appendChild(cards);
 }
 
 /* The answers of an automation wizard, from a routine on the bridge when it is being changed, else the Hue app's starting values. */

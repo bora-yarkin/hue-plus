@@ -663,38 +663,36 @@ function hpRoomSections(page, id) {
 function hpAddPage(body, id) {
   var items = [
     [
-      "palette",
+      "i_palette",
       _T("app_add_scene"),
       function () {
         hueStartMaker("app:" + id);
       },
     ],
     [
-      "plus",
+      "s_devices",
       _T("app_add_devices"),
       function () {
         showPopup("app-adddev2:" + encodeURIComponent(A(id).friendly_name || ""), true);
       },
     ],
     [
-      "bolt",
+      "i_bolt",
       _T("app_add_automation"),
       function () {
         showPopup("hue-newauto", true);
       },
     ],
     [
-      "motion",
+      "s_motion",
       _T("app_add_motionaware"),
       function () {
         showPopup("hue-mw-intro", true);
       },
     ],
   ];
-  var title = mk("div", "lb");
-  title.textContent = _T("app_tap_to_add") + A(id).friendly_name;
-  title.style.margin = "22px 20px 12px";
-  body.appendChild(title);
+  hmBox(body);
+  body.appendChild(hmTitle("", _T("app_tap_to_add") + A(id).friendly_name));
   var grid = mk("div", "addgrid");
   items.forEach(function (it) {
     var t = mk("div", "atile", "<span class='ci'></span><span></span>");

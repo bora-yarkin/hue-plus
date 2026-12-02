@@ -647,7 +647,7 @@ var HM_PICKS = {
     },
     tip: "hm_pw_tip",
     icon: function (v) {
-      return { safety: "bright", last_on_state: "undo", powerfail: "bolt", custom: "palette" }[v] || "bolt";
+      return { safety: "bright", last_on_state: "undo", powerfail: "i_bolt", custom: "rec" }[v] || "i_bolt";
     },
   },
   "hue-or": {
@@ -695,6 +695,8 @@ function hmPick(kind) {
             },
           });
           if (cfg.icon) row.classList.add("discic");
+          /* the Hue app draws its warm white and the custom colour as gold discs, the other choices as black ones */
+          if (v === "safety" || v === "custom") row.classList.add("goldic");
           return row;
         })
       )
@@ -872,8 +874,8 @@ function hmRoutines(b) {
 
 /* What the lights do when a sync stops, as the app draws it: what the lights keep or do, then the app's own scenes (Defaults, Light recipes) as round tiles. A scene tile stands for the scene of that name in the area's rooms; with none, its tile is dimmed. */
 var HM_END_KEEP = [
-  ["pause", "end_pause", "minus", "#0c0d11"],
-  ["off", "end_off", "rec", "#0c0d11"],
+  ["pause", "end_pause", "i_minus", "#0c0d11"],
+  ["off", "end_off", "i_off", "#0c0d11"],
   ["last_state", "end_last_state", "undo", "#0c0d11"],
 ];
 
