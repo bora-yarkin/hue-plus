@@ -20,15 +20,15 @@ function light(id, name, extra = {}, value = "on") {
 
 export function makeHass(query) {
   const states = Object.fromEntries([
-    light("desk_lamp", "Desk Lamp"),
-    light("shelf_strip", "Shelf Strip"),
+    light("desk_lamp", "Desk Lamp", { hue_function: "decorative" }),
+    light("shelf_strip", "Shelf Strip", { hue_function: "decorative", hue_gradient_orientation: "horizontal", hue_gradient_orientation_configurable: true }),
     light("floor_lamp", "Floor Lamp"),
     light("bed_light", "Bed Light", {}, "off"),
     light("ceiling_light", "Ceiling Light", {}, "off"),
     light("desk_top", "Desk Top"),
-    state("light.living_room", "on", { friendly_name: "Living room", brightness: 150, is_hue_group: true, hue_type: "room", entity_id: [], lights: ["Desk Lamp", "Shelf Strip", "Floor Lamp"] }),
-    state("light.bedroom", "off", { friendly_name: "Bedroom", is_hue_group: true, hue_type: "room", entity_id: [], lights: ["Bed Light", "Ceiling Light"] }),
-    state("light.desk_area", "on", { friendly_name: "Desk area", brightness: 200, is_hue_group: true, hue_type: "zone", entity_id: [], lights: ["Desk Top", "Desk Lamp"] }),
+    state("light.living_room", "on", { friendly_name: "Living room", brightness: 150, is_hue_group: true, hue_type: "room", entity_id: ["light.desk_lamp", "light.shelf_strip", "light.floor_lamp"], lights: ["Desk Lamp", "Shelf Strip", "Floor Lamp"] }),
+    state("light.bedroom", "off", { friendly_name: "Bedroom", is_hue_group: true, hue_type: "room", entity_id: ["light.bed_light", "light.ceiling_light"], lights: ["Bed Light", "Ceiling Light"] }),
+    state("light.desk_area", "on", { friendly_name: "Desk area", brightness: 200, is_hue_group: true, hue_type: "zone", entity_id: ["light.desk_top", "light.desk_lamp"], lights: ["Desk Top", "Desk Lamp"] }),
     state("scene.living_room_arctic_aurora", "unknown", { friendly_name: "Living room Arctic aurora", name: "Arctic aurora", is_dynamic: true, group_name: "Living room", group_type: "room", speed: 0.5, brightness: 200 }),
     state("scene.living_room_reading", "unknown", { friendly_name: "Living room Reading", name: "Reading", is_dynamic: false, group_name: "Living room", group_type: "room" }),
     state("scene.living_room_relax", "unknown", { friendly_name: "Living room Relax", name: "Relax", is_dynamic: false, group_name: "Living room", group_type: "room" }),
@@ -55,6 +55,10 @@ export function makeHass(query) {
     state("sensor.bridge_home_and_away", "configured", { friendly_name: "Home and Away" }),
     state("sensor.bridge_firmware", "1976154040", { friendly_name: "Firmware" }),
     state("update.bridge_firmware", "off", { friendly_name: "Bridge firmware", installed_version: "1976154040", latest_version: "1976154040" }),
+    state("time.bridge_automatic_update_time", "16:00:00", { friendly_name: "Automatic update time" }),
+    state("update.bed_light_firmware", "off", { friendly_name: "Bed Light firmware", installed_version: "1.163.5", latest_version: "1.163.5" }),
+    state("update.ceiling_light_firmware", "off", { friendly_name: "Ceiling Light firmware", installed_version: "1.164.2", latest_version: "1.164.2" }),
+    state("update.desk_lamp_firmware", "off", { friendly_name: "Desk Lamp firmware", installed_version: "1.163.1", latest_version: "1.163.1" }),
     state("switch.living_room_box_sync", "on", { friendly_name: "Living room box" }),
     state("select.living_room_box_mode", "video", { friendly_name: "Mode", options: ["video", "game", "music", "passthrough", "powersave"] }),
     state("select.living_room_box_hdmi_input", "Console", { friendly_name: "HDMI input", options: ["Console", "TV box", "input3", "input4"] }),
@@ -94,6 +98,10 @@ export function makeHass(query) {
     reg("sensor.bridge_home_and_away", "hue_plus", `${BRIDGE}_home_and_away`, "dev-bridge", { entity_category: "diagnostic" }),
     reg("sensor.bridge_firmware", "hue_plus", `${BRIDGE}_firmware`, "dev-bridge", { entity_category: "diagnostic" }),
     reg("update.bridge_firmware", "hue_plus", `${BRIDGE}_bridge_update`, "dev-bridge"),
+    reg("time.bridge_automatic_update_time", "hue_plus", `${BRIDGE}_auto_update_time`, "dev-bridge"),
+    reg("update.bed_light_firmware", "hue_plus", `${BRIDGE}_firmware_hl-bed_light`, "dev-bed_light"),
+    reg("update.ceiling_light_firmware", "hue_plus", `${BRIDGE}_firmware_hl-ceiling_light`, "dev-ceiling_light"),
+    reg("update.desk_lamp_firmware", "hue_plus", `${BRIDGE}_firmware_hl-desk_lamp`, "dev-desk_lamp"),
     reg("switch.living_room_box_sync", "hue_plus", `${BOX}_syncbox_sync`, "dev-box"),
     reg("select.living_room_box_mode", "hue_plus", `${BOX}_syncbox_mode`, "dev-box"),
     reg("select.living_room_box_hdmi_input", "hue_plus", `${BOX}_syncbox_source`, "dev-box"),
@@ -111,10 +119,11 @@ export function makeHass(query) {
     automations: [
       { id: "auto-door", name: "Wardrobe", enabled: true, script: "Contact Sensor", status: "running", configuration: { device: { rid: "dev-door", rtype: "device" }, where: [{ group: { rid: "zone-1", rtype: "zone" } }], when: { always: { on_open: { recall_single: [{ action: { recall: { rid: "scene-2", rtype: "scene" } } }] }, on_close: { recall_single: [{ action: "all_off" }] } } } } },
       { id: "auto-1", name: "Wake up", enabled: true, script: "Basic wake up routine", status: "running", configuration: { when: { time_point: { type: "time", time: { hour: 6, minute: 0 } }, recurrence_days: ["wednesday"] } } },
+      { id: "auto-sx", name: "state_after_streaming", enabled: true, script: "Light state after streaming", status: "running", configuration: { end_state: "last_state" } },
       { id: "auto-2", name: "Evening timer", enabled: false, script: "Timers", status: "disabled" },
     ],
-    rooms: [{ id: "room-1", name: "Living room", children: [{ id: "dev-lamp", name: "Desk lamp" }, { id: "dev-bed", name: "Bed Light" }, { id: "dev-cl", name: "Ceiling Light L" }, { id: "dev-cr", name: "Ceiling Light R" }, { id: "dev-door", name: "Wardrobe" }, { id: "dev-new", name: "Something new" }], lights: ["light-1", "light-2", "light-3"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }, { id: "light-2", name: "Floor lamp", archetype: "floor_shade" }, { id: "light-3", name: "Shelf strip", archetype: "hue_lightstrip" }] }],
-    zones: [{ id: "zone-1", name: "Desk area", children: [], lights: ["light-1"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }] }], smart_scenes: [], scenes: [
+    rooms: [{ id: "room-1", name: "Living room", archetype: "living_room", lights: ["hl-desk_lamp", "hl-shelf_strip", "hl-floor_lamp"], children: [{ id: "dev-lamp", name: "Desk lamp" }, { id: "dev-bed", name: "Bed Light" }, { id: "dev-cl", name: "Ceiling Light L" }, { id: "dev-cr", name: "Ceiling Light R" }, { id: "dev-door", name: "Wardrobe" }, { id: "dev-new", name: "Something new" }], lights: ["light-1", "light-2", "light-3"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }, { id: "light-2", name: "Floor lamp", archetype: "floor_shade" }, { id: "light-3", name: "Shelf strip", archetype: "hue_lightstrip" }] }],
+    zones: [{ id: "zone-1", name: "Desk area", archetype: "office", children: [], lights: ["light-1"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }] }], smart_scenes: [], scenes: [
       { id: "scene-1", name: "Arctic aurora", group_id: "room-1", group_type: "room", lights: ["hl-desk_lamp", "hl-shelf_strip"], speed: 0.6, auto_dynamic: true, colours: [{ xy: [0.17, 0.35] }, { xy: [0.2, 0.2] }, { xy: [0.25, 0.5] }] },
       { id: "scene-2", name: "Reading", group_id: "room-1", group_type: "room", lights: ["hl-desk_lamp", "hl-shelf_strip"], speed: 0.5, auto_dynamic: false, colours: [{ mirek: 300 }] },
       { id: "scene-3", name: "Relax", group_id: "room-1", group_type: "room", lights: ["hl-desk_lamp", "hl-shelf_strip", "hl-floor_lamp"], speed: 0.5, auto_dynamic: false, colours: [{ mirek: 400 }, { xy: [0.5, 0.42] }] },
@@ -122,6 +131,14 @@ export function makeHass(query) {
       { id: "scene-5", name: "Nebula", group_id: "room-1", group_type: "room", lights: ["light-1"], speed: 0.4, auto_dynamic: false, colours: [{ xy: [0.25, 0.1] }, { xy: [0.45, 0.2] }] },
       { id: "scene-6", name: "Desk Light", group_id: "room-1", group_type: "room", lights: ["light-1"], speed: 0.5, auto_dynamic: false, colours: [{ mirek: 350 }] },
       { id: "scene-7", name: "Bright", group_id: "room-1", group_type: "room", lights: ["light-1"], speed: 0.5, auto_dynamic: false, colours: [{ mirek: 233 }] },
+    ],
+    lights: [
+      { id: "hl-desk_lamp", name: "Desk Lamp", archetype: "flexible_lamp" },
+      { id: "hl-shelf_strip", name: "Shelf Strip", archetype: "hue_lightstrip" },
+      { id: "hl-floor_lamp", name: "Floor Lamp", archetype: "floor_shade" },
+      { id: "hl-bed_light", name: "Bed Light", archetype: "hue_play" },
+      { id: "hl-ceiling_light", name: "Ceiling Light", archetype: "pendant_round" },
+      { id: "hl-desk_top", name: "Desk Top", archetype: "hue_iris" },
     ],
     entertainment_areas: [
       {
@@ -132,7 +149,7 @@ export function makeHass(query) {
         ],
       },
     ],
-    motion_areas: { candidates: ["dev-lamp", "dev-bed", "dev-cl", "dev-cr"].map((d) => ({ id: "cand-" + d, owner: { rid: d } })), areas: [{ id: "ma-1", metadata: { name: "Hallway" }, enabled: true }] },
+    motion_areas: { candidates: ["dev-lamp", "dev-bed", "dev-cl", "dev-cr"].map((d) => ({ id: "cand-" + d, owner: { rid: d } })), areas: [{ id: "ma-1", metadata: { name: "Hallway" }, enabled: true, health: "healthy", services: [{ rtype: "convenience_area_motion", rid: "msv-1" }] }], services: [{ id: "msv-1", sensitivity: { sensitivity: 2, sensitivity_max: 4 } }] },
     apps: [{ id: "a1", name: "Hue app", last_used: "2026-11-04T21:00:00" }, { id: "a2", name: "Home Assistant", last_used: "2026-11-05T01:12:00" }],
     controls: [
       { id: "dev-door", name: "Wardrobe", model: "Hue secure contact sensor", battery: 100, reachable: true, services: [{ id: "c1", type: "contact", value: "contact", changed: "2026-01-30T11:24:00Z", enabled: true }, { id: "t1", type: "tamper", value: "not_tampered", changed: "2026-01-24T16:01:00Z" }] },
@@ -229,6 +246,7 @@ export function makeHass(query) {
     callService(domain, service, data = {}) {
       calls.push({ domain, service, data });
       if (domain === "light") lightService(service, data);
+      if (domain === "hue_plus" && service === "create_motion_area") resources.motion_areas.areas.push({ id: "ma-" + (resources.motion_areas.areas.length + 1), metadata: { name: data.name }, enabled: false, health: "healthy" });
       if (domain === "switch") set(data.entity_id, {}, service === "turn_on" ? "on" : service === "turn_off" ? "off" : states[data.entity_id].state === "on" ? "off" : "on");
       if (domain === "number") set(data.entity_id, {}, String(data.value));
       if (domain === "select") set(data.entity_id, {}, data.option);

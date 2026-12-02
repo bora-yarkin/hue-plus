@@ -1607,6 +1607,7 @@ function lpFxPane(S, pane, fx) {
     tiles = [],
     adds = [];
   pane.appendChild(box);
+  box.appendChild(mk("div", "lp-fxtitle")).textContent = _T("effects");
   /* The page is drawn again (a tile was added or removed in the settings above it) where it was scrolled to. */
   function rebuild() {
     var top = box.scrollTop;
@@ -1778,6 +1779,12 @@ function lpFxLeave(ed, leave) {
   return true;
 }
 
+/* The reset button of the settings page is a button of its own under the rows, outlined in red as in the app. */
+function fxResetPill(p) {
+  p.classList.add("fxreset");
+  return p;
+}
+
 /* The settings of one variant, as in the Hue app: its colour (a wheel with white), its speed, and for one made with Create its brightness and name too, and a way back (a preset returns to how it was by default, one made with Create is deleted). Every change runs the effect again at once. */
 function lpFxSettingsPopup(b, name) {
   var ed = LPFXED,
@@ -1808,8 +1815,9 @@ function lpFxSettingsPopup(b, name) {
     sw.innerHTML = lpFxArt(effect);
     sw.firstChild.style.filter = lpFxTint(effect, shown);
     head.appendChild(sw);
-    head.appendChild(mk("div", "lp-fxh-n")).textContent = lpFxLabel(effect) + " · " + variant.label;
+    head.appendChild(mk("div", "lp-fxh-n")).textContent = variant.label;
     box.appendChild(head);
+    box.appendChild(mk("div", "lp-fxlab")).textContent = _T("behavior_settings");
     if (variant.custom)
       box.appendChild(
         textRow(
@@ -1904,16 +1912,18 @@ function lpFxSettingsPopup(b, name) {
       );
     else if (!variant.tmp)
       box.appendChild(
-        pill("trash", _T("reset_effect"), {
-          tap: function () {
-            delete LPFXS[name];
-            ed.draft = null;
-            obj = lpFxObj(ed);
-            lpFxSave();
-            lpFxRun(S, name);
-            redrawBox(box, draw);
-          },
-        })
+        fxResetPill(
+          pill("trash", _T("reset_effect"), {
+            tap: function () {
+              delete LPFXS[name];
+              ed.draft = null;
+              obj = lpFxObj(ed);
+              lpFxSave();
+              lpFxRun(S, name);
+              redrawBox(box, draw);
+            },
+          })
+        )
       );
   }
   redrawBox(box, draw);

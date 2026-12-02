@@ -29,7 +29,7 @@ function hpDiscOf(colours) {
 }
 
 function hpKindIcon(kind) {
-  return { time: "clock", cycle: "swap", scene: "palette", brighten: "btnbright", dim: "btndim", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
+  return { time: "i_sunclock", cycle: "i_swap", scene: "i_palette", brighten: "btnbright", dim: "btndim", off: "i_off", homeoff: "i_off", nothing: "i_minus" }[kind] || "i_palette";
 }
 
 function hpKindTitle(kind) {
@@ -130,7 +130,7 @@ function hpSwitchPage(b, id) {
       hpDiscRow({
         title: _T("app_button_controls"),
         val: _T("lights"),
-        icon: "lights",
+        icon: "i_huebulb",
         tap: "app-btnctl:" + x.id + "|" + btn.number,
       })
     );
@@ -147,7 +147,12 @@ function hpSwitchPage(b, id) {
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
     part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
-    sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
+    /* the tile shows the kind of room the button controls, as the app does (a bed for a bedroom) */
+    var shown = (r.rooms || []).concat(r.zones || []).filter(function (g) {
+        return g.id === t.ids[0];
+      })[0] || room,
+      icon = shown && (r.zones || []).indexOf(shown) >= 0 ? "target" : hrwIconOf(shown ? shown.archetype : "");
+    sel.querySelector(".ic").innerHTML = svg(icon);
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
     part.appendChild(sel);
@@ -516,7 +521,7 @@ function hpButtonControlsPage(b, id) {
     ask.appendChild(document.createTextNode(_T("app_control_with_post")));
     box.appendChild(ask);
     box.appendChild(hmLabel(_T("app_button_controls")));
-    var row = hmRow({ icon: "lights", title: _T("lights"), sub: _T("app_lights_sub"), check: function () { return true; } });
+    var row = hmRow({ icon: "i_huebulb", title: _T("lights"), sub: _T("app_lights_sub"), check: function () { return true; } });
     row.classList.add("discic");
     box.appendChild(hmGroup([row]));
   });

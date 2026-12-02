@@ -105,7 +105,7 @@ function hmGroup(rows) {
    An arrow shows when a tap opens another page (a popup key); a toggle or a tick shows at the end of the row. */
 function hmRow(o) {
   var key = typeof o.tap === "string" ? o.tap : null,
-    r = mk("div", "hm-row" + (o.tap || o.toggle ? " tap" : "") + (o.danger ? " danger" : "") + (o.stack ? " stack" : "") + (o.blue ? " blueic" : "") + (o.chev ? " keepchev" : "") + (o.radio ? " radio" : ""));
+    r = mk("div", "hm-row" + (o.tap || o.toggle ? " tap" : "") + (o.danger ? " danger" : "") + (o.stack ? " stack" : "") + (o.blue ? " blueic" : "") + (o.chev ? " keepchev" : "") + (o.radio ? " radio" : "") + (o.radioend ? " radioend" : ""));
   r.innerHTML =
     (o.ldisc ? "<span class='hm-ldisc'></span>" : "") +
     (o.icon ? "<span class='hm-i'>" + svg(o.icon) + "</span>" : "") +
@@ -120,9 +120,11 @@ function hmRow(o) {
   if (o.disc) r.querySelector(".hm-disc").style.background = o.disc;
   if (o.ldisc) r.querySelector(".hm-ldisc").style.background = o.ldisc;
   /* a round dark picture at the end of the row (what a choice does), as the app draws them */
+  var edisc = null;
   if (o.endicon) {
-    var edisc = mk("span", "hm-edisc");
-    edisc.innerHTML = svg(o.endicon);
+    edisc = mk("span", "hm-edisc");
+    var icon = typeof o.endicon === "function" ? o.endicon() : o.endicon;
+    edisc.innerHTML = svg(icon);
     r.appendChild(edisc);
   }
   if (o.tap || o.toggle) {
@@ -146,6 +148,10 @@ function hmRow(o) {
     var s = typeof o.sub === "function" ? o.sub() : o.sub;
     sb.textContent = s || "";
     sb.style.display = s ? "" : "none";
+    if (edisc && typeof o.endicon === "function") {
+      var icon = o.endicon();
+      edisc.innerHTML = svg(icon);
+    }
     var v = typeof o.val === "function" ? o.val() : o.val;
     vl.textContent = v === undefined || v === null ? "" : v;
     if (o.toggle) {
@@ -553,6 +559,7 @@ function hmLight(b, id) {
     b.appendChild(hmGroup(general));
   }
   if (a().hue_function || a().hue_gradient_order) b.appendChild(hmExperimental("experimental_not_yet_tried_on_a_real_bridge"));
+  if (!HC.hueApp) b.appendChild(hmCallout(_T("hm_edit_many_hint")));
   /* Support: the device's details are a page of their own, as in the Hue app. */
   b.appendChild(hmLabel(_T("app_support")));
   b.appendChild(hmGroup([hmRow({ icon: "info", title: _T("hm_device_info"), tap: "app-devinfo:" + id })]));
@@ -641,7 +648,7 @@ var HM_PICKS = {
     },
     tip: "hm_pw_tip",
     icon: function (v) {
-      return { safety: "bright", last_on_state: "undo", powerfail: "bolt", custom: "palette" }[v] || "bolt";
+      return { safety: "bright", last_on_state: "undo", powerfail: "i_bolt", custom: "rec" }[v] || "i_bolt";
     },
   },
   "hue-or": {
@@ -689,6 +696,8 @@ function hmPick(kind) {
             },
           });
           if (cfg.icon) row.classList.add("discic");
+          /* the Hue app draws its warm white and the custom colour as gold discs, the other choices as black ones */
+          if (v === "safety" || v === "custom") row.classList.add("goldic");
           return row;
         })
       )
@@ -864,70 +873,131 @@ function hmRoutines(b) {
 
 /* ---- entertainment areas ---- */
 
-var HM_END = ["last_state", "off", "pause", "scene"];
+/* What the lights do when a sync stops, as the app draws it: what the lights keep or do, then the app's own scenes (Defaults, Light recipes) as round tiles. A scene tile stands for the scene of that name in the area's rooms; with none, its tile is dimmed. */
+var HM_END_KEEP = [
+  ["pause", "end_pause", "i_minus", "#0c0d11"],
+  ["off", "end_off", "i_off", "#0c0d11"],
+  ["last_state", "end_last_state", "undo", "#0c0d11"],
+];
 
-/* What happens when a sync stops: the area's own setting is staged, and sent when the area is saved. */
+var HM_END_SCENES = [
+  ["hm_end_defaults", [["bright", "end_n_bright", "bright", "linear-gradient(#fff3dd,#fdd57b)"], ["dimmed", "end_n_dimmed", "bright", "linear-gradient(#bf9037,#754b23)"], ["nightlight", "end_n_nightlight", "moon", "linear-gradient(#cd4617,#8a3a23)"]]],
+  [
+    "hm_end_recipes",
+    [
+      ["relax", "end_n_relax", "moon", "linear-gradient(#f6b444,#ffd96a)"],
+      ["read", "end_n_read", "note", "linear-gradient(#f8efaa,#f8d67f)"],
+      ["concentrate", "end_n_concentrate", "target", "linear-gradient(#cff4fa,#94d7dd)"],
+      ["energize", "end_n_energize", "bright", "linear-gradient(#7abcca,#96dce4)"],
+    ],
+  ],
+];
+
+/* The scene of the area's rooms that has an app scene's name: the one with most of the area's lights. */
+function hmEndSceneOf(x, scenes, name) {
+  var mine = hpAreaLights(x).map(function (l) {
+      return l.light;
+    }),
+    best = null,
+    score = -1;
+  scenes.forEach(function (s) {
+    if (!s.group_id || String(s.name || "").toLowerCase() !== name) return;
+    var n = (s.lights || []).filter(function (l) {
+      return mine.indexOf(l) >= 0;
+    }).length;
+    if (n > score) {
+      best = s;
+      score = n;
+    }
+  });
+  return best;
+}
+
+function hmEndTile(label, icon, fill, tap) {
+  var t = mk("button", "hm-etile" + (tap ? "" : " none"), "<span class='hm-etdisc'></span><b></b>");
+  t.type = "button";
+  t.querySelector(".hm-etdisc").style.background = fill;
+  t.querySelector(".hm-etdisc").innerHTML = svg(icon);
+  t.querySelector("b").textContent = label;
+  if (tap) t.addEventListener("click", tap);
+  else t.disabled = true;
+  return t;
+}
+
 function hmEnd(b, id) {
   hmBox(b);
   hmGuard(hmdKey("area", id), true);
-  hmLoad(b, ["entertainment_areas", "scenes"], function (box) {
+  hmLoad(b, ["entertainment_areas", "scenes"], function (box, r) {
     var x = hmEntArea(id);
     if (!x) {
       box.appendChild(hmCallout(_T("nothing_found")));
       return;
     }
-    box.appendChild(
-      hmGroup(
-        HM_END.map(function (v) {
-          return hmRow({
-            title: _T("end_" + v),
-            sub: _T("hm_end_" + v),
-            check: function () {
-              return hmAreaEnd(x).end_state === v;
-            },
-            tap: function () {
-              if (v === "scene") {
-                showPopup("hue-escene:" + id, true);
-                return;
-              }
-              hmdStage(hmdKey("area", id), "end", { end_state: v }, { end_state: x.end_state || "last_state" });
-              popBack();
-            },
-          });
-        })
-      )
-    );
-  });
-}
-
-function hmEndScene(b, id) {
-  hmBox(b);
-  hmGuard(hmdKey("area", id), true);
-  hmLoad(b, ["entertainment_areas", "scenes"], function (box, r) {
-    var x = hmEntArea(id),
-      scenes = (r.scenes || []).filter(function (s) {
-        return s.group_id;
+    var scenes = r.scenes || [],
+      chosen = [],
+      ask = mk("p", "hm-eask");
+    ask.appendChild(document.createTextNode(_T("hm_end_ask_1")));
+    ask.appendChild(mk("b", "")).textContent = _T("hm_end_ask_2");
+    ask.appendChild(document.createTextNode(_T("hm_end_ask_3")));
+    box.appendChild(ask);
+    /* the tile that stands for what the area does now is the white one */
+    function paint() {
+      chosen.forEach(function (c) {
+        c.tile.classList.toggle("on", c.is(hmAreaEnd(x)));
       });
-    if (!x) {
-      box.appendChild(hmCallout(_T("nothing_found")));
-      return;
     }
-    if (!scenes.length) box.appendChild(hmCallout(_T("nothing_found")));
-    box.appendChild(
-      hmGroup(
-        scenes.map(function (s) {
-          return hmRow({
-            icon: "scene",
-            title: s.name,
-            tap: function () {
-              hmdStage(hmdKey("area", id), "end", { end_state: "scene", scene: s.id }, { end_state: x.end_state || "last_state" });
-              popBack();
-              popBack();
-            },
-          });
-        })
-      )
-    );
+    function add(grid, label, icon, fill, is, value) {
+      var tile = hmEndTile(
+        label,
+        icon,
+        fill,
+        value &&
+          function () {
+            hmdStage(hmdKey("area", id), "end", value, { end_state: x.end_state || "last_state" });
+            paint();
+          }
+      );
+      chosen.push({ tile: tile, is: is });
+      grid.appendChild(tile);
+    }
+    function section(title) {
+      box.appendChild(mk("div", "hm-esec")).textContent = _T(title);
+      var grid = mk("div", "hm-egrid");
+      box.appendChild(grid);
+      return grid;
+    }
+    function addScenes(grid, list) {
+      list.forEach(function (k) {
+        var s = hmEndSceneOf(x, scenes, k[0]);
+        add(
+          grid,
+          _T(k[1]),
+          k[2],
+          k[3],
+          function (now) {
+            return !!s && now.end_state === "scene" && now.scene === s.id;
+          },
+          s && { end_state: "scene", scene: s.id, name: _T(k[1]) }
+        );
+      });
+    }
+    /* the app puts the three ways of ending and the three Defaults scenes under one heading */
+    var defaults = section("hm_end_defaults");
+    HM_END_KEEP.forEach(function (k) {
+      add(
+        defaults,
+        _T(k[1]),
+        k[2],
+        k[3],
+        function (now) {
+          return now.end_state === k[0];
+        },
+        { end_state: k[0] }
+      );
+    });
+    addScenes(defaults, HM_END_SCENES[0][1]);
+    addScenes(section("hm_end_recipes"), HM_END_SCENES[1][1]);
+    paint();
   });
 }
 
@@ -1451,21 +1521,20 @@ HP_PAGES["hue-apps"] = ["hm_applications", "lock", hmApps];
 HP_PAGES["hue-routines"] = ["routines_and_automations", "clock", hmRoutines];
 HP_PAGES["hue-end"] = ["hm_when_sync_stops", "target", hmEnd];
 HP_PAGES["hue-perf"] = ["hm_performance", "target", hmPerf];
-HP_PAGES["hue-escene"] = ["hp_scene", "scene", hmEndScene];
 HP_PAGES["hue-motion"] = ["hm_motionaware_areas", "motion", hmMotion];
 
 /* ---- a light's name and type, its device info (the Hue app's Light settings), and the lights a button acts on ---- */
 
 /* The icon types of the bridge (a light's archetype) in the groups the Hue app lists them under, each with the icon drawn for it here. */
 var HP_ARCHETYPES = [
-  ["app_type_table", "lamp", ["table_shade", "flexible_lamp", "table_wash"]],
-  ["app_type_floor", "floor", ["floor_shade", "floor_lantern", "bollard"]],
-  ["app_type_pendant", "ceiling", ["pendant_round", "pendant_long", "pendant_spot"]],
-  ["app_type_ceiling", "ceiling", ["ceiling_round", "ceiling_square", "ceiling_horizontal", "ceiling_tube", "recessed_ceiling", "single_spot", "double_spot"]],
-  ["app_type_wall", "light", ["wall_shade", "wall_lantern", "wall_spot", "wall_washer", "up_and_down", "up_and_down_up", "up_and_down_down"]],
-  ["app_type_outdoor", "light", ["ground_spot", "recessed_floor", "flood_bulb", "string_light"]],
-  ["app_type_hue", "strip", ["hue_lightstrip", "hue_lightstrip_tv", "hue_lightstrip_pc", "hue_play", "hue_play_wallwasher", "hue_tube", "hue_signe", "hue_go", "hue_iris", "hue_bloom", "hue_centris", "twilight"]],
-  ["app_type_bulbs", "light", ["classic_bulb", "sultan_bulb", "spot_bulb", "candle_bulb", "luster_bulb", "vintage_bulb", "vintage_candle_bulb", "edison_bulb", "ellipse_bulb", "triangle_bulb", "small_globe_bulb", "large_globe_bulb"]],
+  ["app_type_table", "i_table", ["table_shade", "flexible_lamp", "table_wash"]],
+  ["app_type_floor", "i_floor", ["floor_shade", "floor_lantern", "bollard"]],
+  ["app_type_pendant", "i_pendant", ["pendant_round", "pendant_long", "pendant_spot"]],
+  ["app_type_ceiling", "i_ceiling", ["ceiling_round", "ceiling_square", "ceiling_horizontal", "ceiling_tube", "recessed_ceiling", "single_spot", "double_spot"]],
+  ["app_type_wall", "i_bulb", ["wall_shade", "wall_lantern", "wall_spot", "wall_washer", "up_and_down", "up_and_down_up", "up_and_down_down"]],
+  ["app_type_outdoor", "i_bulb", ["ground_spot", "recessed_floor", "flood_bulb", "string_light"]],
+  ["app_type_hue", "i_strip", ["hue_lightstrip", "hue_lightstrip_tv", "hue_lightstrip_pc", "hue_play", "hue_play_wallwasher", "hue_tube", "hue_signe", "hue_go", "hue_iris", "hue_bloom", "hue_centris", "twilight"]],
+  ["app_type_bulbs", "i_bulb", ["classic_bulb", "sultan_bulb", "spot_bulb", "candle_bulb", "luster_bulb", "vintage_bulb", "vintage_candle_bulb", "edison_bulb", "ellipse_bulb", "triangle_bulb", "small_globe_bulb", "large_globe_bulb"]],
   ["app_type_other", "plug", ["plug", "christmas_tree"]],
 ];
 
@@ -1474,7 +1543,20 @@ function hmLightType(id) {
   return window.HueHost && window.HueHost.lightType ? window.HueHost.lightType(id) : null;
 }
 
+/* What the Hue app draws for a type of its own, where the group's icon is not the one: the Hue Play is a bar, the Iris a tilted bowl, the flexible lamp has an arm, the tube is a tube. */
+var HP_ARCHETYPE_ICON = {
+  hue_play: "i_bar",
+  hue_play_wallwasher: "i_bar",
+  hue_tube: "i_tube",
+  hue_iris: "i_iris",
+  hue_bloom: "i_iris",
+  hue_go: "i_iris",
+  hue_centris: "i_iris",
+  flexible_lamp: "i_desk",
+};
+
 function hpArchetypeIcon(type) {
+  if (HP_ARCHETYPE_ICON[type]) return HP_ARCHETYPE_ICON[type];
   var found = HP_ARCHETYPES.filter(function (g) {
     return g[2].indexOf(type) >= 0;
   })[0];

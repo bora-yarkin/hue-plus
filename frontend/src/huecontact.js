@@ -116,7 +116,7 @@ function hpctDisc(r, value) {
     return x.id === value;
   })[0];
   if (s) return { disc: hpDiscOf(s.colours) };
-  return { icon: { all_off: "power", do_nothing: "minus", previous_state: "back", bright: "bright" }[value] || "palette" };
+  return { icon: { all_off: "i_off", do_nothing: "i_minus", previous_state: "undo", bright: "bright" }[value] || "palette" };
 }
 
 function hpctRow(r, title, value, tap) {
@@ -268,8 +268,24 @@ function hpctPage(b, id, draw) {
   });
 }
 
+/* A sentence with one phrase in bold, written as the app writes it: no box around it. */
+function hpctText(key, boldKey, big) {
+  var p = mk("div", big ? "pintro big" : "pintro small"),
+    full = _T(key),
+    bold = _T(boldKey),
+    at = full.indexOf(bold);
+  if (at < 0) {
+    p.textContent = full;
+    return p;
+  }
+  p.appendChild(document.createTextNode(full.slice(0, at)));
+  p.appendChild(mk("b", "")).textContent = bold;
+  p.appendChild(document.createTextNode(full.slice(at + bold.length)));
+  return p;
+}
+
 function hpctChoice(title, on, pick) {
-  return hmRow({ title: title, radio: true, check: on, tap: pick });
+  return hmRow({ title: title, check: on, tap: pick });
 }
 
 function hpctLightsPage(b, id) {
@@ -304,7 +320,7 @@ function hpctLightsPage(b, id) {
 function hpctOpenPage(b, id) {
   hpctPage(b, id, function (box, r, draft) {
     hpctFollow("hue-ct-open:" + id, draft);
-    box.appendChild(hmCallout(_T("ct_open_hint")));
+    box.appendChild(hpctText("ct_open_hint", "ct_open_hint_bold", true));
     box.appendChild(hmLabel(_T("hm_behavior")));
     var group = hpctGroup(r, draft.group);
     box.appendChild(hmGroup([hpctRow(r, group ? group.name : "", draft.open, "hue-ct-act:" + id + "|open")]));
@@ -335,7 +351,6 @@ function hpctClosePage(b, id) {
         hmRow({
           title: _T("ct_after_set_time"),
           val: draft.mode === "after" ? hpctMinutes(draft.after) : "",
-          radio: true,
           check: function () {
             return draft.mode === "after";
           },
@@ -350,7 +365,7 @@ function hpctClosePage(b, id) {
     if (draft.mode !== "closed") return;
     box.appendChild(hmLabel(_T("ct_open_timeout")));
     box.appendChild(hmGroup([hmRow({ title: _T("ct_duration"), val: draft.timeout ? hpctMinutes(draft.timeout) : _T("ct_disabled"), tap: "hue-ct-timeout:" + id })]));
-    box.appendChild(hmCallout(_T("ct_timeout_hint")));
+    box.appendChild(hpctText("ct_timeout_hint", "ct_timeout_hint_bold", false));
   });
 }
 
@@ -402,35 +417,34 @@ function hpctActPage(b, key) {
     id = p[0],
     part = p[1] === "close" ? "close" : "open";
   hpctPage(b, id, function (box, r, draft) {
-    function choice(title, value, look) {
-      var row = hpDiscRow(Object.assign({ title: title, tap: function () {
-        draft[part] = value;
-        popBack();
-      } }, look || hpctDisc(r, value)));
-      row.classList.toggle("chosen", draft[part] === value);
-      return row;
+    /* what the sensor does is a tile, the chosen one white, as the app draws the choices of its lights */
+    var grid;
+    function tile(title, value) {
+      var look = hpctDisc(r, value),
+        t = hmEndTile(title, look.icon || "i_off", look.disc || (value === "bright" ? "linear-gradient(#fff3dd,#fdd57b)" : "#0c0d11"), function () {
+          draft[part] = value;
+          popBack();
+        });
+      if (look.disc) t.querySelector(".hm-etdisc").innerHTML = "";
+      t.classList.toggle("on", draft[part] === value);
+      grid.appendChild(t);
     }
     var scenes = hpctScenes(r, draft.group);
     if (scenes.length) {
       box.appendChild(hmLabel(_T("ct_my_scenes")));
-      box.appendChild(
-        hmGroup(
-          scenes.map(function (s) {
-            return choice(s.name, s.id);
-          })
-        )
-      );
+      grid = mk("div", "hm-egrid hm-egrid2");
+      scenes.forEach(function (s) {
+        tile(s.name, s.id);
+      });
+      box.appendChild(grid);
     }
     box.appendChild(hmLabel(_T("ct_suggestions")));
-    box.appendChild(
-      hmGroup(
-        (hpctBright(r, draft.group) ? [] : [choice(_T("ct_bright"), "bright")]).concat([
-          choice(_T("dv_off"), "all_off"),
-          choice(_T("hm_do_nothing"), "do_nothing"),
-          choice(_T("ct_last_on_state"), "previous_state"),
-        ])
-      )
-    );
+    grid = mk("div", "hm-egrid hm-egrid2");
+    if (!hpctBright(r, draft.group)) tile(_T("ct_bright"), "bright");
+    tile(_T("dv_off"), "all_off");
+    tile(_T("hm_do_nothing"), "do_nothing");
+    tile(_T("ct_last_on_state"), "previous_state");
+    box.appendChild(grid);
   });
 }
 

@@ -4,6 +4,30 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.28.2] - 2026-12-02
+
+### Fixed
+
+- The Automations tab lists only automations (wake up, go to sleep, coming home, leaving home, mimic presence, timer, schedule). It also listed what the bridge keeps for a device's settings (a contact sensor, a switch) and for an entertainment area (its *When sync stops* setting, which the bridge keeps as a behaviour named `state_after_streaming`); those are on the device's page in its room and on the area's page.
+- The switch on an automation's card has its knob in the middle of the switch: the card's text style moved it down by 2 px.
+- Deleting an area or a room, and hiding one, closed nothing and raised an error: the pages called a function the panel does not give them (`closePopup`); they use `closeSheet`.
+- Questions the panel asks itself (leaving an area with changes that are not saved, confirming a delete) no longer fail: the panel could not open their sheet.
+- DONE on a page opened from another page of the popup goes back to that page, as the X does, instead of closing the whole popup.
+
+### Added
+
+- A room or zone can be hidden (the more menu of its page: *Hide room*, *Hide zone*). Home lists the hidden ones under *Hidden*, folded behind a round button; the choice is kept on the device. Hue Plus does this itself: the bridge has no such setting.
+- Press and hold a light's tile on the room page and it becomes a brightness slider until you let go, as in the Hue app (the wheel need not be open).
+
+### Changed
+
+- The large headings are set in Montserrat Bold (SIL Open Font License, bundled in `frontend/fonts/`), the free face closest to the Hue app's.
+- The icons of light types, rooms, Settings and sensors are solid shapes like the Hue app's, and each light shows the icon of its type (Hue Play bar, pendant, Iris, flexible lamp, floor lamp, tube, strip, bulb). Colours of tiles, cards and the page bar are measured on the app's screens; a page's bar casts a shadow and its first block starts below a dark gap.
+- *Add* on a room is the app's page (a heading and four large tiles); *New automation* shows the kinds as large cards; a contact sensor's pages use the right-hand check mark and plain hint texts, and its behavior choice is tiles; *Light placement* and the area page show the lights' own icons in a lighter band.
+- A lit light tile and a lit room card are shaded from top to bottom as the Hue app's are (measured on its screenshots), the colour of a white is the Hue app's, and the text and icons on a lit light tile are white.
+- *When sync stops* on an entertainment area is drawn as the Hue app draws it: the question, then tiles (Pause on last light, Off, Last on state; the app's Bright, Dimmed and Nightlight scenes; the Light recipes Relax, Read, Concentrate and Energize), the chosen one white. A scene tile stands for the scene of that name in the area's rooms and is dimmed when there is none. The area's page shows the choice in words with its picture in a dark square, an area made for a screen has the TV icon, and *Delete* is a dark red button.
+- Screens compared side by side with the Hue app's and brought closer: the MotionAware wizard (room art, the choice as a radio with Next, the name hint), the press options and switch pages, Add a scene (solid icons, compact tiles), the room's action sheet and the blurred page behind sheets, the start-choice rows of the automation wizard, the light placement chips (blue to place, slate once placed, lilac when picked), the effect settings page (variant name, *Behavior settings*, flat rows, red *Reset effect*), the Sync page (art size, bar text, palette tiles), a room without scenes (*Save your first scene*), and the room icon on a button's selected-lights tile. What cannot be reproduced (Signify's illustrations, the scene gallery, *Security Center* alerts, *My entire home* for a MotionAware area) is listed in `docs/screen-parity.md`.
+
 ## [0.28.1] - 2026-12-02
 
 The changes of 0.28.0, whose release carried the wrong version in its manifest (0.27.1) and was withdrawn.

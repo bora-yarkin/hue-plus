@@ -343,7 +343,7 @@ function hpEditOnBridge(area, after) {
 /* The lights that can be put in a bridge area: the Hue Plus lights (the ones Hue lights, not groups). */
 function hpBridgeLights() {
   return hueplus.lights(H()).map(function (id) {
-    return { id: id, name: hpEntityLabel(id), icon: "lamp" };
+    return { id: id, name: hpEntityLabel(id), icon: hpHueLightIcon(A(id).hue_light_id) };
   });
 }
 

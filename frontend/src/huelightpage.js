@@ -23,7 +23,7 @@ function hpBridgesPage(b) {
     hmGroup([
       hpNoChev(
         hmRow({
-          icon: "plug",
+          icon: "s_bridge",
           title: function () {
             return (HM.bridge && HM.bridge.name) || _T("hue_bridge");
           },

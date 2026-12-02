@@ -152,9 +152,11 @@ function hpSyColorCard(E) {
         t = mk("div", "sytile" + (V_(E.palette) === name ? " on" : ""), "<span class='dc'></span><b></b>"),
         dc = t.querySelector(".dc");
       t.querySelector("b").textContent = name === "auto" ? _T("app_automatic") : cap(name);
+      /* a palette is a dark tile with a round picture of its colours above its name (the app draws a photo there); the chosen one is filled with its colours */
+      var fill = name === "auto" ? "linear-gradient(160deg,#9ee8c8,#a58cf0 55%,#b0366f)" : grad ? grad.replace("90deg", "160deg") : "#555";
       if (name === "auto") dc.innerHTML = HP_AUTO_MARK;
-      else dc.style.background = grad || "#555";
-      if (V_(E.palette) === name) t.style.background = name === "auto" ? "linear-gradient(160deg,#9ee8c8,#a58cf0 55%,#b0366f)" : grad ? grad.replace("90deg", "160deg") : "";
+      else dc.style.background = fill;
+      if (V_(E.palette) === name) t.style.background = fill;
       hpActive(t, function () {
         call("select", "select_option", { entity_id: E.palette, option: name });
         close();
@@ -301,8 +303,8 @@ function hpSpotifyScreen(outer, id, E) {
   );
   var bar = mk("div", "sybar"),
     what = mk("div", "sywhat", "<span class='sc'>" + HP_SPOTIFY_MARK + "</span><i></i><b></b>"),
-    go = mk("button", "sygo", svg("syncring")),
-    wh = mk("button", "sywhere", "<span class='sc'>" + svg("lights") + "</span><i></i><b></b>");
+    go = mk("button", "sygo", svg("s_sync")),
+    wh = mk("button", "sywhere", "<span class='sc'>" + svg("i_huebulb") + "</span><i></i><b></b>");
   what.querySelector("i").textContent = _T("app_what");
   what.querySelector("b").textContent = "Spotify";
   wh.querySelector("i").textContent = _T("app_where");
