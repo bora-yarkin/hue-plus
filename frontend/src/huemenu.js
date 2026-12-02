@@ -1524,14 +1524,14 @@ HP_PAGES["hue-motion"] = ["hm_motionaware_areas", "motion", hmMotion];
 
 /* The icon types of the bridge (a light's archetype) in the groups the Hue app lists them under, each with the icon drawn for it here. */
 var HP_ARCHETYPES = [
-  ["app_type_table", "lamp", ["table_shade", "flexible_lamp", "table_wash"]],
-  ["app_type_floor", "floor", ["floor_shade", "floor_lantern", "bollard"]],
-  ["app_type_pendant", "ceiling", ["pendant_round", "pendant_long", "pendant_spot"]],
-  ["app_type_ceiling", "ceiling", ["ceiling_round", "ceiling_square", "ceiling_horizontal", "ceiling_tube", "recessed_ceiling", "single_spot", "double_spot"]],
-  ["app_type_wall", "light", ["wall_shade", "wall_lantern", "wall_spot", "wall_washer", "up_and_down", "up_and_down_up", "up_and_down_down"]],
-  ["app_type_outdoor", "light", ["ground_spot", "recessed_floor", "flood_bulb", "string_light"]],
-  ["app_type_hue", "strip", ["hue_lightstrip", "hue_lightstrip_tv", "hue_lightstrip_pc", "hue_play", "hue_play_wallwasher", "hue_tube", "hue_signe", "hue_go", "hue_iris", "hue_bloom", "hue_centris", "twilight"]],
-  ["app_type_bulbs", "light", ["classic_bulb", "sultan_bulb", "spot_bulb", "candle_bulb", "luster_bulb", "vintage_bulb", "vintage_candle_bulb", "edison_bulb", "ellipse_bulb", "triangle_bulb", "small_globe_bulb", "large_globe_bulb"]],
+  ["app_type_table", "i_table", ["table_shade", "flexible_lamp", "table_wash"]],
+  ["app_type_floor", "i_floor", ["floor_shade", "floor_lantern", "bollard"]],
+  ["app_type_pendant", "i_pendant", ["pendant_round", "pendant_long", "pendant_spot"]],
+  ["app_type_ceiling", "i_ceiling", ["ceiling_round", "ceiling_square", "ceiling_horizontal", "ceiling_tube", "recessed_ceiling", "single_spot", "double_spot"]],
+  ["app_type_wall", "i_bulb", ["wall_shade", "wall_lantern", "wall_spot", "wall_washer", "up_and_down", "up_and_down_up", "up_and_down_down"]],
+  ["app_type_outdoor", "i_bulb", ["ground_spot", "recessed_floor", "flood_bulb", "string_light"]],
+  ["app_type_hue", "i_strip", ["hue_lightstrip", "hue_lightstrip_tv", "hue_lightstrip_pc", "hue_play", "hue_play_wallwasher", "hue_tube", "hue_signe", "hue_go", "hue_iris", "hue_bloom", "hue_centris", "twilight"]],
+  ["app_type_bulbs", "i_bulb", ["classic_bulb", "sultan_bulb", "spot_bulb", "candle_bulb", "luster_bulb", "vintage_bulb", "vintage_candle_bulb", "edison_bulb", "ellipse_bulb", "triangle_bulb", "small_globe_bulb", "large_globe_bulb"]],
   ["app_type_other", "plug", ["plug", "christmas_tree"]],
 ];
 
@@ -1540,7 +1540,20 @@ function hmLightType(id) {
   return window.HueHost && window.HueHost.lightType ? window.HueHost.lightType(id) : null;
 }
 
+/* What the Hue app draws for a type of its own, where the group's icon is not the one: the Hue Play is a bar, the Iris a tilted bowl, the flexible lamp has an arm, the tube is a tube. */
+var HP_ARCHETYPE_ICON = {
+  hue_play: "i_bar",
+  hue_play_wallwasher: "i_bar",
+  hue_tube: "i_tube",
+  hue_iris: "i_iris",
+  hue_bloom: "i_iris",
+  hue_go: "i_iris",
+  hue_centris: "i_iris",
+  flexible_lamp: "i_desk",
+};
+
 function hpArchetypeIcon(type) {
+  if (HP_ARCHETYPE_ICON[type]) return HP_ARCHETYPE_ICON[type];
   var found = HP_ARCHETYPES.filter(function (g) {
     return g[2].indexOf(type) >= 0;
   })[0];

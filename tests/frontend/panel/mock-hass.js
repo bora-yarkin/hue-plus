@@ -124,6 +124,14 @@ export function makeHass(query) {
       { id: "scene-6", name: "Desk Light", group_id: "room-1", group_type: "room", lights: ["light-1"], speed: 0.5, auto_dynamic: false, colours: [{ mirek: 350 }] },
       { id: "scene-7", name: "Bright", group_id: "room-1", group_type: "room", lights: ["light-1"], speed: 0.5, auto_dynamic: false, colours: [{ mirek: 233 }] },
     ],
+    lights: [
+      { id: "hl-desk_lamp", name: "Desk Lamp", archetype: "flexible_lamp" },
+      { id: "hl-shelf_strip", name: "Shelf Strip", archetype: "hue_lightstrip" },
+      { id: "hl-floor_lamp", name: "Floor Lamp", archetype: "floor_shade" },
+      { id: "hl-bed_light", name: "Bed Light", archetype: "hue_play" },
+      { id: "hl-ceiling_light", name: "Ceiling Light", archetype: "pendant_round" },
+      { id: "hl-desk_top", name: "Desk Top", archetype: "hue_iris" },
+    ],
     entertainment_areas: [
       {
         id: "area-1", name: "TV", type: "screen", end_state: "last_state", performance: "auto", performance_light: null,

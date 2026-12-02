@@ -61,7 +61,9 @@
 
   /* An icon: this plugin's own when Home Control has none of that name, else the dashboard's. */
   function hpIcon(name) {
-    return HP_EXTRA_ICONS[name] ? "<svg viewBox='0 0 24 24'>" + HP_EXTRA_ICONS[name] + "</svg>" : HC.icon(name);
+    var extra = HP_EXTRA_ICONS[name];
+    if (!extra) return HC.icon(name);
+    return extra.indexOf("<!--f-->") === 0 ? "<svg class='fl' viewBox='0 0 24 24'>" + extra.slice(8) + "</svg>" : "<svg viewBox='0 0 24 24'>" + extra + "</svg>";
   }
 
   /* What the dashboard keeps in variables is read when it is needed. */

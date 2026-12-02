@@ -82,7 +82,8 @@
   }
 
   function svg(name) {
-    return "<svg viewBox='0 0 24 24'>" + (HOST_ICONS[name] || HOST_ICONS.info) + "</svg>";
+    var body = HOST_ICONS[name] || HOST_ICONS.info;
+    return body.indexOf("<!--f-->") === 0 ? "<svg class='fl' viewBox='0 0 24 24'>" + body.slice(8) + "</svg>" : "<svg viewBox='0 0 24 24'>" + body + "</svg>";
   }
 
   function ic(name) {

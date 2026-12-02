@@ -297,11 +297,13 @@ function hpLightIcon(lid) {
   var byType = hpArchetypeIcon(hpArchetypeOf(lid));
   if (byType) return byType;
   var n = String(A(lid).friendly_name || "").toLowerCase();
-  if (/strip|tube|play|gradient/.test(n)) return "strip";
-  if (/ceiling|pendant|top/.test(n)) return "ceiling";
-  if (/floor/.test(n)) return "floor";
-  if (/desk|table|lamp/.test(n)) return "lamp";
-  return "light";
+  if (/tube/.test(n)) return "i_tube";
+  if (/play/.test(n)) return "i_bar";
+  if (/strip|gradient/.test(n)) return "i_strip";
+  if (/ceiling|pendant|top/.test(n)) return "i_pendant";
+  if (/floor/.test(n)) return "i_floor";
+  if (/desk|table|lamp/.test(n)) return "i_desk";
+  return "i_bulb";
 }
 
 /* Every light tile on the page shows the icon its light has now. */

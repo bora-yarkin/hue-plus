@@ -2,7 +2,7 @@
  buttons, small spaced capital labels, a tab bar of five icons, and pages that cover the whole screen with a bar of an X or an arrow, a title and SAVE or DONE. The menu pages of Hue Plus (.hm) read the same tokens. */
 :root{
  --bg:#1b1c20;--bg-warm:#2b2926;--bar:#14151a;--head:#232429;
- --row:#25262a;--row-hi:#2d2e33;--tile:#3a3b3e;--tile-low:#2c2d30;--line:#33343a;
+ --row:#25262a;--row-hi:#2d2e33;--tile:#303135;--tile-low:#222325;--line:#33343a;
  --ink:#f4f4f6;--ink2:#a9a9af;--label:#8f8f95;--acc:#2e68f7;
  --gold1:#f9d68a;--gold2:#7f6a45;--gold-ink:#2a2116;
  --f-card:var(--row);--f-raise:var(--row-hi);--f-line:var(--line);--f-line2:#45464d;--ckfg:#fff;--warm:#f6cd72;
@@ -14,6 +14,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 -apple-s
 hue-plus-panel{display:block;height:100vh}
 button{font:inherit;color:inherit}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.fl{fill:currentColor;stroke:none}
 .ic{display:flex;align-items:center;justify-content:center;flex:none}
 .ic svg{width:24px;height:24px}
 
@@ -45,12 +46,12 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .tg.on i{transform:translateX(22px)}
 .tg:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sl{position:relative;height:18px;touch-action:pan-y;cursor:pointer;display:flex;align-items:center}
-.sl:before{content:"";position:absolute;left:0;right:0;height:8px;border-radius:4px;background:rgba(255,255,255,.16)}
+.sl:before{content:"";position:absolute;left:0;right:0;height:8px;border-radius:4px;background:rgba(255,255,255,.07)}
 .sl .kn{position:absolute;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45);left:0}
 
 /* ---- Home: the rooms and zones ---- */
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
-.room{position:relative;background:var(--tile);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:14px;cursor:pointer;min-height:92px;transition:background .25s;color:#fff}
+.room{position:relative;background:#3f3f3d;border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:14px;cursor:pointer;min-height:92px;transition:background .25s;color:#fff}
 .room .rh{display:flex;align-items:center;gap:22px}
 .room .rh .ic svg{width:28px;height:28px}
 .room .rn{flex:1;min-width:0;font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -73,9 +74,9 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .ltiles::-webkit-scrollbar{display:none}
 .ltile{position:relative;flex:none;width:102px;height:158px;border-radius:12px;background:var(--tile);color:#fff;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:background .25s}
 .ltile .up{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 6px 4px;min-height:0}
-.ltile .up .ic svg{width:28px;height:28px}
+.ltile .up .ic svg{width:34px;height:34px}
 .ltile .up b{font-size:12px;font-weight:500;line-height:1.2;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ltile .dn{height:52px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.14)}
+.ltile .dn{height:52px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.035)}
 .ltile.gone{opacity:.5}
 .ltile:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ctiles{display:flex;flex-wrap:wrap;gap:12px}
