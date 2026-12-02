@@ -176,7 +176,13 @@ function lpTrackTick() {
 
 /* The colours of every white wheel: warm at the top, white, cool at the bottom, the same for all lights. A light's own range only decides where on the wheel it sits, so the wheels do not change colour with the lights in a popup (a master with a deep orange bulb used to be red). */
 function lpWhiteWheel() {
-  return "linear-gradient(180deg," + cssRgb(kelvinRgb(2200)) + ",#fff 70%,#d3f0ff)";
+  return (
+    "linear-gradient(180deg," +
+    KELVIN_WHEEL.map(function (s) {
+      return cssRgb(s[1]) + " " + s[0] * 100 + "%";
+    }).join(",") +
+    ")"
+  );
 }
 
 function lpKrange(n) {
@@ -218,7 +224,7 @@ function lpSpot(mode, ref, R, krange, i, count, kelvin) {
     return [R + (many ? 0.16 * R * Math.sin(spread) : 0), R - (many ? 0.16 * R * Math.cos(spread) : 0)];
   }
   var kv = kelvin || (ref ? lpKelvin(ref) : null),
-    y = kv ? Math.max(0, Math.min(2 * R, ((kv - krange[0]) / (krange[1] - krange[0])) * 2 * R)) : R;
+    y = kv ? kelvinPos(kv, krange[0], krange[1]) * 2 * R : R;
   return [R, y];
 }
 
@@ -386,7 +392,7 @@ function lpFinger(circ, mode, krange, count, e) {
   return {
     x: count > 1 ? Math.max(0, Math.min(2 * R, dx + R)) : R,
     y: y,
-    data: { color_temp_kelvin: Math.round((krange[0] + (y / (2 * R)) * (krange[1] - krange[0])) / 10) * 10 },
+    data: { color_temp_kelvin: Math.round(kelvinAt(y / (2 * R), krange[0], krange[1]) / 10) * 10 },
   };
 }
 
@@ -1943,7 +1949,7 @@ function lpFxColourPopup(b, name) {
         d = (st.hs[1] / 100) * R;
       lpPlace(m, R + d * Math.sin(a), R - d * Math.cos(a));
     } else if (mode === "white" && st.k)
-      lpPlace(m, R, Math.max(0, Math.min(2 * R, ((st.k - krange[0]) / (krange[1] - krange[0])) * 2 * R)));
+      lpPlace(m, R, kelvinPos(st.k, krange[0], krange[1]) * 2 * R);
     m.pin.style.visibility = m.dot.style.visibility = (mode === "color" ? st.hs : st.k) ? "" : "hidden";
   }
   function run() {
@@ -2036,12 +2042,6 @@ function lpTileEffect(n) {
   return e ? A(e).effect : "";
 }
 
-/* The colours an effect moves through, from the corner at the top left to the one at the bottom right and back, in the colour it was started in. */
-function lpFxGradient(effect) {
-  var pal = (lpFxCat(effect) || {}).pal || ["#8a8fff", "#ffffff", "#1c1f4a"];
-  return "linear-gradient(135deg," + pal.concat(pal[0]).join(",") + ")";
-}
-
 /* The lights a scene that moves plays on now: the live scenes that run (the engine says which lights each has) and a plugin's scenes that play (Hue's dynamic scenes, when the plugin can say which lights they are on). */
 function lpDynamicLights() {
   var set = {},
@@ -2055,7 +2055,11 @@ function lpDynamicLights() {
     var kind = id.indexOf("scene.") === 0 ? pluginSceneKind(id) : null;
     if (kind && kind.lights && kind.dynamic(id) && kind.active(id))
       (kind.lights(id) || []).forEach(function (e) {
-        set[e] = 1;
+        /* a light that says no scene moves it is believed: a plugin's scene stays the active one while it is held still (its editor) */
+        if (A(e).dynamics !== "none") {
+          set[e] = 1;
+          LPDYNSC[e] = id;
+        }
       });
   });
   return set;
@@ -2109,6 +2113,67 @@ function lpTileDoing(n, dyn) {
     if (w && words.indexOf(w) < 0) words.push(w);
   });
   return words.length > 1 ? _T("tile_mixed") : words[0] || "";
+}
+
+/* Whether a sync plays on a tile: on all of its lights that are on, and on at least one. */
+function lpTileSyncing(n) {
+  var on = lpLeaves(n).filter(function (l) {
+    return isOn(l.cmd[0]);
+  });
+  return (
+    on.length > 0 &&
+    on.every(function (l) {
+      return pluginPlays(l.cmd[0]);
+    })
+  );
+}
+
+/* The scene that moves each light (read when the tiles are drawn) and the colours of each scene, when a plugin can say what they are (asked for once). */
+var LPDYNSC = {},
+  LPSCENECOL = {};
+
+/* The colours of the scenes that run on the lights of a tile; null when a light of the tile plays no scene whose colours are known. */
+function lpTileSceneColours(n, dyn) {
+  var out = [],
+    all = true;
+  lpLeaves(n).forEach(function (l) {
+    var e = l.cmd[0],
+      id = dyn[e] && LPDYNSC[e],
+      cols = id ? LPSCENECOL[id] : null;
+    if (!isOn(e)) return;
+    if (!id) all = false;
+    else if (cols === undefined) {
+      /* asked for once; the tile is drawn again when the colours come */
+      var kind = pluginSceneKind(id);
+      LPSCENECOL[id] = false;
+      if (kind && kind.palette)
+        kind.palette(id, function (c) {
+          LPSCENECOL[id] = c;
+          refresh();
+        });
+      all = false;
+    } else if (!cols) all = false;
+    else
+      cols.forEach(function (c) {
+        if (out.indexOf(c) < 0) out.push(c);
+      });
+  });
+  return all && out.length ? out.slice(0, 6) : null;
+}
+
+/* Colours that move across the layer of a tile, from the top left to the bottom right and back, each tile at a pace of its own (6 to 11 s). No colours: the layer is cleared. */
+function lpLiveGradient(layer, colours) {
+  var key = colours ? colours.join("|") : "";
+  if (layer._key === key) return;
+  layer._key = key;
+  if (!colours) {
+    layer.style.background = layer.style.animationDuration = layer.style.animationDelay = "";
+    return;
+  }
+  layer.style.background = "linear-gradient(135deg," + colours.concat([colours[0]]).join(",") + ")";
+  if (!layer._pace) layer._pace = { d: (6 + Math.random() * 5).toFixed(1) + "s", o: "-" + (Math.random() * 8).toFixed(1) + "s" };
+  layer.style.animationDuration = layer._pace.d;
+  layer.style.animationDelay = layer._pace.o;
 }
 
 /* Pressing and holding a tile turns it into a brightness slider until the finger lets go (what the Hue app does): dragging up or down changes the brightness of its lights from what it was, and on release the tile is as before. The release is not a tap. The switch is left alone, and a finger that moves before the hold is recognised is a scroll of the row. The slider is measured on a recording of the Hue app: it stays put until the finger has moved LP_HOLD_STICK px and then trails it, settling about LP_HOLD_LAG ms behind. */
@@ -2248,6 +2313,23 @@ function lpTileHold(S, n, el) {
   );
 }
 
+/* How much darker a lit tile gets from its top to its bottom (the panel under the switch included), measured on a tile of the Hue app: the share of the colour at 0, 10, ... 100 % of the height. */
+var LP_SHADE = [1, 0.996, 0.978, 0.944, 0.896, 0.848, 0.795, 0.75, 0.69, 0.617, 0.545];
+
+function lpTileGradient(c) {
+  return (
+    "linear-gradient(180deg," +
+    LP_SHADE.map(function (f, i) {
+      return cssRgb(
+        c.map(function (v) {
+          return v * f;
+        })
+      ) + " " + i * 10 + "%";
+    }).join(",") +
+    ")"
+  );
+}
+
 function lpTileColours(n) {
   var one = n.cmd.length === 1 ? lightStops(n.cmd[0]) : null;
   if (one && one.length > 1) return one;
@@ -2319,27 +2401,43 @@ function lpTray(S) {
         grp = S.hier && lpIsGroup(t.n),
         cs = on ? (grp && lpGroupColours(t.n)) || lpTileColours(t.n) : null,
         lum = 0;
-      var fxn = on ? lpTileEffect(t.n) : "";
+      var fxn = on ? lpTileEffect(t.n) : "",
+        sync = on && lpTileSyncing(t.n),
+        /* what moves across the tile: the colours of the scene that runs, or those of the effect */
+        live = !on || sync ? null : fxn ? (lpFxCat(fxn) || {}).pal || null : lpTileSceneColours(t.n, dyn);
       t.el.classList.toggle("on", on);
       t.el.classList.toggle("picked", lpTileSel(S, t.n));
-      t.el.classList.toggle("fx", !!fxn);
-      if (fxn) {
-        t.fxl.style.background = lpFxGradient(fxn);
-        t.fxl.style.filter = lpFxTint(fxn, lpFxLook(LPFXRUN[fxn] || fxn));
+      t.el.classList.toggle("fx", !!live);
+      t.el.classList.toggle("syncglow", sync);
+      if (sync) {
+        /* the glow and the panel are in the style sheet (.syncglow) */
+        lpLiveGradient(t.fxl, null);
+        t.fxl.style.background = "";
+        t.fxl.style.filter = "";
         t.el.style.background = "";
         t.el.classList.remove("lt");
         return;
       }
+      if (live) {
+        lpLiveGradient(t.fxl, live);
+        t.fxl.style.filter = fxn ? lpFxTint(fxn, lpFxLook(LPFXRUN[fxn] || fxn)) : "";
+        t.el.style.background = "";
+        t.el.classList.remove("lt");
+        return;
+      }
+      lpLiveGradient(t.fxl, null);
       if (cs) {
         lum = cs.reduce(function (s, c) {
           return s + (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
         }, 0) / cs.length;
-        t.el.style.background =
-          cs.length > 1
-            ? "linear-gradient(" + (grp ? "135deg" : "180deg") + "," + cs.map(cssRgb).join(",") + ")"
-            : "linear-gradient(180deg," + cssRgb(cs[0]) + "," + cssRgb(cs[0].map(function (v) {
-                return v * 0.86;
-              })) + ")";
+        /* the colours of a tile that shows several move across it, as those of an effect do */
+        if (cs.length > 1) {
+          lpLiveGradient(t.fxl, cs.map(cssRgb));
+          t.fxl.style.filter = "";
+          t.el.classList.add("fx");
+          t.el.style.background = "";
+        } else
+          t.el.style.background = lpTileGradient(cs[0]);
       } else t.el.style.background = "";
       t.el.classList.toggle("lt", !!cs && lum > 0.62);
     });

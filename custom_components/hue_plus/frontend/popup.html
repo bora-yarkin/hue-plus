@@ -64,22 +64,8 @@ body.orienting .ae-tray,body.orienting .hp-orient,body.orienting #body>.seg{disp
 .hp-ochoice.on{box-shadow:inset 0 0 0 2px #2e68f7}
 /* the pins of the lights glow, as the app draws them */
 body.areamode .ae-dot{filter:drop-shadow(0 0 4px rgba(127,167,255,.85))}
-/* The row of lights is the room page's row, moved: the same tiles (size, gaps, look, the gold of a light that is on, the switch) at the same place sideways, so the row that slides here and the
- row the room page shows are one to the eye. */
+/* The row of lights sits level with the page's margins. */
 .lp-tray{gap:11px;margin:0 -16px 0;padding:0 11px;scroll-padding:0 11px}
-.lp-tile{flex:0 0 93px;height:146px;border-radius:12px;padding:0 6px 51px;gap:8px;justify-content:center;background:#3a3b3e!important;color:#fff;overflow:hidden;box-shadow:none}
-.lp-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:51px;background:rgba(0,0,0,.14);pointer-events:none}
-.lp-tile>svg{width:28px;height:28px;stroke-width:1.8}
-.lp-tn{flex:0 0 auto;font-size:12px;font-weight:500;display:block;white-space:nowrap;text-overflow:ellipsis}
-.lp-sw{position:absolute;left:50%;bottom:12px;margin-left:-23px;width:46px;height:27px;z-index:1;background:rgba(255,255,255,.2)}
-.lp-sw i{left:3px;top:3px;width:21px;height:21px;background:#fff}
-.lp-tile.on .lp-sw i{transform:translateX(19px)}
-.lp-tile.on,.lp-tile.on.lt{background:linear-gradient(180deg,#fbdb90,#d6ab5b)!important;color:#2a2116;text-shadow:none}
-.lp-tile.on .lp-sw,.lp-tile.on.lt .lp-sw{background:rgba(70,52,12,.35)}
-.lp-tile.on::after{background:rgba(70,52,12,.16)}
-.lp-tile .lp-tfx{display:none!important}
-.lp-tile.picked{box-shadow:inset 0 0 0 2.5px #fff}
-@supports (corner-shape:squircle){.lp-tile{border-radius:18px;corner-shape:squircle}}
 /* never the dashboard's large display */
 body.lg .wrap{zoom:1!important}
 </style>
