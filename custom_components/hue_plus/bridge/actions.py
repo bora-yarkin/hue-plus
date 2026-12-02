@@ -522,7 +522,9 @@ async def preview_scene_colors(api, snap, data):
             raise ValueError("No light that is on to give a colour to")
         actions = payloads.scene_recolor(scene, free, "shuffle", gradient=_gradient_lights(snap), coloured=_colour_lights(snap))
         for item in actions:
-            item["action"] = {key: value for key, value in item["action"].items() if key != "dimming"}
+            # a light keeps the brightness it has; the scene's own effect comes with the scene's brightness, as sending an effect can change it
+            if "effects_v2" not in item["action"]:
+                item["action"] = {key: value for key, value in item["action"].items() if key != "dimming"}
     else:
         actions = payloads.scene_recolor(
             scene, group["lights"] if mode == "reset" else own, mode, gradient=_gradient_lights(snap), coloured=_colour_lights(snap)

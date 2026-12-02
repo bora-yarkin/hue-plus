@@ -429,7 +429,10 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
         for light in states.values():
             light["on"] = {"on": True}
         states["l2"]["effects_v2"] = {"status": {"effect": "candle"}}
-        picked = {"target": {"rid": "l2", "rtype": "light"}, "action": {"effects_v2": {"action": {"effect": "candle"}}}}
+        picked = {
+            "target": {"rid": "l2", "rtype": "light"},
+            "action": {"dimming": {"brightness": 100}, "effects_v2": {"action": {"effect": "candle"}}},
+        }
         snap.scene[0]["actions"].append(picked)
         # saved on the scene but not in its palette's list: picked by a person, so the shuffle replaces it
         calls, result = await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
@@ -439,6 +442,8 @@ class ActionTests(unittest.IsolatedAsyncioTestCase):
         calls, result = await self.go("preview_scene_colors", {"scene": "Aurora", "lights": ["l1", "l2"]}, snap=snap)
         given = {item["target"]["rid"]: item["action"] for item in result["actions"]}
         self.assertEqual(given["l2"]["effects_v2"], {"action": {"effect": "candle"}})
+        self.assertEqual(given["l2"]["dimming"], {"brightness": 100})
+        self.assertNotIn("dimming", given["l1"])
         self.assertNotIn("no_effect", str(calls))
 
     async def test_saving_never_writes_the_palette_and_its_list_of_effects(self):
