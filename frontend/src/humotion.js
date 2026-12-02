@@ -835,7 +835,7 @@ function hmMotionArea(b, id) {
           ? hmRow({
               icon: "walk",
               title: _T("hmw_motion_sensitivity"),
-              val: function () {
+              sub: function () {
                 return hmwLevelText(level(), svc.sensitivity.sensitivity_max);
               },
               tap: "hue-msens:" + id,
@@ -845,7 +845,7 @@ function hmMotionArea(b, id) {
           ? hmRow({
               icon: "bright",
               title: _T("hmw_daylight_settings"),
-              val: hmwDaylightOn(hmwSlotsFrom(a)) ? _T("hmw_sunrise_sunset") : _T("hmw_disabled"),
+              sub: hmwDaylightOn(hmwSlotsFrom(a)) ? _T("hmw_sunrise_sunset") : _T("hmw_disabled"),
               tap: "hue-mday:" + id,
             })
           : null,

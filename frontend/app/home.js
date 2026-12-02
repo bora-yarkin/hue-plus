@@ -689,7 +689,13 @@ function hpRoomPage(body, id) {
 
   page.appendChild(mk("div", "lb")).textContent = _T("app_my_scenes");
   hpFolderRows(page, id);
-  if (!hpScenesOf(id).length) page.appendChild(mk("div", "empty")).textContent = _T("hw_no_scenes_here");
+  if (!hpScenesOf(id).length) {
+    /* as the app shows a room without scenes: a heading and a line about what a scene is */
+    var none = mk("div", "noscn", "<b></b><span></span>");
+    none.querySelector("b").textContent = _T("app_save_first_scene");
+    none.querySelector("span").textContent = _T("app_save_first_scene_sub");
+    page.appendChild(none);
+  }
 
   hpRoomSections(page, id);
 }

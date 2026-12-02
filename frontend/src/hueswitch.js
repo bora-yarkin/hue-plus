@@ -147,7 +147,12 @@ function hpSwitchPage(b, id) {
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
     part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
-    sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
+    /* the tile shows the kind of room the button controls, as the app does (a bed for a bedroom) */
+    var shown = (r.rooms || []).concat(r.zones || []).filter(function (g) {
+        return g.id === t.ids[0];
+      })[0] || room,
+      icon = shown && (r.zones || []).indexOf(shown) >= 0 ? "target" : hrwIconOf(shown ? shown.archetype : "");
+    sel.querySelector(".ic").innerHTML = svg(icon);
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
     part.appendChild(sel);

@@ -791,6 +791,8 @@ var PLUGIN_STRINGS = {
   "app_control_with_post": "?",
   "app_lights_sub": "Time-based light, scene cycle, single scene, or lights off",
   "app_selected_lights": "Selected lights",
+  "app_save_first_scene": "Save your first scene",
+  "app_save_first_scene_sub": "Scenes are colour and brightness settings for your lights. Tap + to add one.",
   "app_rooms": "Rooms",
   "app_orientation_setup": "Orientation setup",
   "app_orientation_question": "How is your “{name}” positioned in relation to the speakers?",
@@ -5023,7 +5025,12 @@ function hpSwitchPage(b, id) {
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
     part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
-    sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
+    /* the tile shows the kind of room the button controls, as the app does (a bed for a bedroom) */
+    var shown = (r.rooms || []).concat(r.zones || []).filter(function (g) {
+        return g.id === t.ids[0];
+      })[0] || room,
+      icon = shown && (r.zones || []).indexOf(shown) >= 0 ? "target" : hrwIconOf(shown ? shown.archetype : "");
+    sel.querySelector(".ic").innerHTML = svg(icon);
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
     part.appendChild(sel);
@@ -9227,7 +9234,7 @@ function hmMotionArea(b, id) {
           ? hmRow({
               icon: "walk",
               title: _T("hmw_motion_sensitivity"),
-              val: function () {
+              sub: function () {
                 return hmwLevelText(level(), svc.sensitivity.sensitivity_max);
               },
               tap: "hue-msens:" + id,
@@ -9237,7 +9244,7 @@ function hmMotionArea(b, id) {
           ? hmRow({
               icon: "bright",
               title: _T("hmw_daylight_settings"),
-              val: hmwDaylightOn(hmwSlotsFrom(a)) ? _T("hmw_sunrise_sunset") : _T("hmw_disabled"),
+              sub: hmwDaylightOn(hmwSlotsFrom(a)) ? _T("hmw_sunrise_sunset") : _T("hmw_disabled"),
               tap: "hue-mday:" + id,
             })
           : null,

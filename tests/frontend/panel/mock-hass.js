@@ -149,7 +149,7 @@ export function makeHass(query) {
         ],
       },
     ],
-    motion_areas: { candidates: ["dev-lamp", "dev-bed", "dev-cl", "dev-cr"].map((d) => ({ id: "cand-" + d, owner: { rid: d } })), areas: [{ id: "ma-1", metadata: { name: "Hallway" }, enabled: true }] },
+    motion_areas: { candidates: ["dev-lamp", "dev-bed", "dev-cl", "dev-cr"].map((d) => ({ id: "cand-" + d, owner: { rid: d } })), areas: [{ id: "ma-1", metadata: { name: "Hallway" }, enabled: true, health: "healthy", services: [{ rtype: "convenience_area_motion", rid: "msv-1" }] }], services: [{ id: "msv-1", sensitivity: { sensitivity: 2, sensitivity_max: 4 } }] },
     apps: [{ id: "a1", name: "Hue app", last_used: "2026-11-04T21:00:00" }, { id: "a2", name: "Home Assistant", last_used: "2026-11-05T01:12:00" }],
     controls: [
       { id: "dev-door", name: "Wardrobe", model: "Hue secure contact sensor", battery: 100, reachable: true, services: [{ id: "c1", type: "contact", value: "contact", changed: "2026-01-30T11:24:00Z", enabled: true }, { id: "t1", type: "tamper", value: "not_tampered", changed: "2026-01-24T16:01:00Z" }] },

@@ -692,6 +692,8 @@ var PLUGIN_STRINGS = {
   "app_control_with_post": "?",
   "app_lights_sub": "Time-based light, scene cycle, single scene, or lights off",
   "app_selected_lights": "Selected lights",
+  "app_save_first_scene": "Save your first scene",
+  "app_save_first_scene_sub": "Scenes are colour and brightness settings for your lights. Tap + to add one.",
   "app_rooms": "Rooms",
   "app_orientation_setup": "Orientation setup",
   "app_orientation_question": "How is your “{name}” positioned in relation to the speakers?",
