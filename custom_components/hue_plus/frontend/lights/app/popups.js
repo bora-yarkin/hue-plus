@@ -254,8 +254,9 @@ var POPUP_DEFS = {
     };
   },
   "lfxs": function (id) {
+    var variant = lpFxVar(id);
     return {
-      title: _T("effect_settings"),
+      title: variant ? variant.label : _T("effect_settings"),
       icon: "sparkle",
       build: function (b) {
         lpFxSettingsPopup(b, id);

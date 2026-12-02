@@ -744,6 +744,7 @@ var EN = {
   "scene_names_without_area_off": "Names are shown whole",
   "effects": "Effects",
   "effect_settings": "Effect settings",
+  "behavior_settings": "Behavior settings",
   "colour_lights": "Colour lights",
   "custom_colour": "Custom colour",
   "default": "Default",
