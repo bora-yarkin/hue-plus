@@ -4,6 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.28.2] - 2026-12-02
+
+### Fixed
+
+- The Automations tab lists only automations (wake up, go to sleep, coming home, leaving home, mimic presence, timer, schedule). It also listed what the bridge keeps for a device's settings (a contact sensor, a switch) and for an entertainment area (*Light state after streaming*, as `state_after_streaming`); those are on the device's page in its room and on the area's page.
+- The switch on an automation's card has its knob in the middle of the switch: the card's text style moved it down by 2 px.
+
 ## [0.28.1] - 2026-12-02
 
 The changes of 0.28.0, whose release carried the wrong version in its manifest (0.27.1) and was withdrawn.

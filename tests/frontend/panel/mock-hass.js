@@ -111,6 +111,7 @@ export function makeHass(query) {
     automations: [
       { id: "auto-door", name: "Wardrobe", enabled: true, script: "Contact Sensor", status: "running", configuration: { device: { rid: "dev-door", rtype: "device" }, where: [{ group: { rid: "zone-1", rtype: "zone" } }], when: { always: { on_open: { recall_single: [{ action: { recall: { rid: "scene-2", rtype: "scene" } } }] }, on_close: { recall_single: [{ action: "all_off" }] } } } } },
       { id: "auto-1", name: "Wake up", enabled: true, script: "Basic wake up routine", status: "running", configuration: { when: { time_point: { type: "time", time: { hour: 6, minute: 0 } }, recurrence_days: ["wednesday"] } } },
+      { id: "auto-sx", name: "state_after_streaming", enabled: true, script: "Light state after streaming", status: "running", configuration: { end_state: "last_state" } },
       { id: "auto-2", name: "Evening timer", enabled: false, script: "Timers", status: "disabled" },
     ],
     rooms: [{ id: "room-1", name: "Living room", children: [{ id: "dev-lamp", name: "Desk lamp" }, { id: "dev-bed", name: "Bed Light" }, { id: "dev-cl", name: "Ceiling Light L" }, { id: "dev-cr", name: "Ceiling Light R" }, { id: "dev-door", name: "Wardrobe" }, { id: "dev-new", name: "Something new" }], lights: ["light-1", "light-2", "light-3"], light_items: [{ id: "light-1", name: "Desk lamp", archetype: "table_shade" }, { id: "light-2", name: "Floor lamp", archetype: "floor_shade" }, { id: "light-3", name: "Shelf strip", archetype: "hue_lightstrip" }] }],
