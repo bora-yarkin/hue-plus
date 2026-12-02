@@ -16,3 +16,5 @@ sidebar and on the Hue button in a switch's settings. Philips Hue and its logo a
 product the panel controls.
 
 `custom_components/hue_plus/frontend/lights/` began as a copy of the dashboard code of Home Control 0.35.1 (GPL-3.0-or-later, by the same author).
+
+`custom_components/hue_plus/frontend/fonts/Montserrat-Bold.woff2` is Montserrat Bold (the weight 700 of the variable font, cut to Latin and Turkish letters), Copyright 2024 The Montserrat Project Authors, from https://github.com/google/fonts/tree/main/ofl/montserrat, under the SIL Open Font License 1.1 (`fonts/OFL-Montserrat.txt`). It sets the large headings of the panel.
