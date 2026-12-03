@@ -1,14 +1,14 @@
-/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and every automation of the bridge in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
+/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and the bridge's automations in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
  its time and name, the days it repeats, and a switch. A card opens the automation's own page (the Hue Plus menu's); the plus is the new-automation wizard. */
 
 var HP_AUTO_KINDS = [
-  ["wake_up", "app_k_wake_up", "bright"],
-  ["go_to_sleep", "hw_go_to_sleep", "moon"],
+  ["wake_up", "app_k_wake_up", "i_sunrise"],
+  ["go_to_sleep", "hw_go_to_sleep", "i_moon"],
   ["coming_home", "hw_coming_home", "home"],
   ["leaving_home", "hw_leaving_home", "leave"],
   ["mimic_presence", "hw_mimic_presence", "home"],
-  ["timer", "hw_timer", "clock"],
-  ["schedule", "hw_lighting_schedule", "clock"],
+  ["timer", "hw_timer", "i_clock"],
+  ["schedule", "hw_lighting_schedule", "i_clock"],
 ];
 
 var HP_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
@@ -94,24 +94,16 @@ function hpAutomationsTab(box) {
   head.querySelector(".acts .rbt") && head.querySelector(".acts .rbt").classList.add("blue");
   box.appendChild(head);
   hmLoad(box, ["automations"], function (inner, r, again) {
-    var list = r.automations || [];
+    var list = (r.automations || []).filter(hwKindOf);
     if (!list.length) {
       inner.appendChild(mk("div", "empty")).textContent = _T("nothing_found");
       return;
     }
-    /* Every automation of the bridge is listed: the app's kinds first, then one group for each other template it has. */
-    var kinds = HP_AUTO_KINDS.slice(),
-      seen = {};
-    list.forEach(function (x) {
-      var script = x.script || "?";
-      if (hwKindOf(x) || seen[script]) return;
-      seen[script] = true;
-      var named = { "Contact Sensor": ["app_k_contact", "contact"], "Hue Accessories": ["app_k_accessory", "switch"], "Tap Switch": ["app_k_accessory", "switch"] }[script];
-      kinds.push(["script:" + script, named ? named[0] : script, named ? named[1] : "tune"]);
-    });
+    /* Only the app's own kinds of automation are listed (above). What else the bridge keeps as a behaviour (a contact sensor's or a switch's settings, the light state after streaming) belongs to the device or the entertainment area it configures, and is on their pages. */
+    var kinds = HP_AUTO_KINDS;
     kinds.forEach(function (k) {
       var mine = list.filter(function (x) {
-        return k[0].indexOf("script:") === 0 ? !hwKindOf(x) && "script:" + (x.script || "?") === k[0] : hwKindOf(x) === k[0];
+        return hwKindOf(x) === k[0];
       });
       if (!mine.length) return;
       var g = mk("div", "agroup"),

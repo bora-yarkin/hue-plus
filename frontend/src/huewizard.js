@@ -60,7 +60,7 @@ function hwGroups(r) {
   return out;
 }
 
-function hwGroupRows(box, groups, isOn, pick) {
+function hwGroupRows(box, groups, isOn, pick, radio) {
   [["room", "hn_rooms", "home"], ["zone", "hn_zones", "target"]].forEach(function (t) {
     var list = groups.filter(function (g) {
       return g.type === t[0];
@@ -71,7 +71,8 @@ function hwGroupRows(box, groups, isOn, pick) {
       hmGroup(
         list.map(function (g) {
           return hmRow({
-            icon: t[2],
+            icon: radio ? undefined : t[2],
+            radio: !!radio,
             title: g.name,
             sub: cntS(g.lights.length, _T("hm_light"), _T("hm_lights")),
             check: function () {
@@ -138,6 +139,7 @@ function hwMinutesText(n) {
 function hwNamePage(b) {
   if (!hwOpen(b, "hue-wz-name")) return;
   b.appendChild(hmTitle(HW.icon || "edit", HW.nameHeading));
+  if (HW.nameHint) hwHint(b, HW.nameHint);
   var w = mk("div", "hw-field"),
     lab = mk("span", "hw-flabel"),
     inp = mk("input", "hw-input"),
@@ -244,25 +246,35 @@ function hwExisting(a) {
     : null;
 }
 
+/* The colours of each kind's card: the app draws a picture there (a room at dusk, a car in a drive); here the card has the dusk's colours, darker at the foot where the name is. */
+var HW_CARD_COLOURS = {
+  wake_up: ["#4a3a45", "#a37a58"],
+  go_to_sleep: ["#3a1f27", "#8c4a37"],
+  coming_home: ["#2a3447", "#8a6a55"],
+  leaving_home: ["#2b3140", "#6d5a55"],
+  mimic_presence: ["#2f2a40", "#7a5a6a"],
+  timer: ["#233342", "#4d7284"],
+  schedule: ["#2a2f3a", "#5a6270"],
+};
+
 function hwNewAutomation(b) {
   hmBox(b);
-  b.appendChild(hmTitle("plus", _T("hw_what_kind_of_automation")));
+  b.appendChild(hmTitle("", _T("hw_what_kind_of_automation")));
   hwHint(b, _T("hw_what_kind_of_automation_sub"));
-  b.appendChild(
-    hmGroup(
-      HW_AUTOMATIONS.map(function (a) {
-        var have = hwExisting(a);
-        return hmRow({
-          icon: a.icon,
-          title: _T(a.title),
-          sub: have ? _T("hw_one_only") : _T(a.sub),
-          tap: function () {
-            hwStartAutomation(a.kind, have || null);
-          },
-        });
-      })
-    )
-  );
+  var cards = mk("div", "hw-cards");
+  HW_AUTOMATIONS.forEach(function (a) {
+    var have = hwExisting(a),
+      colours = HW_CARD_COLOURS[a.kind] || ["#2a2f3a", "#5a6270"],
+      card = mk("div", "hw-card", "<b></b><i></i>");
+    card.style.background = "linear-gradient(180deg," + colours[1] + "," + colours[0] + ")";
+    card.querySelector("b").textContent = _T(a.title);
+    card.querySelector("i").textContent = have ? _T("hw_one_only") : _T(a.sub);
+    hpActive(card, function () {
+      hwStartAutomation(a.kind, have || null);
+    });
+    cards.appendChild(card);
+  });
+  b.appendChild(cards);
 }
 
 /* The answers of an automation wizard, from a routine on the bridge when it is being changed, else the Hue app's starting values. */
@@ -619,8 +631,8 @@ function hwStartPage(b) {
   }
   b.appendChild(
     hwCards([
-      row(false, "clock", _T("hw_at_a_certain_time"), _T("hw_at_a_certain_time_sub")),
-      row(true, "play", _T("hw_with_a_button_press"), _T("hw_with_a_button_press_sub")),
+      row(false, "i_clock", _T("hw_at_a_certain_time")),
+      row(true, "switch", _T("hw_with_a_button_press")),
     ])
   );
 }
@@ -650,7 +662,7 @@ function hwHomeWhenPage(b) {
   b.appendChild(
     hmGroup([
       row("always", "bright", _T("hw_always"), _T("hw_always_sub")),
-      row("nighttime", "moon", _T("hw_at_night"), _T("hw_at_night_sub")),
+      row("nighttime", "i_sunrise", _T("hw_at_night"), _T("hw_at_night_sub")),
     ])
   );
   if (!hwHasLocation()) b.appendChild(hmCallout(_T("hw_sun_needs_home_location")));
@@ -680,7 +692,7 @@ function hwMimicPage(b) {
   b.appendChild(
     hwCards([
       row("24h", "bright", _T("hw_all_day"), _T("hw_all_day_sub")),
-      row("nighttime", "moon", _T("hw_only_when_its_dark"), _T("hw_only_when_its_dark_sub")),
+      row("nighttime", "i_sunrise", _T("hw_only_when_its_dark"), _T("hw_only_when_its_dark_sub")),
     ])
   );
 }

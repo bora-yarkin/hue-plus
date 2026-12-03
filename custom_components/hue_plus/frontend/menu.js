@@ -63,7 +63,9 @@ var HUE_LOGO_PATH = "M140.996 642.255H188.335V551.582H140.996V642.255ZM313.16 64
 
   /* An icon: this plugin's own when Home Control has none of that name, else the dashboard's. */
   function hpIcon(name) {
-    return HP_EXTRA_ICONS[name] ? "<svg viewBox='0 0 24 24'>" + HP_EXTRA_ICONS[name] + "</svg>" : HC.icon(name);
+    var extra = HP_EXTRA_ICONS[name];
+    if (!extra) return HC.icon(name);
+    return extra.indexOf("<!--f-->") === 0 ? "<svg class='fl' viewBox='0 0 24 24'>" + extra.slice(8) + "</svg>" : "<svg viewBox='0 0 24 24'>" + extra + "</svg>";
   }
 
   /* What the dashboard keeps in variables is read when it is needed. */
@@ -143,7 +145,8 @@ var PLUGIN_STRINGS = {
   "hrw_a_other": "Other",
   "ct_opened": "Sensor opened",
   "ct_closed": "Sensor closed",
-  "ct_open_hint": "Set the behavior you want to occur when the contact sensor opens.",
+  "ct_open_hint": "Set the behavior you want to occur when the Contact sensor opens",
+  "ct_open_hint_bold": "Contact sensor opens",
   "ct_what_next": "What happens next?",
   "ct_after_set_time": "After set time",
   "ct_after": "After\u2026",
@@ -152,6 +155,7 @@ var PLUGIN_STRINGS = {
   "ct_open_timeout": "Open state time-out",
   "ct_duration": "Duration",
   "ct_disabled": "Disabled",
+  "ct_timeout_hint_bold": "Sensor closed",
   "ct_timeout_hint": "Set a time-out behavior if the sensor is placed on something that may occasionally stay open. After this duration of time, the lights will go to the Sensor closed setting.",
   "ct_my_scenes": "My scenes",
   "ct_suggestions": "Suggestions",
@@ -245,15 +249,25 @@ var PLUGIN_STRINGS = {
   "delete_this_motion_area": "Delete this motion area from the bridge?",
   "delete_this_routine_from_the_bridge": "Delete this routine from the bridge?",
   "disconnect_this_matter_app_from_the_bridge": "Disconnect this Matter app from the bridge?",
-  "end_last_state": "Back to the last state",
+  "end_last_state": "Last on state",
   "end_off": "Off",
-  "end_pause": "Stay as they are",
-  "end_scene": "A scene",
+  "end_pause": "Pause on last light",
+  "end_n_bright": "Bright",
+  "end_n_dimmed": "Dimmed",
+  "end_n_nightlight": "Nightlight",
+  "end_n_relax": "Relax",
+  "end_n_read": "Read",
+  "end_n_concentrate": "Concentrate",
+  "end_n_energize": "Energize",
+  "end_row_last_state": "Last on",
+  "end_row_pause": "Pause",
+  "end_row_off": "Off",
+  "end_row_scene": "Scene",
   "entertainment_area": "Entertainment area",
   "entertainment_areas": "Entertainment areas",
   "experimental_not_yet_tried_on_a_real_bridge": "Experimental: not yet tried on a real bridge",
   "experimental_only_the_last_state_has_been_seen_on_a_real_bridge": "Experimental: only “last state” has been seen on a real bridge",
-  "fn_decorative": "Decoration",
+  "fn_decorative": "For decoration",
   "fn_functional": "Everyday light",
   "fn_mixed": "Both",
   "hdmi_input": "HDMI input",
@@ -288,10 +302,11 @@ var PLUGIN_STRINGS = {
   "hm_done": "Done",
   "hm_eighth": "Eighth",
   "hm_enabled": "Enabled",
-  "hm_end_last_state": "Returns to how the lights were before the sync",
-  "hm_end_off": "The lights turn off",
-  "hm_end_pause": "The last light keeps its colour",
-  "hm_end_scene": "Plays a scene you choose",
+  "hm_end_ask_1": "What should the lights do when you ",
+  "hm_end_ask_2": "stop syncing",
+  "hm_end_ask_3": " with entertainment?",
+  "hm_end_defaults": "Defaults",
+  "hm_end_recipes": "Light recipes",
   "hm_entire_home_off": "Entire home off",
   "hm_entire_home_off_sub": "All lights in your home turn off",
   "hm_everything_is_up_to_date": "Everything is up to date",
@@ -425,7 +440,6 @@ var PLUGIN_STRINGS = {
   "hm_when_sync_stops": "When sync stops",
   "hm_where_the_lights_are_in_the_room": "Where the lights are in the room",
   "hp_no_effect": "Stop it",
-  "hp_scene": "Scene",
   "hp_sunrise": "Start a sunrise",
   "hp_sunset": "Start a sunset",
   "hue_bridge": "Hue bridge",
@@ -574,6 +588,8 @@ var PLUGIN_STRINGS = {
   "hmw_where_are_the_lights": "Where are the lights that you want to detect motion?",
   "hmw_device_selected": "device selected",
   "hmw_devices_selected": "devices selected",
+  "hmw_choose_what_it_does": "Choose what your area does",
+  "hmw_name_hint": "Be specific! The name you choose is the one you’ll see in notifications and in the app. You can always change it later.",
   "hmw_where_hint": "MotionAware areas require at least 3 devices. Outdoor spaces are not recommended.",
   "hmw_where_hint_2": "Some of your devices may not be currently compatible with Hue MotionAware™, e.g. they have outdated software.",
   "hmw_available_device": "available device",
@@ -661,9 +677,7 @@ var PLUGIN_STRINGS = {
   "hw_mimic_intro_text": "Set your lights to turn on and off to make it look like you're home when you're away. Lights are switched at a default schedule, which is based on the room types you choose for this automation.",
   "hw_how_should_go_to_sleep_start": "How should Go to sleep start?",
   "hw_at_a_certain_time": "At a certain time",
-  "hw_at_a_certain_time_sub": "Schedule Go to sleep for a certain time.",
   "hw_with_a_button_press": "With a button press",
-  "hw_with_a_button_press_sub": "Tap the play button to start Go to sleep.",
   "hw_when_should_your_lights_turn_on": "When should your lights turn on?",
   "hw_always": "Always",
   "hw_always_sub": "Your lights will turn on every time you come home.",
@@ -777,6 +791,8 @@ var PLUGIN_STRINGS = {
   "app_control_with_post": "?",
   "app_lights_sub": "Time-based light, scene cycle, single scene, or lights off",
   "app_selected_lights": "Selected lights",
+  "app_save_first_scene": "Save your first scene",
+  "app_save_first_scene_sub": "Scenes are colour and brightness settings for your lights. Tap + to add one.",
   "app_rooms": "Rooms",
   "app_orientation_setup": "Orientation setup",
   "app_orientation_question": "How is your “{name}” positioned in relation to the speakers?",
@@ -939,6 +955,12 @@ var PLUGIN_STRINGS = {
   "app_add_devices": "Add devices",
   "app_add_automation": "Add automation",
   "app_add_motionaware": "Add MotionAware area",
+  "app_hidden": "Hidden",
+  "hm_edit_many_hint": "You can edit multiple lights at once by selecting them all in the Room/Zone while in edit mode.",
+  "app_hide_room": "Hide room",
+  "app_show_room": "Show room",
+  "app_hide_zone": "Hide zone",
+  "app_show_zone": "Show zone",
   "app_tap_to_add": "Tap the item you want to add to ",
   "app_music": "Music",
   "app_tv_and_games": "TV and games",
@@ -960,6 +982,13 @@ HUE_PLUS_CSS += "\n.hwe-lcard{background:var(--f-raise,var(--tile,#232428));padd
 HUE_PLUS_CSS += "\n.hwe-fade{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:18px 16px 4px}\n.hwe-fl,.hwe-fr{text-align:center}\n.hwe-track{height:8px;border-radius:4px}\n.hwe-fill{border-radius:4px}\n.hwe-thumb{width:18px;height:18px;margin:-9px 0 0 -9px}\n";
 HUE_PLUS_CSS += "\n/* Wizard pages, as the app draws them: cards with rounded corners, a small Next */\n.pg.wizpg .hm .hm-group,.pg.wizpg .hpk-list{margin-left:16px;margin-right:16px;border-radius:14px;overflow:hidden}\n.pg.wizpg .hm .hm-actions .hm-btn{min-width:72px;padding:8px 20px;font-size:10px}\n.pg.wizpg .hm .hm-actions{padding:14px 0}\n.pg.wizpg .hm .hm-title+.hm-group{margin-top:40px}\n.hm-disc{flex:none;width:46px;height:46px;box-shadow:0 2px 6px rgba(0,0,0,.35);border-radius:50%;margin-left:8px}\n.hwe-fill2{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#2a4a9a,var(--acc,#2f6bff))}\n.hw-field{position:relative;margin:0 16px;border:1.5px solid rgba(255,255,255,.45);border-radius:6px;background:var(--f-raise,#2a2b30);padding:20px 44px 8px 12px}\n.hw-flabel{position:absolute;left:12px;top:6px;font-size:8px;font-weight:600;letter-spacing:.06em;color:var(--ink2,#9a9ca3)}\n.hw-input{width:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:500;outline:none;padding:0}\n.hw-clear{position:absolute;right:10px;top:50%;margin-top:-12px;width:24px;height:24px;border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}\n.hw-clear svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}\n";
 HUE_PLUS_CSS += "\n/* Pieces the pages of this plugin draw in the Hue app's way (round pictures at the ends of rows, round marks for a choice, cards, tiles, wheel labels) */\n.hm-row.discic .hm-i{width:44px;height:44px;border-radius:50%;background:#0d0e10;box-shadow:0 2px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;margin-right:2px}\n.hm-row.discic .hm-i svg{width:20px;height:20px}\n.hm .hm-row.keepchev .hm-c{display:flex!important}\n.hm .hm-row.good .hm-ck{width:22px;height:22px;border-radius:50%;background:#7fcc5c;color:#1c1d21;align-items:center;justify-content:center}\n.hm .hm-row.good .hm-ck svg{width:13px;height:13px;stroke-width:2.6}\n.hm .hm-row.radio .hm-ck{order:-1;opacity:1;width:24px;height:24px;margin-right:14px;border-radius:50%;border:2px solid #6c6d74;align-items:center;justify-content:center;display:flex}\n.hm .hm-row.radio .hm-ck svg{width:13px;height:13px;opacity:0;stroke:#fff;stroke-width:3}\n.hm .hm-row.radio.checked .hm-ck{background:#2f6bff;border-color:#2f6bff;color:#fff}\n.hm .hm-row.radio.checked .hm-ck svg{opacity:1}\n.hm-group.cards{background:none!important;box-shadow:none;margin-left:16px;margin-right:16px;overflow:visible;border-radius:0}\n.hm-group.cards .hm-row{background:var(--f-raise,#26272b);border-radius:14px;margin-bottom:12px;min-height:78px}\n.hm-group.cards .hm-row:before{display:none}\n.hm-group.cards .hm-ck{display:none}\n.hm-edisc{flex:none;width:36px;height:36px;border-radius:50%;background:#0d0e10;display:flex;align-items:center;justify-content:center;margin-left:8px}\n.hm-edisc svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}\n.mwcard{margin:8px 16px;border-radius:14px;background:var(--f-raise,#26272b);overflow:hidden}\n.mwc-h{padding:14px 16px 4px}.mwc-h b{display:block;font-size:12px;font-weight:600}.mwc-h i{display:block;font-style:normal;font-size:10px;color:var(--ink2)}\n.mwtiles{padding:12px 12px 14px!important}\n.mwtiles .hpk-tile{width:100px;height:130px}\n.hwe-wheel.dur{position:relative}\n.hwe-wheel.dur:before,.hwe-wheel.dur:after{position:absolute;top:50%;margin-top:-7px;font-size:10px;font-weight:600;z-index:2;pointer-events:none}\n.hwe-wheel.dur:before{content:attr(data-h);left:calc(50% - 52px + 20px)}\n.hwe-wheel.dur:after{content:attr(data-m);left:calc(50% + 52px + 20px)}\n.hm-ldisc{flex:none;width:46px;height:46px;border-radius:50%;margin-right:12px}\n";
+HUE_PLUS_CSS += "/* When sync stops (huemenu.js hmEnd), drawn from the app's screen: the question, two headings and round-picture tiles, the chosen one white */\n.hm-eask{margin:30px 16px 22px;font-size:16px;line-height:1.4;color:var(--ink2)}\n.hm-eask b{color:var(--ink);font-weight:600}\n.hm-esec{margin:26px 16px 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}\n.hm-egrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 12px}\n.hm-etile{border:0;border-radius:13px;background:#313236;color:#fff;height:110px;display:flex;flex-direction:column;align-items:center;padding:12px 4px 0;font:inherit;font-size:11.5px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}\n.hm-etile b{font-weight:500;margin-top:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.hm-etile.on{background:linear-gradient(#fefefe,#969696);color:#1b1c20}\n.hm-etile.none{opacity:.4;cursor:default}\n.hm-etdisc{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center}\n.hm-etdisc svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.hm-edisc.box{width:40px;height:40px;border-radius:10px}\n";
+HUE_PLUS_CSS += "\nsvg.fl{fill:currentColor!important;stroke:none!important}\n";
+HUE_PLUS_CSS += "\n.hm-row.discic.goldic .hm-i{background:#f6d98a;color:#fff}\n.hm-row.discic.goldic:last-child .hm-i svg{opacity:0}\n";
+HUE_PLUS_CSS += "\n.hw-cards{display:flex;flex-direction:column;gap:12px;padding:6px 16px 24px}\n.hw-card{position:relative;min-height:158px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;cursor:pointer;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}\n.hw-card::before{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.7) 100%)}\n.hw-card b{position:relative;font-size:19px;font-weight:600}\n.hw-card i{position:relative;font-style:normal;font-size:13.5px;color:rgba(255,255,255,.82);margin-top:3px}\n";
+HUE_PLUS_CSS += "\n.hm-egrid2{grid-template-columns:repeat(auto-fill,102px)}\n.hm-egrid2 .hm-etile{height:120px}\n";
+HUE_PLUS_CSS += "\n.hm .hm-bigi{width:40px;height:40px;border-radius:0;background:none}\n.hm .hm-bigi svg{width:38px;height:38px}\n.hm .hm-row.good .hm-ck{background:#7cc245;color:#fff;border-radius:50%;width:26px;height:26px;padding:5px;opacity:1}\n";
+HUE_PLUS_CSS += "\n.hm .hm-row.radio.radioend .hm-ck{order:9;margin:0 0 0 14px}\n";
 
 /* The pieces of the panel's pages, drawn in Home Control's own theme (its raised surfaces, thin lines, rounded rows and accent). They apply inside Home Control's popup only (`.sheet`): the panel draws the same pages in the Hue
  app's way with its own style sheet. */
@@ -1071,7 +1100,7 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .acard{display:flex;align-items:center;gap:12px;background:var(--f-raise);border:1px solid var(--f-line2);border-radius:var(--r-m);padding:14px 16px;cursor:pointer}\n" +
   ".sheet .acard .tx{flex:1;min-width:0}\n" +
   ".sheet .acard b{display:block;font-size:var(--fs-m);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n" +
-  ".sheet .acard i{display:block;font-style:normal;font-size:var(--fs-s);color:var(--ink2);margin-top:2px}\n" +
+  ".sheet .acard .tx i{display:block;font-style:normal;font-size:var(--fs-s);color:var(--ink2);margin-top:2px}\n" +
   /* time wheels (the time updates are installed) and the scene cycle's rows */
   ".sheet .wheels{position:relative;display:flex;justify-content:center;padding:6px 16px 10px;background:var(--f-raise)}\n" +
   ".sheet .wheels .band{position:absolute;left:16px;right:16px;top:50%;height:36px;margin-top:-12px;border-radius:10px;background:var(--f-line2);opacity:.6;pointer-events:none}\n" +
@@ -1595,7 +1624,7 @@ function hpEditOnBridge(area, after) {
 /* The lights that can be put in a bridge area: the Hue Plus lights (the ones Hue lights, not groups). */
 function hpBridgeLights() {
   return hueplus.lights(H()).map(function (id) {
-    return { id: id, name: hpEntityLabel(id), icon: "lamp" };
+    return { id: id, name: hpEntityLabel(id), icon: hpHueLightIcon(A(id).hue_light_id) };
   });
 }
 
@@ -1750,7 +1779,7 @@ function hmGroup(rows) {
    An arrow shows when a tap opens another page (a popup key); a toggle or a tick shows at the end of the row. */
 function hmRow(o) {
   var key = typeof o.tap === "string" ? o.tap : null,
-    r = mk("div", "hm-row" + (o.tap || o.toggle ? " tap" : "") + (o.danger ? " danger" : "") + (o.stack ? " stack" : "") + (o.blue ? " blueic" : "") + (o.chev ? " keepchev" : "") + (o.radio ? " radio" : ""));
+    r = mk("div", "hm-row" + (o.tap || o.toggle ? " tap" : "") + (o.danger ? " danger" : "") + (o.stack ? " stack" : "") + (o.blue ? " blueic" : "") + (o.chev ? " keepchev" : "") + (o.radio ? " radio" : "") + (o.radioend ? " radioend" : ""));
   r.innerHTML =
     (o.ldisc ? "<span class='hm-ldisc'></span>" : "") +
     (o.icon ? "<span class='hm-i'>" + svg(o.icon) + "</span>" : "") +
@@ -1765,9 +1794,11 @@ function hmRow(o) {
   if (o.disc) r.querySelector(".hm-disc").style.background = o.disc;
   if (o.ldisc) r.querySelector(".hm-ldisc").style.background = o.ldisc;
   /* a round dark picture at the end of the row (what a choice does), as the app draws them */
+  var edisc = null;
   if (o.endicon) {
-    var edisc = mk("span", "hm-edisc");
-    edisc.innerHTML = svg(o.endicon);
+    edisc = mk("span", "hm-edisc");
+    var icon = typeof o.endicon === "function" ? o.endicon() : o.endicon;
+    edisc.innerHTML = svg(icon);
     r.appendChild(edisc);
   }
   if (o.tap || o.toggle) {
@@ -1791,6 +1822,10 @@ function hmRow(o) {
     var s = typeof o.sub === "function" ? o.sub() : o.sub;
     sb.textContent = s || "";
     sb.style.display = s ? "" : "none";
+    if (edisc && typeof o.endicon === "function") {
+      var icon = o.endicon();
+      edisc.innerHTML = svg(icon);
+    }
     var v = typeof o.val === "function" ? o.val() : o.val;
     vl.textContent = v === undefined || v === null ? "" : v;
     if (o.toggle) {
@@ -2198,6 +2233,7 @@ function hmLight(b, id) {
     b.appendChild(hmGroup(general));
   }
   if (a().hue_function || a().hue_gradient_order) b.appendChild(hmExperimental("experimental_not_yet_tried_on_a_real_bridge"));
+  if (!HC.hueApp) b.appendChild(hmCallout(_T("hm_edit_many_hint")));
   /* Support: the device's details are a page of their own, as in the Hue app. */
   b.appendChild(hmLabel(_T("app_support")));
   b.appendChild(hmGroup([hmRow({ icon: "info", title: _T("hm_device_info"), tap: "app-devinfo:" + id })]));
@@ -2286,7 +2322,7 @@ var HM_PICKS = {
     },
     tip: "hm_pw_tip",
     icon: function (v) {
-      return { safety: "bright", last_on_state: "undo", powerfail: "bolt", custom: "palette" }[v] || "bolt";
+      return { safety: "bright", last_on_state: "undo", powerfail: "i_bolt", custom: "rec" }[v] || "i_bolt";
     },
   },
   "hue-or": {
@@ -2334,6 +2370,8 @@ function hmPick(kind) {
             },
           });
           if (cfg.icon) row.classList.add("discic");
+          /* the Hue app draws its warm white and the custom colour as gold discs, the other choices as black ones */
+          if (v === "safety" || v === "custom") row.classList.add("goldic");
           return row;
         })
       )
@@ -2509,70 +2547,131 @@ function hmRoutines(b) {
 
 /* ---- entertainment areas ---- */
 
-var HM_END = ["last_state", "off", "pause", "scene"];
+/* What the lights do when a sync stops, as the app draws it: what the lights keep or do, then the app's own scenes (Defaults, Light recipes) as round tiles. A scene tile stands for the scene of that name in the area's rooms; with none, its tile is dimmed. */
+var HM_END_KEEP = [
+  ["pause", "end_pause", "i_minus", "#0c0d11"],
+  ["off", "end_off", "i_off", "#0c0d11"],
+  ["last_state", "end_last_state", "undo", "#0c0d11"],
+];
 
-/* What happens when a sync stops: the area's own setting is staged, and sent when the area is saved. */
+var HM_END_SCENES = [
+  ["hm_end_defaults", [["bright", "end_n_bright", "bright", "linear-gradient(#fff3dd,#fdd57b)"], ["dimmed", "end_n_dimmed", "bright", "linear-gradient(#bf9037,#754b23)"], ["nightlight", "end_n_nightlight", "moon", "linear-gradient(#cd4617,#8a3a23)"]]],
+  [
+    "hm_end_recipes",
+    [
+      ["relax", "end_n_relax", "moon", "linear-gradient(#f6b444,#ffd96a)"],
+      ["read", "end_n_read", "note", "linear-gradient(#f8efaa,#f8d67f)"],
+      ["concentrate", "end_n_concentrate", "target", "linear-gradient(#cff4fa,#94d7dd)"],
+      ["energize", "end_n_energize", "bright", "linear-gradient(#7abcca,#96dce4)"],
+    ],
+  ],
+];
+
+/* The scene of the area's rooms that has an app scene's name: the one with most of the area's lights. */
+function hmEndSceneOf(x, scenes, name) {
+  var mine = hpAreaLights(x).map(function (l) {
+      return l.light;
+    }),
+    best = null,
+    score = -1;
+  scenes.forEach(function (s) {
+    if (!s.group_id || String(s.name || "").toLowerCase() !== name) return;
+    var n = (s.lights || []).filter(function (l) {
+      return mine.indexOf(l) >= 0;
+    }).length;
+    if (n > score) {
+      best = s;
+      score = n;
+    }
+  });
+  return best;
+}
+
+function hmEndTile(label, icon, fill, tap) {
+  var t = mk("button", "hm-etile" + (tap ? "" : " none"), "<span class='hm-etdisc'></span><b></b>");
+  t.type = "button";
+  t.querySelector(".hm-etdisc").style.background = fill;
+  t.querySelector(".hm-etdisc").innerHTML = svg(icon);
+  t.querySelector("b").textContent = label;
+  if (tap) t.addEventListener("click", tap);
+  else t.disabled = true;
+  return t;
+}
+
 function hmEnd(b, id) {
   hmBox(b);
   hmGuard(hmdKey("area", id), true);
-  hmLoad(b, ["entertainment_areas", "scenes"], function (box) {
+  hmLoad(b, ["entertainment_areas", "scenes"], function (box, r) {
     var x = hmEntArea(id);
     if (!x) {
       box.appendChild(hmCallout(_T("nothing_found")));
       return;
     }
-    box.appendChild(
-      hmGroup(
-        HM_END.map(function (v) {
-          return hmRow({
-            title: _T("end_" + v),
-            sub: _T("hm_end_" + v),
-            check: function () {
-              return hmAreaEnd(x).end_state === v;
-            },
-            tap: function () {
-              if (v === "scene") {
-                showPopup("hue-escene:" + id, true);
-                return;
-              }
-              hmdStage(hmdKey("area", id), "end", { end_state: v }, { end_state: x.end_state || "last_state" });
-              popBack();
-            },
-          });
-        })
-      )
-    );
-  });
-}
-
-function hmEndScene(b, id) {
-  hmBox(b);
-  hmGuard(hmdKey("area", id), true);
-  hmLoad(b, ["entertainment_areas", "scenes"], function (box, r) {
-    var x = hmEntArea(id),
-      scenes = (r.scenes || []).filter(function (s) {
-        return s.group_id;
+    var scenes = r.scenes || [],
+      chosen = [],
+      ask = mk("p", "hm-eask");
+    ask.appendChild(document.createTextNode(_T("hm_end_ask_1")));
+    ask.appendChild(mk("b", "")).textContent = _T("hm_end_ask_2");
+    ask.appendChild(document.createTextNode(_T("hm_end_ask_3")));
+    box.appendChild(ask);
+    /* the tile that stands for what the area does now is the white one */
+    function paint() {
+      chosen.forEach(function (c) {
+        c.tile.classList.toggle("on", c.is(hmAreaEnd(x)));
       });
-    if (!x) {
-      box.appendChild(hmCallout(_T("nothing_found")));
-      return;
     }
-    if (!scenes.length) box.appendChild(hmCallout(_T("nothing_found")));
-    box.appendChild(
-      hmGroup(
-        scenes.map(function (s) {
-          return hmRow({
-            icon: "scene",
-            title: s.name,
-            tap: function () {
-              hmdStage(hmdKey("area", id), "end", { end_state: "scene", scene: s.id }, { end_state: x.end_state || "last_state" });
-              popBack();
-              popBack();
-            },
-          });
-        })
-      )
-    );
+    function add(grid, label, icon, fill, is, value) {
+      var tile = hmEndTile(
+        label,
+        icon,
+        fill,
+        value &&
+          function () {
+            hmdStage(hmdKey("area", id), "end", value, { end_state: x.end_state || "last_state" });
+            paint();
+          }
+      );
+      chosen.push({ tile: tile, is: is });
+      grid.appendChild(tile);
+    }
+    function section(title) {
+      box.appendChild(mk("div", "hm-esec")).textContent = _T(title);
+      var grid = mk("div", "hm-egrid");
+      box.appendChild(grid);
+      return grid;
+    }
+    function addScenes(grid, list) {
+      list.forEach(function (k) {
+        var s = hmEndSceneOf(x, scenes, k[0]);
+        add(
+          grid,
+          _T(k[1]),
+          k[2],
+          k[3],
+          function (now) {
+            return !!s && now.end_state === "scene" && now.scene === s.id;
+          },
+          s && { end_state: "scene", scene: s.id, name: _T(k[1]) }
+        );
+      });
+    }
+    /* the app puts the three ways of ending and the three Defaults scenes under one heading */
+    var defaults = section("hm_end_defaults");
+    HM_END_KEEP.forEach(function (k) {
+      add(
+        defaults,
+        _T(k[1]),
+        k[2],
+        k[3],
+        function (now) {
+          return now.end_state === k[0];
+        },
+        { end_state: k[0] }
+      );
+    });
+    addScenes(defaults, HM_END_SCENES[0][1]);
+    addScenes(section("hm_end_recipes"), HM_END_SCENES[1][1]);
+    paint();
   });
 }
 
@@ -3096,21 +3195,20 @@ HP_PAGES["hue-apps"] = ["hm_applications", "lock", hmApps];
 HP_PAGES["hue-routines"] = ["routines_and_automations", "clock", hmRoutines];
 HP_PAGES["hue-end"] = ["hm_when_sync_stops", "target", hmEnd];
 HP_PAGES["hue-perf"] = ["hm_performance", "target", hmPerf];
-HP_PAGES["hue-escene"] = ["hp_scene", "scene", hmEndScene];
 HP_PAGES["hue-motion"] = ["hm_motionaware_areas", "motion", hmMotion];
 
 /* ---- a light's name and type, its device info (the Hue app's Light settings), and the lights a button acts on ---- */
 
 /* The icon types of the bridge (a light's archetype) in the groups the Hue app lists them under, each with the icon drawn for it here. */
 var HP_ARCHETYPES = [
-  ["app_type_table", "lamp", ["table_shade", "flexible_lamp", "table_wash"]],
-  ["app_type_floor", "floor", ["floor_shade", "floor_lantern", "bollard"]],
-  ["app_type_pendant", "ceiling", ["pendant_round", "pendant_long", "pendant_spot"]],
-  ["app_type_ceiling", "ceiling", ["ceiling_round", "ceiling_square", "ceiling_horizontal", "ceiling_tube", "recessed_ceiling", "single_spot", "double_spot"]],
-  ["app_type_wall", "light", ["wall_shade", "wall_lantern", "wall_spot", "wall_washer", "up_and_down", "up_and_down_up", "up_and_down_down"]],
-  ["app_type_outdoor", "light", ["ground_spot", "recessed_floor", "flood_bulb", "string_light"]],
-  ["app_type_hue", "strip", ["hue_lightstrip", "hue_lightstrip_tv", "hue_lightstrip_pc", "hue_play", "hue_play_wallwasher", "hue_tube", "hue_signe", "hue_go", "hue_iris", "hue_bloom", "hue_centris", "twilight"]],
-  ["app_type_bulbs", "light", ["classic_bulb", "sultan_bulb", "spot_bulb", "candle_bulb", "luster_bulb", "vintage_bulb", "vintage_candle_bulb", "edison_bulb", "ellipse_bulb", "triangle_bulb", "small_globe_bulb", "large_globe_bulb"]],
+  ["app_type_table", "i_table", ["table_shade", "flexible_lamp", "table_wash"]],
+  ["app_type_floor", "i_floor", ["floor_shade", "floor_lantern", "bollard"]],
+  ["app_type_pendant", "i_pendant", ["pendant_round", "pendant_long", "pendant_spot"]],
+  ["app_type_ceiling", "i_ceiling", ["ceiling_round", "ceiling_square", "ceiling_horizontal", "ceiling_tube", "recessed_ceiling", "single_spot", "double_spot"]],
+  ["app_type_wall", "i_bulb", ["wall_shade", "wall_lantern", "wall_spot", "wall_washer", "up_and_down", "up_and_down_up", "up_and_down_down"]],
+  ["app_type_outdoor", "i_bulb", ["ground_spot", "recessed_floor", "flood_bulb", "string_light"]],
+  ["app_type_hue", "i_strip", ["hue_lightstrip", "hue_lightstrip_tv", "hue_lightstrip_pc", "hue_play", "hue_play_wallwasher", "hue_tube", "hue_signe", "hue_go", "hue_iris", "hue_bloom", "hue_centris", "twilight"]],
+  ["app_type_bulbs", "i_bulb", ["classic_bulb", "sultan_bulb", "spot_bulb", "candle_bulb", "luster_bulb", "vintage_bulb", "vintage_candle_bulb", "edison_bulb", "ellipse_bulb", "triangle_bulb", "small_globe_bulb", "large_globe_bulb"]],
   ["app_type_other", "plug", ["plug", "christmas_tree"]],
 ];
 
@@ -3119,7 +3217,20 @@ function hmLightType(id) {
   return window.HueHost && window.HueHost.lightType ? window.HueHost.lightType(id) : null;
 }
 
+/* What the Hue app draws for a type of its own, where the group's icon is not the one: the Hue Play is a bar, the Iris a tilted bowl, the flexible lamp has an arm, the tube is a tube. */
+var HP_ARCHETYPE_ICON = {
+  hue_play: "i_bar",
+  hue_play_wallwasher: "i_bar",
+  hue_tube: "i_tube",
+  hue_iris: "i_iris",
+  hue_bloom: "i_iris",
+  hue_go: "i_iris",
+  hue_centris: "i_iris",
+  flexible_lamp: "i_desk",
+};
+
 function hpArchetypeIcon(type) {
+  if (HP_ARCHETYPE_ICON[type]) return HP_ARCHETYPE_ICON[type];
   var found = HP_ARCHETYPES.filter(function (g) {
     return g[2].indexOf(type) >= 0;
   })[0];
@@ -3361,6 +3472,46 @@ var HP_EXTRA_ICONS = {
   hue: "<g transform='scale(.030769) translate(-128 -109)' fill='currentColor' stroke='none'><path d='" + (typeof HUE_LOGO_PATH === "string" ? HUE_LOGO_PATH : "") + "'/></g>",
   btnbright: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path d='M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M19.4 4.6l-2.5 2.5M7.1 16.9l-2.5 2.5'/>",
   btndim: "<circle cx='12' cy='12' r='4.5' fill='currentColor' stroke='none'/><path stroke-width='2.4' stroke-linecap='round' d='M12 3.5h.01M12 20.5h.01M3.5 12h.01M20.5 12h.01M6 6h.01M18 18h.01M18 6h.01M6 18h.01'/>",
+  /* solid icons, as the Hue app draws them (they start with <!--f-->: drawn filled, svg.fl): the light types, the rooms, the controls */
+  i_bar: "<!--f--><g transform='rotate(-20 12 12)'><path fill-rule='evenodd' d='M4.2 8.3h15.6a2.7 2.7 0 0 1 2.7 2.7v2a2.7 2.7 0 0 1-2.7 2.7H4.2A2.7 2.7 0 0 1 1.5 13v-2a2.7 2.7 0 0 1 2.7-2.7zM6.2 10.3h11.6v3.4H6.2z'/><rect x='1.5' y='8.3' width='4.2' height='7.4' rx='2' opacity='.55'/></g>",
+  i_pendant: "<!--f--><rect x='11.2' y='2' width='1.6' height='5' rx='.8'/><path fill-rule='evenodd' d='M2.5 12.4C2.5 10.4 6.8 8.8 12 8.8s9.5 1.6 9.5 3.6v2.4c0 2-4.3 3.6-9.5 3.6s-9.5-1.6-9.5-3.6zM5.3 12.5c0 1 3 1.9 6.7 1.9s6.7-.9 6.7-1.9S15.7 10.6 12 10.6s-6.7.9-6.7 1.9z'/>",
+  i_ceiling: "<!--f--><path d='M2.5 12.5a9.5 7.5 0 0 1 19 0z'/><rect x='2.5' y='13.8' width='19' height='2.4' rx='1.2'/>",
+  i_strip: "<!--f--><path fill-rule='evenodd' d='M4 6.8h16a2.2 2.2 0 0 1 2.2 2.2v6a2.2 2.2 0 0 1-2.2 2.2H4A2.2 2.2 0 0 1 1.8 15V9A2.2 2.2 0 0 1 4 6.8zM4.2 9.2v5.6h15.6V9.2z'/><rect x='6' y='10.9' width='2.2' height='2.2' rx='.7'/><rect x='9.9' y='10.9' width='2.2' height='2.2' rx='.7'/><rect x='13.8' y='10.9' width='2.2' height='2.2' rx='.7'/>",
+  i_tube: "<!--f--><path fill-rule='evenodd' d='M6 7.5h12a4.5 4.5 0 0 1 0 9H6a4.5 4.5 0 0 1 0-9zM6 9.8a2.2 2.2 0 0 0 0 4.4h12a2.2 2.2 0 0 0 0-4.4z'/>",
+  i_iris: "<!--f--><path d='M3.6 12.6 14.6 4.8a8.6 8.6 0 0 1 4.6 11.4z'/><rect x='9' y='18.4' width='7.6' height='2.4' rx='1.2'/>",
+  i_desk: "<!--f--><path d='M13.6 3.2l6.8 3.4-2.9 5.8-6.8-3.4z'/><path style='fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round' d='M8.5 19.6l3.2-6.6M8.5 19.6 6.6 13.8'/><rect x='4.5' y='19.2' width='9' height='2.4' rx='1.2'/>",
+  i_floor: "<!--f--><path d='M7.3 2.5h9.4l-1.7 6.8H9z'/><rect x='11.1' y='9.3' width='1.8' height='10.2' rx='.9'/><rect x='7.3' y='19' width='9.4' height='2.5' rx='1.25'/>",
+  i_table: "<!--f--><path d='M8.2 3.5h7.6l2 7.5H6.2z'/><rect x='11.1' y='11' width='1.8' height='6.5' rx='.9'/><rect x='7.5' y='17' width='9' height='2.5' rx='1.25'/>",
+  i_bulb: "<!--f--><path d='M12 2.4a6.6 6.6 0 0 0-3.7 12.1V17h7.4v-2.5A6.6 6.6 0 0 0 12 2.4z'/><rect x='8.8' y='18.2' width='6.4' height='2.2' rx='1.1'/><rect x='10' y='21' width='4' height='1.4' rx='.7'/>",
+  bed: "<!--f--><rect x='4.6' y='3.4' width='6.2' height='3.8' rx='1.2'/><rect x='13.2' y='3.4' width='6.2' height='3.8' rx='1.2'/><path d='M3.5 8.6h17A1.5 1.5 0 0 1 22 10.1V16H2v-5.9a1.5 1.5 0 0 1 1.5-1.5z'/><rect x='3.2' y='17.2' width='3.2' height='3.4' rx='1.2'/><rect x='17.6' y='17.2' width='3.2' height='3.4' rx='1.2'/>",
+  bath: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round' d='M5.5 12V6.2a3 3 0 0 1 5.6-1.5'/><path d='M8.6 3.2l4.6 2.2-1.4 2.8-4.6-2.2z'/><path d='M2 12.6h20v1.6a5.4 5.4 0 0 1-5.4 5.4H7.4A5.4 5.4 0 0 1 2 14.2z'/><rect x='4.6' y='19.4' width='2.6' height='2.2' rx='1'/><rect x='16.8' y='19.4' width='2.6' height='2.2' rx='1'/>",
+  sofa: "<!--f--><path d='M5 9.5A2.5 2.5 0 0 1 7.5 7h9A2.5 2.5 0 0 1 19 9.5V12H5z'/><path d='M2 12.4a1.9 1.9 0 0 1 3.8 0V13h12.4v-.6a1.9 1.9 0 0 1 3.8 0V18H2z'/><rect x='4' y='18.6' width='2.2' height='2' rx='1'/><rect x='17.8' y='18.6' width='2.2' height='2' rx='1'/>",
+  home: "<!--f--><path d='M12 2.8 1.8 11.2h2.9V20h5.4v-5.6h3.8V20h5.4v-8.8h2.9z'/>",
+  closet: "<!--f--><path fill-rule='evenodd' d='M5 3h14a1.2 1.2 0 0 1 1.2 1.2v15.6A1.2 1.2 0 0 1 19 21H5a1.2 1.2 0 0 1-1.2-1.2V4.2A1.2 1.2 0 0 1 5 3zm6 2.2H5.8v13.6H11zm2 0v13.6h5.2V5.2z'/><rect x='9' y='10.4' width='1.4' height='3.2' rx='.7'/><rect x='13.6' y='10.4' width='1.4' height='3.2' rx='.7'/><rect x='6' y='21.2' width='2' height='1.6' rx='.6'/><rect x='16' y='21.2' width='2' height='1.6' rx='.6'/>",
+  contact: "<!--f--><path fill-rule='evenodd' d='M7.2 3h2.6A2.2 2.2 0 0 1 12 5.2v13.6A2.2 2.2 0 0 1 9.8 21H7.2A2.2 2.2 0 0 1 5 18.8V5.2A2.2 2.2 0 0 1 7.2 3zM8.5 7.1a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z'/><rect x='14' y='3' width='4.2' height='6.2' rx='1.6'/>",
+  switch: "<!--f--><path fill-rule='evenodd' d='M9.2 2.5h5.6A2.7 2.7 0 0 1 17.5 5.2v13.6a2.7 2.7 0 0 1-2.7 2.7H9.2a2.7 2.7 0 0 1-2.7-2.7V5.2A2.7 2.7 0 0 1 9.2 2.5zM8.7 4.7v14.6h6.6V4.7z'/><rect x='9.6' y='6.2' width='4.8' height='1.5' rx='.7'/><rect x='9.6' y='9.2' width='4.8' height='1.5' rx='.7'/><rect x='9.6' y='12.2' width='4.8' height='1.5' rx='.7'/><rect x='9.6' y='15.2' width='4.8' height='1.5' rx='.7'/>",
+  s_devices: "<!--f--><path d='M3.6 3.6A2.4 2.4 0 0 1 6 1.6h3a2.4 2.4 0 0 1 2.4 2L10.2 12H4.8z'/><rect x='4.6' y='13.2' width='6' height='2' rx='1'/><path fill-rule='evenodd' d='M14.2 11.2h5.6a2.2 2.2 0 0 1 2.2 2.2v5.4a2.2 2.2 0 0 1-2.2 2.2h-5.6A2.2 2.2 0 0 1 12 18.8v-5.4a2.2 2.2 0 0 1 2.2-2.2zM17 14a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 17 14z'/>",
+  s_bridge: "<!--f--><path fill-rule='evenodd' d='M6.5 2.5h11A4 4 0 0 1 21.5 6.5v11a4 4 0 0 1-4 4h-11A4 4 0 0 1 2.5 17.5v-11A4 4 0 0 1 6.5 2.5zM12 9.3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM9.4 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM14.6 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z'/><circle cx='12' cy='13.3' r='1.7'/>",
+  s_motion: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round' d='M3.4 10.2a9.4 9.4 0 0 1 17.2 0M6.5 12.2a5.9 5.9 0 0 1 11 0'/><path d='M9.3 11.6h5.4l-.7 3.1a2 2 0 0 1-.9 1.3V18h-2.2v-2a2 2 0 0 1-.9-1.3z'/><rect x='10' y='18.8' width='4' height='1.8' rx='.9'/>",
+  s_sync: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round' d='M19.3 7.6A8.7 8.7 0 1 0 20.7 13'/><circle cx='12' cy='12' r='3.6'/>",
+  s_smart: "<!--f--><path d='M12 2.2 2.5 9.4V21h19V9.4z'/><path style='fill:none;stroke:#25262a;stroke-width:1.8;stroke-linecap:round' d='M7.4 13.6a6.6 6.6 0 0 1 9.2 0M9.4 16a3.8 3.8 0 0 1 5.2 0'/><circle cx='12' cy='18.2' r='1.1' fill='#25262a'/>",
+  s_update: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round' d='M20.4 11.6a8.4 8.4 0 1 1-3.1-6.3'/><path d='M2.4 13.2l1.4-5.6 4.8 3.4z'/>",
+  s_puzzle: "<!--f--><path d='M9.6 3.4a2.4 2.4 0 0 1 4.8 0V5H19v4.4h-1.4a2.4 2.4 0 1 0 0 4.8H19V19h-4.4v-1.4a2.4 2.4 0 1 0-4.8 0V19H5v-4.6h1.4a2.4 2.4 0 1 0 0-4.8H5V5h4.6z'/>",
+  i_huebulb: "<!--f--><path d='M8.2 2h7.6a1 1 0 0 1 1 1.1L15.9 12.4H8.1L7.2 3.1A1 1 0 0 1 8.2 2z'/><rect x='8.6' y='13.4' width='6.8' height='2.2' rx='1.1'/><path d='M9.4 16.8h5.2l-.5 2.6a2.1 2.1 0 0 1-2.1 1.7 2.1 2.1 0 0 1-2.1-1.7z'/>",
+  headphones: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round' d='M4 15v-3a8 8 0 0 1 16 0v3'/><rect x='2.6' y='13.4' width='5' height='8' rx='2'/><rect x='16.4' y='13.4' width='5' height='8' rx='2'/>",
+  lamp: "<!--f--><path d='M8.2 3.5h7.6l2 7.5H6.2z'/><rect x='11.1' y='11' width='1.8' height='6.5' rx='.9'/><rect x='7.5' y='17' width='9' height='2.5' rx='1.25'/>",
+  i_palette: "<!--f--><path d='M12 2.5a9.5 9.5 0 1 0 0 19c1.5 0 2.3-1 2-2.1-.3-1 .2-1.9 1.4-1.9H18a3.5 3.5 0 0 0 3.5-3.5C21.5 6.5 17.3 2.5 12 2.5z'/><circle cx='7.4' cy='11.2' r='1.5' fill='#101114'/><circle cx='9.4' cy='6.9' r='1.5' fill='#101114'/><circle cx='14.6' cy='6.5' r='1.5' fill='#101114'/><circle cx='18' cy='10.2' r='1.5' fill='#101114'/>",
+  i_bolt: "<!--f--><path d='M13.8 1.8 4.6 13.4h6.2L9.6 22.2l9.8-12.6h-6.4z'/>",
+  i_off: "<!--f--><path style='fill:none;stroke:currentColor;stroke-width:2.8' d='M12 3.6a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8z'/><circle cx='12' cy='12' r='2.1'/>",
+  i_minus: "<!--f--><rect x='4' y='9.6' width='16' height='4.8' rx='2.4'/>",
+  i_sunrise: "<!--f--><path d='M5 17a7 7 0 0 1 14 0z'/><path style='fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round' d='M12 3v2.6M4.4 6.8l1.8 1.8M19.6 6.8l-1.8 1.8M2.5 13.2H5M19 13.2h2.5'/><rect x='3' y='18.6' width='18' height='2.3' rx='1.15'/>",
+  i_pencil: "<!--f--><path d='M3.5 20.5l1.1-5L15.2 4.9l4 4L8.6 19.4zM16.6 3.5l1.2-1.2a1.6 1.6 0 0 1 2.3 0l1.6 1.6a1.6 1.6 0 0 1 0 2.3l-1.2 1.2z'/>",
+  i_tick: "<!--f--><path d='M9.3 18.3 4.2 13.2 2.4 15l6.9 6.9L21.6 9.6 19.8 7.8z'/>",
+  i_cam: "<!--f--><path fill-rule='evenodd' d='M8.6 3.5 7.3 5.5H4.5A2.5 2.5 0 0 0 2 8v9.5A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5V8a2.5 2.5 0 0 0-2.5-2.5h-2.8l-1.3-2zM12 8.3a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6z'/>",
+  i_sunclock: "<!--f--><path d='M9.2 2h1.6v2.8H9.2zM2 10.2h2.8v1.6H2zM4.1 4.9 5.2 3.8l2 2-1.1 1.1zM15.3 3.8l1.1 1.1-2 2-1.1-1.1zM4.1 17.1l2-2 1.1 1.1-2 2z'/><path d='M10 6.5a4.2 4.2 0 0 0-1 8.3A6.6 6.6 0 0 1 14 7.4 4.2 4.2 0 0 0 10 6.5z'/><path fill-rule='evenodd' d='M16.5 10.5a5.6 5.6 0 1 0 0 11.2 5.6 5.6 0 0 0 0-11.2zM15.7 13h1.6v3.2l2 1.2-.8 1.3-2.8-1.7z'/>",
+  i_swap: "<!--f--><path d='M4 8.3h12.3V5.4l5 4.4-5 4.4v-2.9H4zM20 15.7H7.7v-2.9l-5 4.4 5 4.4v-2.9H20z'/>",
+  i_clock: "<!--f--><path fill-rule='evenodd' d='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM10.9 6.4h2.2v5.1l3.3 2-1.1 1.8-4.4-2.6z'/>",
+  i_moon: "<!--f--><path d='M20.6 14.6A9 9 0 1 1 9.4 3.4a7.2 7.2 0 0 0 11.2 11.2z'/>",
 };
 
 /* How much the browser has zoomed the page, when it reports what it measures (a rectangle, a pointer's place) in zoomed units while a style's px is not zoomed (Safari's page zoom): a measured length
@@ -4035,16 +4186,16 @@ function hpSettingsTab(box) {
     list.appendChild(hmLabel(_T("hm_in_this_home")));
     list.appendChild(
       hmGroup([
-        hmRow({ icon: "lights", title: _T("hm_devices"), tap: "hue-devices" }),
-        hmRow({ icon: "plug", title: _T("hm_bridges"), tap: "app-bridges" }),
-        hmRow({ icon: "motion", title: _T("hm_motionaware_areas"), tap: "hue-motion" }),
-        hmRow({ icon: "target", title: _T("entertainment_areas"), tap: "hue-ent" }),
-        hmRow({ icon: "scene", title: _T("hm_smart_home"), tap: "hue-matter" }),
-        hmRow({ icon: "restart", title: _T("hm_software_update"), tap: "hue-updates" }),
+        hmRow({ icon: "s_devices", title: _T("hm_devices"), tap: "hue-devices" }),
+        hmRow({ icon: "s_bridge", title: _T("hm_bridges"), tap: "app-bridges" }),
+        hmRow({ icon: "s_motion", title: _T("hm_motionaware_areas"), tap: "hue-motion" }),
+        hmRow({ icon: "s_sync", title: _T("entertainment_areas"), tap: "hue-ent" }),
+        hmRow({ icon: "s_smart", title: _T("hm_smart_home"), tap: "hue-matter" }),
+        hmRow({ icon: "s_update", title: _T("hm_software_update"), tap: "hue-updates" }),
       ])
     );
     list.appendChild(hmLabel(_T("hm_advanced")));
-    list.appendChild(hmGroup([hmRow({ icon: "lock", title: _T("hm_applications"), tap: "hue-apps" })]));
+    list.appendChild(hmGroup([hmRow({ icon: "s_puzzle", title: _T("hm_applications"), tap: "hue-apps" })]));
   });
 }
 
@@ -4060,7 +4211,7 @@ function hpDevicesPage(b) {
   b.appendChild(
     hmGroup([
       hmRow({
-        icon: "lamp",
+        icon: "i_huebulb",
         title: _T("hm_lights_and_smart_plugs"),
         val: function () {
           return hpCount(hueplus.lights(H()).length);
@@ -4078,7 +4229,7 @@ function hpDevicesPage(b) {
         chev: true,
       }),
       hmRow({
-        icon: "motion",
+        icon: "s_motion",
         title: _T("hc_sensors"),
         val: function () {
           return HM.controls ? hpCount(hpdvSensors(HM).length) : "";
@@ -4134,7 +4285,7 @@ function hpLightsListPage(b) {
     hmGroup(
       list.map(function (id) {
         return hmRow({
-          icon: "lamp",
+          icon: hpHueLightIcon(A(id).hue_light_id),
           title: hpName(id),
           sub: function () {
             var where = hpRoomOfLight(id);
@@ -4206,6 +4357,16 @@ function hpUpdateTime(E) {
   return box;
 }
 
+/* The picture of a device in the update list: the bridge's, or the type of the light of that name. */
+function hpUpdateIcon(id) {
+  var name = hpName(id).replace(/ (bridge )?firmware$/i, "");
+  if (/bridge/i.test(hpName(id))) return "s_bridge";
+  var light = hueplus.lights(H()).filter(function (l) {
+    return hpName(l) === name;
+  })[0];
+  return light ? hpHueLightIcon(A(light).hue_light_id) : "i_bulb";
+}
+
 function hpUpdatesPage(b) {
   hmBox(b);
   var E = hpBridgeEnts(),
@@ -4248,6 +4409,7 @@ function hpUpdatesPage(b) {
     hmGroup(
       list.map(function (id) {
         return hmRow({
+          icon: hpUpdateIcon(id),
           title: hpName(id).replace(/ (bridge )?firmware$/i, ""),
           sub: function () {
             return A(id).installed_version || "";
@@ -4487,6 +4649,32 @@ hmSaveArea = function (id, ch) {
   });
 };
 
+/* The row that says what the lights do when a sync stops: the choice in words and a dark square with its picture, as the app draws it. */
+function hpEndRow(x, id) {
+  var row = hmRow({
+    title: _T("hm_when_sync_stops"),
+    val: function () {
+      var end = hmAreaEnd(x);
+      return end.end_state === "scene" ? end.name || _T("end_row_scene") : _T("end_row_" + end.end_state);
+    },
+    /* the picture follows the choice, as the words do */
+    endicon: function () {
+      return { pause: "i_minus", off: "i_off", scene: "scene" }[hmAreaEnd(x).end_state] || "undo";
+    },
+    tap: "hue-end:" + id,
+  });
+  row.querySelector(".hm-edisc").classList.add("box");
+  return row;
+}
+
+/* The icon of a light of the bridge by its type, when the panel has read the lights (the menu in Home Control has not). */
+function hpHueLightIcon(hue) {
+  var l = typeof HPLIGHTS !== "undefined" && HPLIGHTS ? HPLIGHTS.filter(function (x) {
+    return x.id === hue;
+  })[0] : null;
+  return (l && hpArchetypeIcon(l.archetype)) || "i_bulb";
+}
+
 /* The edit page of an area, as the app draws it: its icon and name, its lights (each can be taken out, a blue plus adds one), then placement, brightness balance, what happens when the sync stops, performance and Delete. */
 function hpAreaPage(b, id) {
   hmBox(b);
@@ -4504,10 +4692,13 @@ function hpAreaPage(b, id) {
           refresh();
         });
       });
-    head.querySelector(".ic").innerHTML = svg("headphones");
+    var icon = x.type === "screen" ? "tv" : "headphones";
+    head.querySelector(".ic").innerHTML = svg(icon);
     head.appendChild(pen);
     box.appendChild(head);
-    var label = mk("div", "lbrow"),
+    /* the lights are a lighter band of their own, as the app draws them, with a dark gap under it */
+    var band = mk("div", "lband"),
+      label = mk("div", "lbrow"),
       text = mk("div", "lbtitle"),
       add = hpRound("plus", _T("app_add_a_light"), function () {
         showPopup("app-areaadd:" + id, true);
@@ -4516,9 +4707,10 @@ function hpAreaPage(b, id) {
     text.textContent = _T("hm_lights_label");
     label.appendChild(text);
     label.appendChild(add);
-    box.appendChild(label);
+    band.appendChild(label);
     var tiles = mk("div", "ltiles areal");
-    box.appendChild(tiles);
+    band.appendChild(tiles);
+    box.appendChild(band);
     function draw() {
       head.querySelector(".nm").textContent = hpAreaName(x);
       tiles.innerHTML = "";
@@ -4527,7 +4719,8 @@ function hpAreaPage(b, id) {
           minus = mk("button", "minus", svg("minus"));
         minus.type = "button";
         minus.setAttribute("aria-label", _T("app_remove"));
-        t.querySelector(".ic").innerHTML = svg("lamp");
+        var icon = hpHueLightIcon(l.light);
+        t.querySelector(".ic").innerHTML = svg(icon);
         t.querySelector("b").textContent = hpLightLabel(l.name, l.light);
         minus.addEventListener("click", function () {
           var rest = hpAreaLights(x).filter(function (o) {
@@ -4572,13 +4765,7 @@ function hpAreaPage(b, id) {
           },
           tap: "app-balance:" + id,
         }),
-        hmRow({
-          title: _T("hm_when_sync_stops"),
-          val: function () {
-            return _T("end_" + hmAreaEnd(x).end_state);
-          },
-          tap: "hue-end:" + id,
-        }),
+        hpEndRow(x, id),
         hmRow({
           title: _T("hm_performance"),
           val: function () {
@@ -4595,7 +4782,7 @@ function hpAreaPage(b, id) {
             hmdDiscard(hpAreaKey(id));
             call("hue_plus", "delete_entertainment_area", { area: id, confirm: true });
             HM_READY = false;
-            closePopup();
+            closeSheet();
             hmEnsure();
           });
         }),
@@ -4720,7 +4907,7 @@ function hpDiscOf(colours) {
 }
 
 function hpKindIcon(kind) {
-  return { time: "clock", cycle: "swap", scene: "palette", brighten: "btnbright", dim: "btndim", off: "power", homeoff: "power", nothing: "minus" }[kind] || "palette";
+  return { time: "i_sunclock", cycle: "i_swap", scene: "i_palette", brighten: "btnbright", dim: "btndim", off: "i_off", homeoff: "i_off", nothing: "i_minus" }[kind] || "i_palette";
 }
 
 function hpKindTitle(kind) {
@@ -4821,7 +5008,7 @@ function hpSwitchPage(b, id) {
       hpDiscRow({
         title: _T("app_button_controls"),
         val: _T("lights"),
-        icon: "lights",
+        icon: "i_huebulb",
         tap: "app-btnctl:" + x.id + "|" + btn.number,
       })
     );
@@ -4838,7 +5025,12 @@ function hpSwitchPage(b, id) {
     if (selectable) lights.appendChild(hpRound("edit", _T("app_selected_lights"), open));
     part.appendChild(lights);
     var sel = mk("div", "selroom", "<span class='ic'></span><div><b></b><i></i></div>");
-    sel.querySelector(".ic").innerHTML = svg(room && room.type === "zone" ? "target" : "home");
+    /* the tile shows the kind of room the button controls, as the app does (a bed for a bedroom) */
+    var shown = (r.rooms || []).concat(r.zones || []).filter(function (g) {
+        return g.id === t.ids[0];
+      })[0] || room,
+      icon = shown && (r.zones || []).indexOf(shown) >= 0 ? "target" : hrwIconOf(shown ? shown.archetype : "");
+    sel.querySelector(".ic").innerHTML = svg(icon);
     sel.querySelector("b").textContent = t.name || (room ? room.name : _T("hm_the_whole_home"));
     sel.querySelector("i").textContent = _T("app_entire_room");
     part.appendChild(sel);
@@ -5207,7 +5399,7 @@ function hpButtonControlsPage(b, id) {
     ask.appendChild(document.createTextNode(_T("app_control_with_post")));
     box.appendChild(ask);
     box.appendChild(hmLabel(_T("app_button_controls")));
-    var row = hmRow({ icon: "lights", title: _T("lights"), sub: _T("app_lights_sub"), check: function () { return true; } });
+    var row = hmRow({ icon: "i_huebulb", title: _T("lights"), sub: _T("app_lights_sub"), check: function () { return true; } });
     row.classList.add("discic");
     box.appendChild(hmGroup([row]));
   });
@@ -5584,7 +5776,7 @@ function hpctDisc(r, value) {
     return x.id === value;
   })[0];
   if (s) return { disc: hpDiscOf(s.colours) };
-  return { icon: { all_off: "power", do_nothing: "minus", previous_state: "back", bright: "bright" }[value] || "palette" };
+  return { icon: { all_off: "i_off", do_nothing: "i_minus", previous_state: "undo", bright: "bright" }[value] || "palette" };
 }
 
 function hpctRow(r, title, value, tap) {
@@ -5736,8 +5928,24 @@ function hpctPage(b, id, draw) {
   });
 }
 
+/* A sentence with one phrase in bold, written as the app writes it: no box around it. */
+function hpctText(key, boldKey, big) {
+  var p = mk("div", big ? "pintro big" : "pintro small"),
+    full = _T(key),
+    bold = _T(boldKey),
+    at = full.indexOf(bold);
+  if (at < 0) {
+    p.textContent = full;
+    return p;
+  }
+  p.appendChild(document.createTextNode(full.slice(0, at)));
+  p.appendChild(mk("b", "")).textContent = bold;
+  p.appendChild(document.createTextNode(full.slice(at + bold.length)));
+  return p;
+}
+
 function hpctChoice(title, on, pick) {
-  return hmRow({ title: title, radio: true, check: on, tap: pick });
+  return hmRow({ title: title, check: on, tap: pick });
 }
 
 function hpctLightsPage(b, id) {
@@ -5772,7 +5980,7 @@ function hpctLightsPage(b, id) {
 function hpctOpenPage(b, id) {
   hpctPage(b, id, function (box, r, draft) {
     hpctFollow("hue-ct-open:" + id, draft);
-    box.appendChild(hmCallout(_T("ct_open_hint")));
+    box.appendChild(hpctText("ct_open_hint", "ct_open_hint_bold", true));
     box.appendChild(hmLabel(_T("hm_behavior")));
     var group = hpctGroup(r, draft.group);
     box.appendChild(hmGroup([hpctRow(r, group ? group.name : "", draft.open, "hue-ct-act:" + id + "|open")]));
@@ -5803,7 +6011,6 @@ function hpctClosePage(b, id) {
         hmRow({
           title: _T("ct_after_set_time"),
           val: draft.mode === "after" ? hpctMinutes(draft.after) : "",
-          radio: true,
           check: function () {
             return draft.mode === "after";
           },
@@ -5818,7 +6025,7 @@ function hpctClosePage(b, id) {
     if (draft.mode !== "closed") return;
     box.appendChild(hmLabel(_T("ct_open_timeout")));
     box.appendChild(hmGroup([hmRow({ title: _T("ct_duration"), val: draft.timeout ? hpctMinutes(draft.timeout) : _T("ct_disabled"), tap: "hue-ct-timeout:" + id })]));
-    box.appendChild(hmCallout(_T("ct_timeout_hint")));
+    box.appendChild(hpctText("ct_timeout_hint", "ct_timeout_hint_bold", false));
   });
 }
 
@@ -5870,35 +6077,34 @@ function hpctActPage(b, key) {
     id = p[0],
     part = p[1] === "close" ? "close" : "open";
   hpctPage(b, id, function (box, r, draft) {
-    function choice(title, value, look) {
-      var row = hpDiscRow(Object.assign({ title: title, tap: function () {
-        draft[part] = value;
-        popBack();
-      } }, look || hpctDisc(r, value)));
-      row.classList.toggle("chosen", draft[part] === value);
-      return row;
+    /* what the sensor does is a tile, the chosen one white, as the app draws the choices of its lights */
+    var grid;
+    function tile(title, value) {
+      var look = hpctDisc(r, value),
+        t = hmEndTile(title, look.icon || "i_off", look.disc || (value === "bright" ? "linear-gradient(#fff3dd,#fdd57b)" : "#0c0d11"), function () {
+          draft[part] = value;
+          popBack();
+        });
+      if (look.disc) t.querySelector(".hm-etdisc").innerHTML = "";
+      t.classList.toggle("on", draft[part] === value);
+      grid.appendChild(t);
     }
     var scenes = hpctScenes(r, draft.group);
     if (scenes.length) {
       box.appendChild(hmLabel(_T("ct_my_scenes")));
-      box.appendChild(
-        hmGroup(
-          scenes.map(function (s) {
-            return choice(s.name, s.id);
-          })
-        )
-      );
+      grid = mk("div", "hm-egrid hm-egrid2");
+      scenes.forEach(function (s) {
+        tile(s.name, s.id);
+      });
+      box.appendChild(grid);
     }
     box.appendChild(hmLabel(_T("ct_suggestions")));
-    box.appendChild(
-      hmGroup(
-        (hpctBright(r, draft.group) ? [] : [choice(_T("ct_bright"), "bright")]).concat([
-          choice(_T("dv_off"), "all_off"),
-          choice(_T("hm_do_nothing"), "do_nothing"),
-          choice(_T("ct_last_on_state"), "previous_state"),
-        ])
-      )
-    );
+    grid = mk("div", "hm-egrid hm-egrid2");
+    if (!hpctBright(r, draft.group)) tile(_T("ct_bright"), "bright");
+    tile(_T("dv_off"), "all_off");
+    tile(_T("hm_do_nothing"), "do_nothing");
+    tile(_T("ct_last_on_state"), "previous_state");
+    box.appendChild(grid);
   });
 }
 
@@ -6061,7 +6267,7 @@ function hpBridgesPage(b) {
     hmGroup([
       hpNoChev(
         hmRow({
-          icon: "plug",
+          icon: "s_bridge",
           title: function () {
             return (HM.bridge && HM.bridge.name) || _T("hue_bridge");
           },
@@ -6075,17 +6281,17 @@ function hpBridgesPage(b) {
 HP_PAGES["app-bridges"] = ["hm_bridges", "plug", hpBridgesPage];
 HP_PAGES["hue-bridge"] = ["app_bridge_settings", "plug", hmBridge];
 
-/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and every automation of the bridge in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
+/* The Automations tab, as the Hue app draws it: a blue top, the title with a round plus, and the bridge's automations in a group for each kind (its icon, its name, how many, and a button that folds it), each automation a card with
  its time and name, the days it repeats, and a switch. A card opens the automation's own page (the Hue Plus menu's); the plus is the new-automation wizard. */
 
 var HP_AUTO_KINDS = [
-  ["wake_up", "app_k_wake_up", "bright"],
-  ["go_to_sleep", "hw_go_to_sleep", "moon"],
+  ["wake_up", "app_k_wake_up", "i_sunrise"],
+  ["go_to_sleep", "hw_go_to_sleep", "i_moon"],
   ["coming_home", "hw_coming_home", "home"],
   ["leaving_home", "hw_leaving_home", "leave"],
   ["mimic_presence", "hw_mimic_presence", "home"],
-  ["timer", "hw_timer", "clock"],
-  ["schedule", "hw_lighting_schedule", "clock"],
+  ["timer", "hw_timer", "i_clock"],
+  ["schedule", "hw_lighting_schedule", "i_clock"],
 ];
 
 var HP_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
@@ -6171,24 +6377,16 @@ function hpAutomationsTab(box) {
   head.querySelector(".acts .rbt") && head.querySelector(".acts .rbt").classList.add("blue");
   box.appendChild(head);
   hmLoad(box, ["automations"], function (inner, r, again) {
-    var list = r.automations || [];
+    var list = (r.automations || []).filter(hwKindOf);
     if (!list.length) {
       inner.appendChild(mk("div", "empty")).textContent = _T("nothing_found");
       return;
     }
-    /* Every automation of the bridge is listed: the app's kinds first, then one group for each other template it has. */
-    var kinds = HP_AUTO_KINDS.slice(),
-      seen = {};
-    list.forEach(function (x) {
-      var script = x.script || "?";
-      if (hwKindOf(x) || seen[script]) return;
-      seen[script] = true;
-      var named = { "Contact Sensor": ["app_k_contact", "contact"], "Hue Accessories": ["app_k_accessory", "switch"], "Tap Switch": ["app_k_accessory", "switch"] }[script];
-      kinds.push(["script:" + script, named ? named[0] : script, named ? named[1] : "tune"]);
-    });
+    /* Only the app's own kinds of automation are listed (above). What else the bridge keeps as a behaviour (a contact sensor's or a switch's settings, the light state after streaming) belongs to the device or the entertainment area it configures, and is on their pages. */
+    var kinds = HP_AUTO_KINDS;
     kinds.forEach(function (k) {
       var mine = list.filter(function (x) {
-        return k[0].indexOf("script:") === 0 ? !hwKindOf(x) && "script:" + (x.script || "?") === k[0] : hwKindOf(x) === k[0];
+        return hwKindOf(x) === k[0];
       });
       if (!mine.length) return;
       var g = mk("div", "agroup"),
@@ -6560,7 +6758,7 @@ function hwGroups(r) {
   return out;
 }
 
-function hwGroupRows(box, groups, isOn, pick) {
+function hwGroupRows(box, groups, isOn, pick, radio) {
   [["room", "hn_rooms", "home"], ["zone", "hn_zones", "target"]].forEach(function (t) {
     var list = groups.filter(function (g) {
       return g.type === t[0];
@@ -6571,7 +6769,8 @@ function hwGroupRows(box, groups, isOn, pick) {
       hmGroup(
         list.map(function (g) {
           return hmRow({
-            icon: t[2],
+            icon: radio ? undefined : t[2],
+            radio: !!radio,
             title: g.name,
             sub: cntS(g.lights.length, _T("hm_light"), _T("hm_lights")),
             check: function () {
@@ -6638,6 +6837,7 @@ function hwMinutesText(n) {
 function hwNamePage(b) {
   if (!hwOpen(b, "hue-wz-name")) return;
   b.appendChild(hmTitle(HW.icon || "edit", HW.nameHeading));
+  if (HW.nameHint) hwHint(b, HW.nameHint);
   var w = mk("div", "hw-field"),
     lab = mk("span", "hw-flabel"),
     inp = mk("input", "hw-input"),
@@ -6744,25 +6944,35 @@ function hwExisting(a) {
     : null;
 }
 
+/* The colours of each kind's card: the app draws a picture there (a room at dusk, a car in a drive); here the card has the dusk's colours, darker at the foot where the name is. */
+var HW_CARD_COLOURS = {
+  wake_up: ["#4a3a45", "#a37a58"],
+  go_to_sleep: ["#3a1f27", "#8c4a37"],
+  coming_home: ["#2a3447", "#8a6a55"],
+  leaving_home: ["#2b3140", "#6d5a55"],
+  mimic_presence: ["#2f2a40", "#7a5a6a"],
+  timer: ["#233342", "#4d7284"],
+  schedule: ["#2a2f3a", "#5a6270"],
+};
+
 function hwNewAutomation(b) {
   hmBox(b);
-  b.appendChild(hmTitle("plus", _T("hw_what_kind_of_automation")));
+  b.appendChild(hmTitle("", _T("hw_what_kind_of_automation")));
   hwHint(b, _T("hw_what_kind_of_automation_sub"));
-  b.appendChild(
-    hmGroup(
-      HW_AUTOMATIONS.map(function (a) {
-        var have = hwExisting(a);
-        return hmRow({
-          icon: a.icon,
-          title: _T(a.title),
-          sub: have ? _T("hw_one_only") : _T(a.sub),
-          tap: function () {
-            hwStartAutomation(a.kind, have || null);
-          },
-        });
-      })
-    )
-  );
+  var cards = mk("div", "hw-cards");
+  HW_AUTOMATIONS.forEach(function (a) {
+    var have = hwExisting(a),
+      colours = HW_CARD_COLOURS[a.kind] || ["#2a2f3a", "#5a6270"],
+      card = mk("div", "hw-card", "<b></b><i></i>");
+    card.style.background = "linear-gradient(180deg," + colours[1] + "," + colours[0] + ")";
+    card.querySelector("b").textContent = _T(a.title);
+    card.querySelector("i").textContent = have ? _T("hw_one_only") : _T(a.sub);
+    hpActive(card, function () {
+      hwStartAutomation(a.kind, have || null);
+    });
+    cards.appendChild(card);
+  });
+  b.appendChild(cards);
 }
 
 /* The answers of an automation wizard, from a routine on the bridge when it is being changed, else the Hue app's starting values. */
@@ -7119,8 +7329,8 @@ function hwStartPage(b) {
   }
   b.appendChild(
     hwCards([
-      row(false, "clock", _T("hw_at_a_certain_time"), _T("hw_at_a_certain_time_sub")),
-      row(true, "play", _T("hw_with_a_button_press"), _T("hw_with_a_button_press_sub")),
+      row(false, "i_clock", _T("hw_at_a_certain_time")),
+      row(true, "switch", _T("hw_with_a_button_press")),
     ])
   );
 }
@@ -7150,7 +7360,7 @@ function hwHomeWhenPage(b) {
   b.appendChild(
     hmGroup([
       row("always", "bright", _T("hw_always"), _T("hw_always_sub")),
-      row("nighttime", "moon", _T("hw_at_night"), _T("hw_at_night_sub")),
+      row("nighttime", "i_sunrise", _T("hw_at_night"), _T("hw_at_night_sub")),
     ])
   );
   if (!hwHasLocation()) b.appendChild(hmCallout(_T("hw_sun_needs_home_location")));
@@ -7180,7 +7390,7 @@ function hwMimicPage(b) {
   b.appendChild(
     hwCards([
       row("24h", "bright", _T("hw_all_day"), _T("hw_all_day_sub")),
-      row("nighttime", "moon", _T("hw_only_when_its_dark"), _T("hw_only_when_its_dark_sub")),
+      row("nighttime", "i_sunrise", _T("hw_only_when_its_dark"), _T("hw_only_when_its_dark_sub")),
     ])
   );
 }
@@ -8244,6 +8454,7 @@ function hmwStart() {
     devices: {},
     name: _T("hm_motionaware_area"),
     nameHeading: _T("hmw_name_your_area"),
+    nameHint: _T("hmw_name_hint"),
     finish: hmwSetLights,
     onName: hmwRename1,
     last: "hn_next",
@@ -8260,13 +8471,13 @@ function hmwArt(shape) {
   var art = mk(
     "div",
     "mwart " + shape,
-    "<svg viewBox='0 0 300 250' aria-hidden='true'><defs><linearGradient id='mwfl' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4a4970'/><stop offset='1' stop-color='#6d6b95'/></linearGradient><radialGradient id='mwht'><stop offset='0' stop-color='#ff8f4a'/><stop offset='.45' stop-color='#d9c55c'/><stop offset='1' stop-color='#5f8fe6' stop-opacity='0'/></radialGradient></defs>" +
-      "<polygon points='28,160 150,222 272,160 150,98' fill='url(#mwfl)'/><polygon points='28,160 150,98 150,8 28,70' fill='#8c89a8'/><polygon points='150,98 272,160 272,70 150,8' fill='#6f6c90'/>" +
-      "<polygon points='60,143 86,130 86,62 60,75' fill='#7c799a'/><polygon points='180,36 238,65 238,90 180,61' fill='#23233a'/><polygon points='176,92 242,125 242,132 176,99' fill='#23233a'/>" +
+    "<svg viewBox='0 28 300 200' aria-hidden='true'><defs><linearGradient id='mwfl' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3c3b5c'/><stop offset='1' stop-color='#58567e'/></linearGradient><radialGradient id='mwht'><stop offset='0' stop-color='#ff8f4a'/><stop offset='.45' stop-color='#d9c55c'/><stop offset='1' stop-color='#5f8fe6' stop-opacity='0'/></radialGradient></defs>" +
+      "<polygon points='28,160 150,222 272,160 150,98' fill='url(#mwfl)'/><polygon points='28,160 150,98 150,38 28,100' fill='#6a6888'/><polygon points='150,98 272,160 272,100 150,38' fill='#53507a'/>" +
+      "<polygon points='60,143 86,130 86,80 60,93' fill='#6d6a8a'/><polygon points='182,66 240,95 240,112 182,83' fill='#23233a'/><polygon points='172,108 232,138 232,145 172,115' fill='#23233a'/>" +
       "<path d='M62 172 L108 196 L126 187 L80 163 Z M62 156 L80 163 L80 172 L62 165 Z' fill='#26263a'/>" +
       "<ellipse class='heat' cx='118' cy='186' rx='84' ry='30' fill='url(#mwht)' opacity='.9'/>" +
-      "<path class='cone' d='M48 135 C80 80 150 30 120 42 C170 90 210 150 206 190 C150 214 90 190 48 135 Z' fill='none' stroke='#7fc4ff' stroke-width='1.4'/>" +
-      "<polygon class='arrow' points='110,108 168,100 164,86 204,110 164,134 168,120 110,126' fill='#ff9a4d'/><g fill='#0d0d14'><circle cx='120' cy='42' r='4.5'/><circle cx='252' cy='92' r='4.5'/><circle cx='206' cy='190' r='4.5'/><circle cx='48' cy='135' r='4.5'/></g></svg>"
+      "<path class='cone' d='M48 128 C80 80 150 40 118 52 C170 90 210 150 206 190 C150 214 90 190 48 128 Z' fill='none' stroke='#7fc4ff' stroke-width='1.4'/>" +
+      "<polygon class='arrow' points='124,116 158,111 156,102 182,118 156,134 158,125 124,128' fill='#ff9a4d'/><g fill='#0d0d14'><circle cx='118' cy='52' r='4.5'/><circle cx='252' cy='84' r='4.5'/><circle cx='206' cy='190' r='4.5'/><circle cx='48' cy='128' r='4.5'/></g></svg>"
   );
   return art;
 }
@@ -8371,7 +8582,8 @@ function hmwDevicesPage(b) {
         on = !!HW.devices[c.id],
         mark = mk("span", "hpk-ck" + (on ? " on" : ""));
       if (on) mark.innerHTML = svg("check");
-      tile.querySelector(".hpk-ic").innerHTML = svg("lamp");
+      var icon = hpHueLightIcon(c.id);
+      tile.querySelector(".hpk-ic").innerHTML = svg(icon);
       tile.querySelector("b").textContent = c.name;
       tile.querySelector(".hpk-strip").appendChild(mark);
       tile.addEventListener("click", function () {
@@ -8544,13 +8756,30 @@ function hmwChoicePage(b) {
     hmGroup([
       hmRow({
         icon: "lamp",
+        radio: true,
+        radioend: true,
         title: _T("hmw_control_lights"),
         sub: _T("hmw_control_lights_sub"),
-        tap: hwAdvance,
+        check: function () {
+          return !!HW.controlLights;
+        },
+        tap: function () {
+          HW.controlLights = true;
+          refresh();
+        },
       }),
     ])
   );
   hwHint(b, _T("hmw_choice_footer"));
+  b.appendChild(
+    hwNext(null, function () {
+      if (!HW.controlLights) {
+        toast(_T("hmw_choose_what_it_does"));
+        return;
+      }
+      hwAdvance();
+    })
+  );
 }
 
 function hmwGroupsPage(b) {
@@ -8576,7 +8805,7 @@ function hmwGroupsPage(b) {
       if (zone) HW.groups = [{ id: g.id, type: g.type }];
       else if (HW.groups.length >= 3) toast(_T("hmw_three_rooms"));
       else HW.groups.push({ id: g.id, type: g.type });
-    });
+ }, true);
     box.appendChild(
       hwNext(null, function () {
         if (!HW.groups.length) {
@@ -9005,7 +9234,7 @@ function hmMotionArea(b, id) {
           ? hmRow({
               icon: "walk",
               title: _T("hmw_motion_sensitivity"),
-              val: function () {
+              sub: function () {
                 return hmwLevelText(level(), svc.sensitivity.sensitivity_max);
               },
               tap: "hue-msens:" + id,
@@ -9015,7 +9244,7 @@ function hmMotionArea(b, id) {
           ? hmRow({
               icon: "bright",
               title: _T("hmw_daylight_settings"),
-              val: hmwDaylightOn(hmwSlotsFrom(a)) ? _T("hmw_sunrise_sunset") : _T("hmw_disabled"),
+              sub: hmwDaylightOn(hmwSlotsFrom(a)) ? _T("hmw_sunrise_sunset") : _T("hmw_disabled"),
               tap: "hue-mday:" + id,
             })
           : null,
@@ -11046,12 +11275,12 @@ function hueStartMaker(scope) {
 }
 
 function hueAddScenePage(b) {
-  var grid = mk("div", "gridl g2"),
+  var grid = mk("div", "gridl g2 nosub"),
     items = [
-      ["edit", "hn_custom_scene", "hn_custom_scene_sub", "custom"],
-      ["check", "hn_save_current", "hn_save_current_sub", "current"],
-      ["clock", "hn_all_day", "hn_all_day_sub", "allday"],
-      ["cam", "hn_from_photo", "hn_from_photo_sub", "photo"],
+      ["i_pencil", "hn_custom_scene", "hn_custom_scene_sub", "custom"],
+      ["i_tick", "hn_save_current", "hn_save_current_sub", "current"],
+      ["i_clock", "hn_all_day", "hn_all_day_sub", "allday"],
+      ["i_cam", "hn_from_photo", "hn_from_photo_sub", "photo"],
     ];
   /* the title and the line under it, as the app has them, then the ways to make a scene as tiles */
   if (b.parentNode && b.parentNode.querySelector && b.parentNode.querySelector(".pbar")) {

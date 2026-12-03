@@ -42,14 +42,34 @@ body.areamode .ae-pole{stroke:#ffffff99;stroke-width:3}
 body.areamode .ae-dot{fill:#7fa7ff;stroke:#fff;stroke-width:3}
 body.areamode .ae-dot.picked{fill:#fff;stroke:#7fa7ff;stroke-width:5}
 body.areamode .ae-tray{gap:10px;padding:12px 16px}
-body.areamode .ae-card{width:92px;height:112px;border-radius:14px;border:0;background:linear-gradient(135deg,#3b6fe0,#2a4fa8)!important;color:#fff!important;gap:12px;opacity:.55}
-body.areamode .ae-card.in{opacity:1}
-body.areamode .ae-card.picked{outline:2.5px solid #fff;outline-offset:-2px}
+body.areamode .ae-card{width:92px;height:112px;border-radius:14px;border:0;background:linear-gradient(135deg,#3b6fe0,#2a4fa8)!important;color:#fff!important;gap:12px;opacity:1}
+/* a light that is already in the room is slate, one still to place is blue, the picked one is lilac to pink, as in the app */
+body.areamode .ae-card.in{background:linear-gradient(#3a3c44,#2b2c33)!important;color:#d6d7dc!important}
+body.areamode .ae-card.picked{background:linear-gradient(135deg,#8f9cf5,#d874b8)!important;color:#fff!important;outline:2px solid #f3a7d8;outline-offset:-2px}
 body.areamode .ae-card svg{width:24px;height:24px}
 body.areamode .ae-cn{font-size:12px;font-weight:500}
 .lp-tray{padding-bottom:2px}
 /* the settings rows the editor shows under the room are not in the Hue app (its Orientation setup is the sheet below) */
 body.areamode .hp-info{display:none}
+/* the settings page of an effect is a page of its own in the app: a bar with the name, then the effect, its settings as flat rows and a red Reset effect */
+.sheet:has(.lp-fxh){top:54px;height:calc(100% - 54px);max-height:none;border-radius:16px 16px 0 0;padding:0 0 calc(22px + var(--sab,0px))}
+.sheet:has(.lp-fxh) .sh-h{background:#26272b;margin:0;padding:10px 14px;min-height:64px}
+.sheet:has(.lp-fxh) .sh-t{background:none!important;box-shadow:none!important;min-height:0;padding:0;font-size:15px;font-weight:500}
+.sheet:has(.lp-fxh) .sh-t .ic{display:none}
+.sheet:has(.lp-fxh) .sh-h .rnd{order:-1;width:38px;height:38px;background:#33343a!important}
+.sheet:has(.lp-fxh) .lp-fxh{padding:16px 18px 0;margin:0}
+.sheet:has(.lp-fxh) .lp-fxh .lp-fxs{width:40px}
+.sheet:has(.lp-fxh) .lp-fxh-n{font-size:32px;margin:4px 0 12px}
+.lp-fxlab{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9ca3;padding:6px 18px 8px}
+.sheet:has(.lp-fxh) .pill{border:0;border-radius:0;background:#26272b;padding:12px 18px;min-height:58px;margin:0;box-shadow:none}
+.sheet:has(.lp-fxh) .pill+.pill{border-top:1px solid #34353b}
+.sheet:has(.lp-fxh) .pill .ic{display:none}
+.sheet:has(.lp-fxh) .pill.fxreset{background:none!important;border:1.5px solid #e4574f!important;border-radius:22px;color:#ff6b62;width:auto;min-height:0;margin:28px auto 0;padding:9px 26px;display:flex;justify-content:center}
+.sheet:has(.lp-fxh) .pill.fxreset .tx{flex:none}
+.sheet:has(.lp-fxh) .sh-t{border:0!important}
+.sheet:has(.lp-fxh) .pill.fxreset{width:fit-content;align-self:center}
+.sheet:has(.lp-fxh) .pill.slide{border:0!important;background:#26272b!important}
+.sheet:has(.lp-fxh) .pill.slide .fill{background:#4a4c55!important;border-radius:0}
 /* Orientation setup */
 .hp-orient{display:none;position:absolute;right:10px;width:36px;height:36px;margin-top:-86px;border:0;border-radius:50%;background:#2d2e33;color:#fff;align-items:center;justify-content:center;cursor:pointer;z-index:3}
 .hp-orient.on{display:flex}
@@ -64,22 +84,8 @@ body.orienting .ae-tray,body.orienting .hp-orient,body.orienting #body>.seg{disp
 .hp-ochoice.on{box-shadow:inset 0 0 0 2px #2e68f7}
 /* the pins of the lights glow, as the app draws them */
 body.areamode .ae-dot{filter:drop-shadow(0 0 4px rgba(127,167,255,.85))}
-/* The row of lights is the room page's row, moved: the same tiles (size, gaps, look, the gold of a light that is on, the switch) at the same place sideways, so the row that slides here and the
- row the room page shows are one to the eye. */
+/* The row of lights sits level with the page's margins. */
 .lp-tray{gap:11px;margin:0 -16px 0;padding:0 11px;scroll-padding:0 11px}
-.lp-tile{flex:0 0 93px;height:146px;border-radius:12px;padding:0 6px 51px;gap:8px;justify-content:center;background:#3a3b3e!important;color:#fff;overflow:hidden;box-shadow:none}
-.lp-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:51px;background:rgba(0,0,0,.14);pointer-events:none}
-.lp-tile>svg{width:28px;height:28px;stroke-width:1.8}
-.lp-tn{flex:0 0 auto;font-size:12px;font-weight:500;display:block;white-space:nowrap;text-overflow:ellipsis}
-.lp-sw{position:absolute;left:50%;bottom:12px;margin-left:-23px;width:46px;height:27px;z-index:1;background:rgba(255,255,255,.2)}
-.lp-sw i{left:3px;top:3px;width:21px;height:21px;background:#fff}
-.lp-tile.on .lp-sw i{transform:translateX(19px)}
-.lp-tile.on,.lp-tile.on.lt{background:linear-gradient(180deg,#fbdb90,#d6ab5b)!important;color:#2a2116;text-shadow:none}
-.lp-tile.on .lp-sw,.lp-tile.on.lt .lp-sw{background:rgba(70,52,12,.35)}
-.lp-tile.on::after{background:rgba(70,52,12,.16)}
-.lp-tile .lp-tfx{display:none!important}
-.lp-tile.picked{box-shadow:inset 0 0 0 2.5px #fff}
-@supports (corner-shape:squircle){.lp-tile{border-radius:18px;corner-shape:squircle}}
 /* never the dashboard's large display */
 body.lg .wrap{zoom:1!important}
 </style>

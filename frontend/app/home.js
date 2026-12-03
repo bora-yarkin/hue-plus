@@ -136,14 +136,11 @@ function hpGold(el, ids) {
   if (!on.length) return;
   var a = A(on[0]),
     white = a.color_mode === "color_temp" || !a.hs_color;
-  if (white) {
-    el.style.removeProperty("--gold1");
-    el.style.removeProperty("--gold2");
-    return;
-  }
-  var rgb = hpRgbOf(on[0]);
-  el.style.setProperty("--gold1", "rgb(" + hpMix(rgb, [255, 255, 255], 0.38).join(",") + ")");
-  el.style.setProperty("--gold2", "rgb(" + hpMix(rgb, [90, 70, 30], 0.2).join(",") + ")");
+  /* the top colour of the gradient: the colour of a white as the Hue app's wheel has it, or the light's own lightened; the rest of the way down is the app's shading (app.css) */
+  var rgb = hpRgbOf(on[0]),
+    top = white ? rgb : hpMix(rgb, [255, 255, 255], 0.38);
+  el.style.setProperty("--gold1", "rgb(" + top.join(",") + ")");
+  el.style.setProperty("--gold2", "rgb(" + hpMix(top, [0, 0, 0], 0.455).join(",") + ")");
 }
 
 /* ---- the parts ---- */
@@ -226,11 +223,30 @@ function hpRoomCard(id) {
   return card;
 }
 
+/* Rooms and zones the person hides are kept on this device, as the app keeps them in the app: Home lists them under Hidden, folded. */
+function hpHiddenList() {
+  var v = deviceGet("hp_hidden_groups", []);
+  return Array.isArray(v) ? v : [];
+}
+
+function hpIsHidden(id) {
+  return hpHiddenList().indexOf(A(id).hue_type + "|" + A(id).friendly_name) >= 0;
+}
+
+function hpSetHidden(id, hide) {
+  var key = A(id).hue_type + "|" + A(id).friendly_name,
+    list = hpHiddenList().filter(function (k) {
+      return k !== key;
+    });
+  if (hide) list.push(key);
+  deviceSet("hp_hidden_groups", list.slice(0, 200));
+}
+
 function hpHomeTab(box) {
   hpLoadArchetypes();
   var groups = hpGroups();
   HPAPP.sigOf = function () {
-    return hpGroups().join("|");
+    return hpGroups().join("|") + "#" + hpHiddenList().join("|");
   };
   var rooms = groups.filter(function (id) {
     return A(id).hue_type === "room";
@@ -259,7 +275,7 @@ function hpHomeTab(box) {
     ["zone", "hn_zones"],
   ].forEach(function (t) {
     var list = groups.filter(function (id) {
-      return A(id).hue_type === t[0];
+      return A(id).hue_type === t[0] && !hpIsHidden(id);
     });
     if (!list.length) return;
     box.appendChild(mk("div", "lb")).textContent = _T(t[1]);
@@ -269,6 +285,25 @@ function hpHomeTab(box) {
     });
     box.appendChild(grid);
   });
+  /* the hidden ones, folded under their own heading with a round button that opens them */
+  var hidden = groups.filter(hpIsHidden);
+  if (!hidden.length) return;
+  var bar = mk("div", "hhead", "<span class='lb'></span>"),
+    fold = hpRound("chev", _T("app_fold"), function () {
+      HPAPP.hiddenOpen = !HPAPP.hiddenOpen;
+      bar.classList.toggle("open", !!HPAPP.hiddenOpen);
+      shown.style.display = HPAPP.hiddenOpen ? "" : "none";
+    }),
+    shown = mk("div", "rooms");
+  bar.querySelector(".lb").textContent = _T("app_hidden");
+  bar.appendChild(fold);
+  hidden.forEach(function (id) {
+    shown.appendChild(hpRoomCard(id));
+  });
+  bar.classList.toggle("open", !!HPAPP.hiddenOpen);
+  shown.style.display = HPAPP.hiddenOpen ? "" : "none";
+  box.appendChild(bar);
+  box.appendChild(shown);
 }
 
 /* ---- a room's page ---- */
@@ -300,11 +335,13 @@ function hpLightIcon(lid) {
   var byType = hpArchetypeIcon(hpArchetypeOf(lid));
   if (byType) return byType;
   var n = String(A(lid).friendly_name || "").toLowerCase();
-  if (/strip|tube|play|gradient/.test(n)) return "strip";
-  if (/ceiling|pendant|top/.test(n)) return "ceiling";
-  if (/floor/.test(n)) return "floor";
-  if (/desk|table|lamp/.test(n)) return "lamp";
-  return "light";
+  if (/tube/.test(n)) return "i_tube";
+  if (/play/.test(n)) return "i_bar";
+  if (/strip|gradient/.test(n)) return "i_strip";
+  if (/ceiling|pendant|top/.test(n)) return "i_pendant";
+  if (/floor/.test(n)) return "i_floor";
+  if (/desk|table|lamp/.test(n)) return "i_desk";
+  return "i_bulb";
 }
 
 /* Every light tile on the page shows the icon its light has now. */
@@ -317,6 +354,142 @@ function hpPaintLightIcons() {
   });
 }
 
+/* Pressing and holding a tile turns it into a brightness slider until the finger lets go (what the Hue app does): dragging up or down changes the light's brightness from what it was, and on release the tile is as before. The release is not a tap. The switch is left alone, and a finger that moves before the hold is recognised is a scroll of the row. The slider is measured on a recording of the Hue app: it stays put until the finger has moved HP_HOLD_STICK px and then trails it, settling about HP_HOLD_LAG ms behind. */
+var HP_HOLD_MS = 450,
+  HP_HOLD_SLOP = 10,
+  HP_HOLD_STICK = 8,
+  HP_HOLD_LAG = 100;
+function hpTileHold(lid, el) {
+  var bar = mk("div", "hold-bar", "<i></i>"),
+    fill = bar.firstChild,
+    label = mk("div", "hold-pill");
+  el.appendChild(bar);
+  el.appendChild(label);
+  var timer = 0,
+    frame = 0,
+    clock = 0,
+    holding = false,
+    swallow = false,
+    x0 = 0,
+    y0 = 0,
+    start = 0,
+    target = 0,
+    shown = 0,
+    pct = 0;
+  function draw() {
+    fill.style.height = pct + "%";
+    label.textContent = pct > 0 ? pct + "%" : _T("end_off");
+  }
+  function send(v, final) {
+    if (final) {
+      if (v <= 0) call("light", "turn_off", { entity_id: lid });
+      else call("light", "turn_on", { entity_id: lid, brightness_pct: v });
+    } else if (v > 0) callLive("hp-hold-" + lid, "light", "turn_on", { entity_id: lid, brightness_pct: v });
+  }
+  /* each frame the fill moves a share of the way to where the finger is, so it eases in and out */
+  function follow() {
+    if (frame) return;
+    clock = performance.now();
+    frame = requestAnimationFrame(function step(now) {
+      frame = 0;
+      shown += (target - shown) * (1 - Math.exp(-(now - clock) / HP_HOLD_LAG));
+      clock = now;
+      if (Math.abs(target - shown) < 0.2) shown = target;
+      var next = Math.round(shown);
+      if (next !== pct) {
+        pct = next;
+        draw();
+        if (holding) send(pct, false);
+      }
+      if (shown !== target) frame = requestAnimationFrame(step);
+    });
+  }
+  function stop(e, final) {
+    clearTimeout(timer);
+    el.classList.remove("pressing");
+    if (!holding) return;
+    holding = false;
+    swallow = true;
+    el.classList.remove("holding");
+    if (e && e.pointerId !== undefined && el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    pct = Math.round(target);
+    draw();
+    if (final) send(pct, true);
+  }
+  el.addEventListener("pointerdown", function (e) {
+    if (e.button || e.target.closest(".tg")) return;
+    swallow = false;
+    x0 = e.clientX;
+    y0 = e.clientY;
+    clearTimeout(timer);
+    el.classList.add("pressing");
+    timer = setTimeout(function () {
+      holding = true;
+      el.classList.remove("pressing");
+      start = hpPct(lid);
+      target = shown = pct = start;
+      draw();
+      /* The tile is full size at once: while it still scaled it would be the pill's containing block. The row clips what leaves it, so the pill is placed on the screen above the tile; a panel that is moving or scaled becomes its containing block, so the pill is put at two places to learn where and at what scale it lands. */
+      el.classList.add("holding");
+      var box = el.getBoundingClientRect(),
+        wantX = box.left + box.width / 2,
+        wantY = box.top - 27;
+      var landed = function (x, y) {
+        label.style.left = x + "px";
+        label.style.top = y + "px";
+        var g = label.getBoundingClientRect();
+        return { x: g.left + g.width / 2, y: g.top };
+      };
+      var a0 = landed(0, 0),
+        a1 = landed(100, 100);
+      label.style.left = ((wantX - a0.x) * 100) / (a1.x - a0.x) + "px";
+      label.style.top = ((wantY - a0.y) * 100) / (a1.y - a0.y) + "px";
+      el.setPointerCapture(e.pointerId);
+    }, HP_HOLD_MS);
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (!holding) {
+      if (timer && Math.hypot(e.clientX - x0, e.clientY - y0) > HP_HOLD_SLOP) {
+        clearTimeout(timer);
+        el.classList.remove("pressing");
+      }
+      return;
+    }
+    var dy = y0 - e.clientY,
+      moved = Math.sign(dy) * Math.max(Math.abs(dy) - HP_HOLD_STICK, 0);
+    target = Math.max(0, Math.min(100, start + (moved / el.getBoundingClientRect().height) * 100));
+    follow();
+  });
+  el.addEventListener("pointerup", function (e) {
+    stop(e, true);
+  });
+  el.addEventListener("pointercancel", function (e) {
+    stop(e, false);
+  });
+  /* the row scrolls sideways under a finger: once the hold is on, the finger belongs to the slider */
+  el.addEventListener(
+    "touchmove",
+    function (e) {
+      if (holding) e.preventDefault();
+    },
+    { passive: false }
+  );
+  el.addEventListener("contextmenu", function (e) {
+    if (holding || swallow) e.preventDefault();
+  });
+  el.addEventListener(
+    "click",
+    function (e) {
+      if (!swallow) return;
+      swallow = false;
+      e.stopPropagation();
+    },
+    true
+  );
+}
+
 function hpLightTile(lid, room) {
   var name = A(lid).friendly_name || lid,
     t = mk("div", "ltile", "<div class='up'><span class='ic'></span><b></b></div><div class='dn'></div>");
@@ -326,6 +499,7 @@ function hpLightTile(lid, room) {
   t.setAttribute("aria-label", name);
   t.dataset.lid = lid;
   t.querySelector(".dn").appendChild(hpLightToggle(lid, name));
+  hpTileHold(lid, t);
   hpActive(t, function () {
     HPAPP.lightFrom = t.getBoundingClientRect().top;
     HPAPP.lightScroll = t.parentNode ? t.parentNode.scrollLeft : 0;
@@ -425,6 +599,9 @@ function hpSheetOpen(scrim, sheet, after) {
   return close;
 }
 
+/* The host's own questions (unsaved changes, confirmations) are sheets too. */
+HueHost.sheetOpen = hpSheetOpen;
+
 /* The list under the three dots of the room's page, as the app's: a sheet from the bottom with its choices and Cancel. */
 function hpActions(items) {
   var scrim = mk("div", "scrim"),
@@ -480,6 +657,15 @@ function hpRoomPage(body, id) {
             },
           },
           {
+            label: _T(hpIsHidden(id) ? (zone ? "app_show_zone" : "app_show_room") : zone ? "app_hide_zone" : "app_hide_room"),
+            fn: function () {
+              hpSetHidden(id, !hpIsHidden(id));
+              HPAPP.lastSig = null;
+              closeSheet();
+              hpShowTab("home");
+            },
+          },
+          {
             label: _T(zone ? "app_delete_zone" : "app_delete_room"),
             danger: true,
             fn: function () {
@@ -503,7 +689,13 @@ function hpRoomPage(body, id) {
 
   page.appendChild(mk("div", "lb")).textContent = _T("app_my_scenes");
   hpFolderRows(page, id);
-  if (!hpScenesOf(id).length) page.appendChild(mk("div", "empty")).textContent = _T("hw_no_scenes_here");
+  if (!hpScenesOf(id).length) {
+    /* as the app shows a room without scenes: a heading and a line about what a scene is */
+    var none = mk("div", "noscn", "<b></b><span></span>");
+    none.querySelector("b").textContent = _T("app_save_first_scene");
+    none.querySelector("span").textContent = _T("app_save_first_scene_sub");
+    page.appendChild(none);
+  }
 
   hpRoomSections(page, id);
 }
@@ -524,38 +716,36 @@ function hpRoomSections(page, id) {
 function hpAddPage(body, id) {
   var items = [
     [
-      "palette",
+      "i_palette",
       _T("app_add_scene"),
       function () {
         hueStartMaker("app:" + id);
       },
     ],
     [
-      "plus",
+      "s_devices",
       _T("app_add_devices"),
       function () {
         showPopup("app-adddev2:" + encodeURIComponent(A(id).friendly_name || ""), true);
       },
     ],
     [
-      "bolt",
+      "i_bolt",
       _T("app_add_automation"),
       function () {
         showPopup("hue-newauto", true);
       },
     ],
     [
-      "motion",
+      "s_motion",
       _T("app_add_motionaware"),
       function () {
         showPopup("hue-mw-intro", true);
       },
     ],
   ];
-  var title = mk("div", "lb");
-  title.textContent = _T("app_tap_to_add") + A(id).friendly_name;
-  title.style.margin = "22px 20px 12px";
-  body.appendChild(title);
+  hmBox(body);
+  body.appendChild(hmTitle("", _T("app_tap_to_add") + A(id).friendly_name));
   var grid = mk("div", "addgrid");
   items.forEach(function (it) {
     var t = mk("div", "atile", "<span class='ci'></span><span></span>");

@@ -82,7 +82,8 @@
   }
 
   function svg(name) {
-    return "<svg viewBox='0 0 24 24'>" + (HOST_ICONS[name] || HOST_ICONS.info) + "</svg>";
+    var body = HOST_ICONS[name] || HOST_ICONS.info;
+    return body.indexOf("<!--f-->") === 0 ? "<svg class='fl' viewBox='0 0 24 24'>" + body.slice(8) + "</svg>" : "<svg viewBox='0 0 24 24'>" + body + "</svg>";
   }
 
   function ic(name) {
@@ -354,8 +355,8 @@
       row.appendChild(r);
     });
     d.appendChild(row);
-    /* Like every sheet of the panel it comes up from the bottom (hpSheetOpen). */
-    close = hpSheetOpen(bg, d);
+    /* Like every sheet of the panel it comes up from the bottom (the pages' hpSheetOpen, given to the host as HOST.sheetOpen). */
+    close = HOST.sheetOpen(bg, d);
   }
 
   function confirmDlg(text, fn) {
@@ -663,16 +664,19 @@
     return rgb ? "rgb(" + Math.round(rgb[0]) + "," + Math.round(rgb[1]) + "," + Math.round(rgb[2]) + ")" : "";
   }
 
-  /* The colour of a white at a temperature in kelvin (Tanner Helland's approximation). */
+  /* The colours of the Hue app's white wheel, read off its screenshot: from warm at the top (2000 K) through white to cool blue at the bottom (6500 K), as a position from 0 to 1 and a colour. A white temperature is shown in the colour the wheel has at its place, so a light's tile and marker match the wheel. */
+  var KELVIN_WHEEL = [[0,[239,106,50]],[0.05,[239,125,63]],[0.1,[240,151,83]],[0.15,[242,172,87]],[0.2,[243,183,95]],[0.25,[243,191,105]],[0.3,[245,200,115]],[0.35,[244,209,127]],[0.4,[246,217,139]],[0.45,[248,225,157]],[0.5,[250,231,173]],[0.55,[248,236,188]],[0.6,[254,244,208]],[0.65,[254,247,219]],[0.7,[253,248,226]],[0.75,[255,252,237]],[0.8,[255,255,247]],[0.85,[253,255,254]],[0.9,[232,249,255]],[0.95,[191,234,251]],[1,[140,208,250]]];
+
   function kelvinRgb(k) {
-    var t = Math.max(1000, Math.min(40000, k)) / 100,
-      r = t <= 66 ? 255 : 329.698727446 * Math.pow(t - 60, -0.1332047592),
-      g = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * Math.pow(t - 60, -0.0755148492),
-      b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
-    function c(v) {
-      return Math.max(0, Math.min(255, v));
-    }
-    return [c(r), c(g), c(b)];
+    var f = Math.max(0, Math.min(1, (1 / 1850 - 1 / k) / (1 / 1850 - 1 / 6500))),
+      i = 1;
+    while (i < KELVIN_WHEEL.length - 1 && KELVIN_WHEEL[i][0] < f) i++;
+    var a = KELVIN_WHEEL[i - 1],
+      b = KELVIN_WHEEL[i],
+      t = (f - a[0]) / (b[0] - a[0]);
+    return a[1].map(function (v, n) {
+      return Math.round(v + (b[1][n] - v) * t);
+    });
   }
 
   /* The colour of an xy pair at full brightness (the wide RGB D65 conversion that Hue documents). */
@@ -708,7 +712,7 @@
 
   var PAGES = {};
   /* The pages the app opens as a popup over the page behind (it slides up from the bottom, with an X and DONE or SAVE): a switch and what its buttons do, a light's settings, a scene's. The rest are pushed from the right, with an arrow. */
-  var MODAL = { "app-rename": 1, "app-devinfo": 1, "app-btnctl": 1, "app-btnlights": 1, "hue-ed-lights": 1, "hue-ed-fade": 1, "hue-ed-bri": 1, "hue-wz-pick": 1, "hue-wz-point": 1, "app-speed": 1, "hue-switch": 1, "hue-device": 1, "hue-ct-lights": 1, "hue-ct-open": 1, "hue-ct-close": 1, "hue-ct-after": 1, "hue-ct-timeout": 1, "hue-ct-act": 1, "hue-button": 1, "hue-press": 1, "hue-cycle": 1, "hue-time": 1, "hue-tslot": 1, "hue-cslot": 1, "hue-pick-scene": 1, "hue-light": 1, "hue-pw": 1, "hue-fn": 1, "hue-or": 1, "hue-od": 1, "hue-perf": 1, "hue-end": 1, "hue-escene": 1, "app-scene": 1, "app-press": 1, "app-smart": 1, "hue-bridge": 1, "hue-area": 1, "hue-marea": 1, "hue-group": 1, "hue-routine": 1, "hue-bname": 1, "hue-gname": 1, "hue-gicon": 1, "hue-mname": 1, "hue-zch": 1, "app-devinfo": 1, "app-areaadd": 1, "app-place": 1, "app-balance": 1, "app-syncarea": 1 };
+  var MODAL = { "app-rename": 1, "app-devinfo": 1, "app-btnctl": 1, "app-btnlights": 1, "hue-ed-lights": 1, "hue-ed-fade": 1, "hue-ed-bri": 1, "hue-wz-pick": 1, "hue-wz-point": 1, "app-speed": 1, "hue-switch": 1, "hue-device": 1, "hue-ct-lights": 1, "hue-ct-open": 1, "hue-ct-close": 1, "hue-ct-after": 1, "hue-ct-timeout": 1, "hue-ct-act": 1, "hue-button": 1, "hue-press": 1, "hue-cycle": 1, "hue-time": 1, "hue-tslot": 1, "hue-cslot": 1, "hue-pick-scene": 1, "hue-light": 1, "hue-pw": 1, "hue-fn": 1, "hue-or": 1, "hue-od": 1, "hue-perf": 1, "hue-end": 1, "app-scene": 1, "app-press": 1, "app-smart": 1, "hue-bridge": 1, "hue-area": 1, "hue-marea": 1, "hue-group": 1, "hue-routine": 1, "hue-bname": 1, "hue-gname": 1, "hue-gicon": 1, "hue-mname": 1, "hue-zch": 1, "app-devinfo": 1, "app-areaadd": 1, "app-place": 1, "app-balance": 1, "app-syncarea": 1 };
   var LAYERS = []; /* {root, body, key, list, popguard, check, done}, the first opened first */
   var SHEET = null; /* the layer on top, while there is one */
   var SESSION = {}; /* what the pages ask HC.sheet for: it changes whenever the pages close or the tab changes, which is when what they read is read again */
@@ -756,6 +760,8 @@
     root.querySelector(".ok").addEventListener("click", function () {
       if (DONEFN) DONEFN();
       else if (CHECK) CHECK.save(CHECK.done);
+      /* DONE on a page opened from another page of the popup goes back to it, as the X does. */
+      else if (root.classList.contains("subpg")) popBack();
       else closePopup();
     });
     document.body.appendChild(root);
@@ -790,12 +796,14 @@
     DONEFN = null;
     root.classList.remove("roompg", "lightpg", "scenepg", "modalpg", "wizpg", "plusbar", "shortpg", "artpg");
     /* The wizards (a new automation, a MotionAware area, a scene) have the app's blue top and a Next at the bottom. */
-    if (/^(hue-(wz|mw)-|app-(adddev2?|link2?|newarea)$|hue-newauto$|hue-add-scene$)/.test(String(key).split(":")[0]) && !/^hue-wz-(pick|point)/.test(String(key))) root.classList.add("wizpg");
+    if (/^(hue-(wz|mw)-|app-(adddev2?|link2?|newarea|add)$|hue-newauto$|hue-add-scene$)/.test(String(key).split(":")[0]) && !/^hue-wz-(pick|point)/.test(String(key))) root.classList.add("wizpg");
     var okb = root.querySelector(".ok"),
       modal = isModalKey(key);
     /* A popup's page that was opened from another page of the popup goes back to it. */
     var under = LAYERS.length > 1 && LAYERS[LAYERS.length - 1] === layer ? LAYERS[LAYERS.length - 2] : null;
     root.classList.toggle("subpg", !!(modal && under && under.key && isModalKey(under.key)));
+    /* the picker of the Sync page's area is a short sheet from the bottom, as in the app */
+    root.classList.toggle("halfpg", /^app-syncarea(:|$)/.test(String(key)));
     if (modal) {
       root.classList.add("modalpg");
       okb.textContent = T("done");

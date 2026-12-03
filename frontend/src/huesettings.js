@@ -33,16 +33,16 @@ function hpSettingsTab(box) {
     list.appendChild(hmLabel(_T("hm_in_this_home")));
     list.appendChild(
       hmGroup([
-        hmRow({ icon: "lights", title: _T("hm_devices"), tap: "hue-devices" }),
-        hmRow({ icon: "plug", title: _T("hm_bridges"), tap: "app-bridges" }),
-        hmRow({ icon: "motion", title: _T("hm_motionaware_areas"), tap: "hue-motion" }),
-        hmRow({ icon: "target", title: _T("entertainment_areas"), tap: "hue-ent" }),
-        hmRow({ icon: "scene", title: _T("hm_smart_home"), tap: "hue-matter" }),
-        hmRow({ icon: "restart", title: _T("hm_software_update"), tap: "hue-updates" }),
+        hmRow({ icon: "s_devices", title: _T("hm_devices"), tap: "hue-devices" }),
+        hmRow({ icon: "s_bridge", title: _T("hm_bridges"), tap: "app-bridges" }),
+        hmRow({ icon: "s_motion", title: _T("hm_motionaware_areas"), tap: "hue-motion" }),
+        hmRow({ icon: "s_sync", title: _T("entertainment_areas"), tap: "hue-ent" }),
+        hmRow({ icon: "s_smart", title: _T("hm_smart_home"), tap: "hue-matter" }),
+        hmRow({ icon: "s_update", title: _T("hm_software_update"), tap: "hue-updates" }),
       ])
     );
     list.appendChild(hmLabel(_T("hm_advanced")));
-    list.appendChild(hmGroup([hmRow({ icon: "lock", title: _T("hm_applications"), tap: "hue-apps" })]));
+    list.appendChild(hmGroup([hmRow({ icon: "s_puzzle", title: _T("hm_applications"), tap: "hue-apps" })]));
   });
 }
 
@@ -58,7 +58,7 @@ function hpDevicesPage(b) {
   b.appendChild(
     hmGroup([
       hmRow({
-        icon: "lamp",
+        icon: "i_huebulb",
         title: _T("hm_lights_and_smart_plugs"),
         val: function () {
           return hpCount(hueplus.lights(H()).length);
@@ -76,7 +76,7 @@ function hpDevicesPage(b) {
         chev: true,
       }),
       hmRow({
-        icon: "motion",
+        icon: "s_motion",
         title: _T("hc_sensors"),
         val: function () {
           return HM.controls ? hpCount(hpdvSensors(HM).length) : "";
@@ -132,7 +132,7 @@ function hpLightsListPage(b) {
     hmGroup(
       list.map(function (id) {
         return hmRow({
-          icon: "lamp",
+          icon: hpHueLightIcon(A(id).hue_light_id),
           title: hpName(id),
           sub: function () {
             var where = hpRoomOfLight(id);
@@ -204,6 +204,16 @@ function hpUpdateTime(E) {
   return box;
 }
 
+/* The picture of a device in the update list: the bridge's, or the type of the light of that name. */
+function hpUpdateIcon(id) {
+  var name = hpName(id).replace(/ (bridge )?firmware$/i, "");
+  if (/bridge/i.test(hpName(id))) return "s_bridge";
+  var light = hueplus.lights(H()).filter(function (l) {
+    return hpName(l) === name;
+  })[0];
+  return light ? hpHueLightIcon(A(light).hue_light_id) : "i_bulb";
+}
+
 function hpUpdatesPage(b) {
   hmBox(b);
   var E = hpBridgeEnts(),
@@ -246,6 +256,7 @@ function hpUpdatesPage(b) {
     hmGroup(
       list.map(function (id) {
         return hmRow({
+          icon: hpUpdateIcon(id),
           title: hpName(id).replace(/ (bridge )?firmware$/i, ""),
           sub: function () {
             return A(id).installed_version || "";
@@ -485,6 +496,32 @@ hmSaveArea = function (id, ch) {
   });
 };
 
+/* The row that says what the lights do when a sync stops: the choice in words and a dark square with its picture, as the app draws it. */
+function hpEndRow(x, id) {
+  var row = hmRow({
+    title: _T("hm_when_sync_stops"),
+    val: function () {
+      var end = hmAreaEnd(x);
+      return end.end_state === "scene" ? end.name || _T("end_row_scene") : _T("end_row_" + end.end_state);
+    },
+    /* the picture follows the choice, as the words do */
+    endicon: function () {
+      return { pause: "i_minus", off: "i_off", scene: "scene" }[hmAreaEnd(x).end_state] || "undo";
+    },
+    tap: "hue-end:" + id,
+  });
+  row.querySelector(".hm-edisc").classList.add("box");
+  return row;
+}
+
+/* The icon of a light of the bridge by its type, when the panel has read the lights (the menu in Home Control has not). */
+function hpHueLightIcon(hue) {
+  var l = typeof HPLIGHTS !== "undefined" && HPLIGHTS ? HPLIGHTS.filter(function (x) {
+    return x.id === hue;
+  })[0] : null;
+  return (l && hpArchetypeIcon(l.archetype)) || "i_bulb";
+}
+
 /* The edit page of an area, as the app draws it: its icon and name, its lights (each can be taken out, a blue plus adds one), then placement, brightness balance, what happens when the sync stops, performance and Delete. */
 function hpAreaPage(b, id) {
   hmBox(b);
@@ -502,10 +539,13 @@ function hpAreaPage(b, id) {
           refresh();
         });
       });
-    head.querySelector(".ic").innerHTML = svg("headphones");
+    var icon = x.type === "screen" ? "tv" : "headphones";
+    head.querySelector(".ic").innerHTML = svg(icon);
     head.appendChild(pen);
     box.appendChild(head);
-    var label = mk("div", "lbrow"),
+    /* the lights are a lighter band of their own, as the app draws them, with a dark gap under it */
+    var band = mk("div", "lband"),
+      label = mk("div", "lbrow"),
       text = mk("div", "lbtitle"),
       add = hpRound("plus", _T("app_add_a_light"), function () {
         showPopup("app-areaadd:" + id, true);
@@ -514,9 +554,10 @@ function hpAreaPage(b, id) {
     text.textContent = _T("hm_lights_label");
     label.appendChild(text);
     label.appendChild(add);
-    box.appendChild(label);
+    band.appendChild(label);
     var tiles = mk("div", "ltiles areal");
-    box.appendChild(tiles);
+    band.appendChild(tiles);
+    box.appendChild(band);
     function draw() {
       head.querySelector(".nm").textContent = hpAreaName(x);
       tiles.innerHTML = "";
@@ -525,7 +566,8 @@ function hpAreaPage(b, id) {
           minus = mk("button", "minus", svg("minus"));
         minus.type = "button";
         minus.setAttribute("aria-label", _T("app_remove"));
-        t.querySelector(".ic").innerHTML = svg("lamp");
+        var icon = hpHueLightIcon(l.light);
+        t.querySelector(".ic").innerHTML = svg(icon);
         t.querySelector("b").textContent = hpLightLabel(l.name, l.light);
         minus.addEventListener("click", function () {
           var rest = hpAreaLights(x).filter(function (o) {
@@ -570,13 +612,7 @@ function hpAreaPage(b, id) {
           },
           tap: "app-balance:" + id,
         }),
-        hmRow({
-          title: _T("hm_when_sync_stops"),
-          val: function () {
-            return _T("end_" + hmAreaEnd(x).end_state);
-          },
-          tap: "hue-end:" + id,
-        }),
+        hpEndRow(x, id),
         hmRow({
           title: _T("hm_performance"),
           val: function () {
@@ -593,7 +629,7 @@ function hpAreaPage(b, id) {
             hmdDiscard(hpAreaKey(id));
             call("hue_plus", "delete_entertainment_area", { area: id, confirm: true });
             HM_READY = false;
-            closePopup();
+            closeSheet();
             hmEnsure();
           });
         }),

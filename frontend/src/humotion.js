@@ -55,6 +55,7 @@ function hmwStart() {
     devices: {},
     name: _T("hm_motionaware_area"),
     nameHeading: _T("hmw_name_your_area"),
+    nameHint: _T("hmw_name_hint"),
     finish: hmwSetLights,
     onName: hmwRename1,
     last: "hn_next",
@@ -71,13 +72,13 @@ function hmwArt(shape) {
   var art = mk(
     "div",
     "mwart " + shape,
-    "<svg viewBox='0 0 300 250' aria-hidden='true'><defs><linearGradient id='mwfl' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4a4970'/><stop offset='1' stop-color='#6d6b95'/></linearGradient><radialGradient id='mwht'><stop offset='0' stop-color='#ff8f4a'/><stop offset='.45' stop-color='#d9c55c'/><stop offset='1' stop-color='#5f8fe6' stop-opacity='0'/></radialGradient></defs>" +
-      "<polygon points='28,160 150,222 272,160 150,98' fill='url(#mwfl)'/><polygon points='28,160 150,98 150,8 28,70' fill='#8c89a8'/><polygon points='150,98 272,160 272,70 150,8' fill='#6f6c90'/>" +
-      "<polygon points='60,143 86,130 86,62 60,75' fill='#7c799a'/><polygon points='180,36 238,65 238,90 180,61' fill='#23233a'/><polygon points='176,92 242,125 242,132 176,99' fill='#23233a'/>" +
+    "<svg viewBox='0 28 300 200' aria-hidden='true'><defs><linearGradient id='mwfl' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#3c3b5c'/><stop offset='1' stop-color='#58567e'/></linearGradient><radialGradient id='mwht'><stop offset='0' stop-color='#ff8f4a'/><stop offset='.45' stop-color='#d9c55c'/><stop offset='1' stop-color='#5f8fe6' stop-opacity='0'/></radialGradient></defs>" +
+      "<polygon points='28,160 150,222 272,160 150,98' fill='url(#mwfl)'/><polygon points='28,160 150,98 150,38 28,100' fill='#6a6888'/><polygon points='150,98 272,160 272,100 150,38' fill='#53507a'/>" +
+      "<polygon points='60,143 86,130 86,80 60,93' fill='#6d6a8a'/><polygon points='182,66 240,95 240,112 182,83' fill='#23233a'/><polygon points='172,108 232,138 232,145 172,115' fill='#23233a'/>" +
       "<path d='M62 172 L108 196 L126 187 L80 163 Z M62 156 L80 163 L80 172 L62 165 Z' fill='#26263a'/>" +
       "<ellipse class='heat' cx='118' cy='186' rx='84' ry='30' fill='url(#mwht)' opacity='.9'/>" +
-      "<path class='cone' d='M48 135 C80 80 150 30 120 42 C170 90 210 150 206 190 C150 214 90 190 48 135 Z' fill='none' stroke='#7fc4ff' stroke-width='1.4'/>" +
-      "<polygon class='arrow' points='110,108 168,100 164,86 204,110 164,134 168,120 110,126' fill='#ff9a4d'/><g fill='#0d0d14'><circle cx='120' cy='42' r='4.5'/><circle cx='252' cy='92' r='4.5'/><circle cx='206' cy='190' r='4.5'/><circle cx='48' cy='135' r='4.5'/></g></svg>"
+      "<path class='cone' d='M48 128 C80 80 150 40 118 52 C170 90 210 150 206 190 C150 214 90 190 48 128 Z' fill='none' stroke='#7fc4ff' stroke-width='1.4'/>" +
+      "<polygon class='arrow' points='124,116 158,111 156,102 182,118 156,134 158,125 124,128' fill='#ff9a4d'/><g fill='#0d0d14'><circle cx='118' cy='52' r='4.5'/><circle cx='252' cy='84' r='4.5'/><circle cx='206' cy='190' r='4.5'/><circle cx='48' cy='128' r='4.5'/></g></svg>"
   );
   return art;
 }
@@ -182,7 +183,8 @@ function hmwDevicesPage(b) {
         on = !!HW.devices[c.id],
         mark = mk("span", "hpk-ck" + (on ? " on" : ""));
       if (on) mark.innerHTML = svg("check");
-      tile.querySelector(".hpk-ic").innerHTML = svg("lamp");
+      var icon = hpHueLightIcon(c.id);
+      tile.querySelector(".hpk-ic").innerHTML = svg(icon);
       tile.querySelector("b").textContent = c.name;
       tile.querySelector(".hpk-strip").appendChild(mark);
       tile.addEventListener("click", function () {
@@ -355,13 +357,30 @@ function hmwChoicePage(b) {
     hmGroup([
       hmRow({
         icon: "lamp",
+        radio: true,
+        radioend: true,
         title: _T("hmw_control_lights"),
         sub: _T("hmw_control_lights_sub"),
-        tap: hwAdvance,
+        check: function () {
+          return !!HW.controlLights;
+        },
+        tap: function () {
+          HW.controlLights = true;
+          refresh();
+        },
       }),
     ])
   );
   hwHint(b, _T("hmw_choice_footer"));
+  b.appendChild(
+    hwNext(null, function () {
+      if (!HW.controlLights) {
+        toast(_T("hmw_choose_what_it_does"));
+        return;
+      }
+      hwAdvance();
+    })
+  );
 }
 
 function hmwGroupsPage(b) {
@@ -387,7 +406,7 @@ function hmwGroupsPage(b) {
       if (zone) HW.groups = [{ id: g.id, type: g.type }];
       else if (HW.groups.length >= 3) toast(_T("hmw_three_rooms"));
       else HW.groups.push({ id: g.id, type: g.type });
-    });
+ }, true);
     box.appendChild(
       hwNext(null, function () {
         if (!HW.groups.length) {
@@ -816,7 +835,7 @@ function hmMotionArea(b, id) {
           ? hmRow({
               icon: "walk",
               title: _T("hmw_motion_sensitivity"),
-              val: function () {
+              sub: function () {
                 return hmwLevelText(level(), svc.sensitivity.sensitivity_max);
               },
               tap: "hue-msens:" + id,
@@ -826,7 +845,7 @@ function hmMotionArea(b, id) {
           ? hmRow({
               icon: "bright",
               title: _T("hmw_daylight_settings"),
-              val: hmwDaylightOn(hmwSlotsFrom(a)) ? _T("hmw_sunrise_sunset") : _T("hmw_disabled"),
+              sub: hmwDaylightOn(hmwSlotsFrom(a)) ? _T("hmw_sunrise_sunset") : _T("hmw_disabled"),
               tap: "hue-mday:" + id,
             })
           : null,

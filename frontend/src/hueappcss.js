@@ -108,7 +108,7 @@ HUE_PLUS_CSS += "\n/* the pages of the panel, in Home Control's theme */\n" +
   ".sheet .acard{display:flex;align-items:center;gap:12px;background:var(--f-raise);border:1px solid var(--f-line2);border-radius:var(--r-m);padding:14px 16px;cursor:pointer}\n" +
   ".sheet .acard .tx{flex:1;min-width:0}\n" +
   ".sheet .acard b{display:block;font-size:var(--fs-m);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n" +
-  ".sheet .acard i{display:block;font-style:normal;font-size:var(--fs-s);color:var(--ink2);margin-top:2px}\n" +
+  ".sheet .acard .tx i{display:block;font-style:normal;font-size:var(--fs-s);color:var(--ink2);margin-top:2px}\n" +
   /* time wheels (the time updates are installed) and the scene cycle's rows */
   ".sheet .wheels{position:relative;display:flex;justify-content:center;padding:6px 16px 10px;background:var(--f-raise)}\n" +
   ".sheet .wheels .band{position:absolute;left:16px;right:16px;top:50%;height:36px;margin-top:-12px;border-radius:10px;background:var(--f-line2);opacity:.6;pointer-events:none}\n" +
