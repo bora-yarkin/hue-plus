@@ -2,9 +2,7 @@
   "domain": "hue_plus",
   "name": "Philips Hue Plus",
   "after_dependencies": [
-    "frontend",
-    "hue",
-    "panel_custom"
+    "hue"
   ],
   "codeowners": [
     "@bora-yarkin"
@@ -22,5 +20,5 @@
   "requirements": [
     "aiohue>=4.9.0"
   ],
-  "version": "0.28.2"
+  "version": "0.29.0"
 }

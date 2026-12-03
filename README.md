@@ -1,22 +1,10 @@
 # Philips Hue Plus
 
-Home Assistant's Hue integration covers the basics. Hue Plus adds the rest: gradient zones, effects, scene editing, the bridge's own automations and settings, Spotify sync, and a Hue panel in your sidebar that works much like the Hue app.
+Home Assistant's Hue integration covers the basics. Hue Plus is everything else Hue can do, as a backend for anything that wants it: gradient zones, effects, scene editing, the bridge's own automations and settings, Spotify sync and the Hue Play HDMI Sync Box. It is entities, actions and one websocket command, documented completely, and it has no frontend of its own.
 
 It's unofficial and has nothing to do with Signify.
 
-<p>
-  <img src="docs/images/panel-light.png" width="32%" alt="Colour wheel for a room's lights">
-  <img src="docs/images/panel-scenes.png" width="32%" alt="Scenes">
-  <img src="docs/images/panel-sync.png" width="32%" alt="Spotify sync">
-</p>
-<p>
-  <img src="docs/images/panel-home.png" width="32%" alt="Rooms">
-  <img src="docs/images/panel-room.png" width="32%" alt="A room with its scenes, lights and switches">
-  <img src="docs/images/panel-automations.png" width="32%" alt="Automations">
-</p>
-<p>
-  <img src="docs/images/panel-settings.png" width="32%" alt="Settings">
-</p>
+[Home Control](https://github.com/bora-yarkin/home-control) is the dashboard that uses it: it carries the Hue pages (bridge settings, scenes, areas, sync, gradient styles) and shows them only while Hue Plus is installed. A Lovelace dashboard, an automation, a script or another integration can use the same things.
 
 ## What you get
 
@@ -26,7 +14,6 @@ It's unofficial and has nothing to do with Signify.
 - Bridge settings: firmware updates, authorised apps, power-on behaviour, identify, searching for new devices
 - Actions to create and edit scenes, rooms, zones, entertainment areas and automations
 - Spotify sync and the Hue Play HDMI Sync Box (experimental)
-- The Hue panel (off until you switch it on)
 
 You choose which of these you want, per bridge.
 
@@ -46,13 +33,17 @@ Without the Marketplace, copy `custom_components/hue_plus` into your configurati
 
 ## Documentation
 
-- [Setting up](docs/manual/setup.md)
-- [Modules and the Hue panel](docs/manual/modules.md)
-- [Spotify sync and the Sync Box](docs/manual/sync.md)
-- [Actions](docs/manual/actions.md)
-- [Using it from your own dashboard](docs/other-dashboards.md)
+For people setting it up:
 
-For the best dashboard, pair it with [Home Control](https://github.com/bora-yarkin/home-control). Live scenes that move across a room are played by Home Control.
+- [Setting up](docs/manual/setup.md)
+- [Modules](docs/manual/modules.md)
+- [Spotify sync and the Sync Box](docs/manual/sync.md)
+
+For anything that uses it:
+
+- [Using Hue Plus from a frontend, an automation or another integration](docs/integrating.md): the websocket command, attributes, examples and the Home Control declaration
+- [Entities](docs/entities.md)
+- [Actions](docs/actions.md): every action, its fields and what it needs
 
 ## Experimental parts
 

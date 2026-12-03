@@ -80,6 +80,16 @@ class GeneratedFilesTests(unittest.TestCase):
                 (FOLDER / target).read_text(encoding="utf-8"), expected, f"{target} is out of date: run scripts/generate_services.py"
             )
 
+    def test_the_actions_page_is_what_the_generator_writes(self):
+        script = importlib.util.spec_from_file_location("generate_services", ROOT / "scripts" / "generate_services.py")
+        generator = importlib.util.module_from_spec(script)
+        script.loader.exec_module(generator)
+        self.assertEqual(
+            (ROOT / "docs" / "actions.md").read_text(encoding="utf-8"),
+            generator.actions_doc(),
+            "docs/actions.md is out of date: run scripts/generate_services.py",
+        )
+
     def test_strings_and_translations_are_the_same_and_valid_json(self):
         strings = json.loads((FOLDER / "strings.json").read_text())
         self.assertEqual(strings, json.loads((FOLDER / "translations" / "en.json").read_text()))

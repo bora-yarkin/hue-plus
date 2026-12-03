@@ -172,3 +172,14 @@ Each keeps its design and is done when it is aligned, redraws without reopening 
 - HP-15.3 in_progress (the loading state while the colour editor opens is built; Colors is inside the colour editor, the owner's decision): new scene.
 - HP-15.4 in_progress (every page rendered in the harness with invented data and its faults fixed; not on the box): Automations and their editors, the other Settings pages.
 - HP-15.5 in_progress (89 pages rendered in Home Control and the panel): open until seen on the owner's bridge and compared with the Hue app.
+
+## HP-16 No frontend (D-42)
+
+Goal: Hue Plus is a backend integration with no frontend, documented for any consumer; the Hue pages are Home Control's. HP-14 (the panel), HP-15 (the panel, screen for screen), HP-13.2 and the
+frontend parts of HP-10, HP-12 and HP-15 are removed with it; what they built that is not frontend (actions, entities, `scene_import`, the declaration) stays.
+
+- AC1 The package ships no script, style sheet, page or font, serves no path and registers no panel. Test: `tests/ha/test_frontend_static.py`.
+- AC2 The Dashboard module no longer exists; an entry that had it is migrated to version 5 without it. Test: `tests/ha/test_setup.py`.
+- AC3 `home_control.json` names no script. Test: `tests/ha/test_frontend_static.py`.
+- AC4 Every action, entity and attribute a consumer can use is documented: `docs/actions.md` (generated; `tests/test_spec.py` fails when stale), `docs/entities.md`, `docs/integrating.md`.
+- HP-16.1 complete (0.29.0, tested; not yet installed on the owner's box).

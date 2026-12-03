@@ -33,12 +33,3 @@ jobs:
       - run: .venv/bin/ruff check . && .venv/bin/ruff format --check .
       # pytest-xdist comes with pytest-homeassistant-custom-component: one worker for each core of the runner
       - run: .venv/bin/python -m pytest -q -n auto
-  frontend:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with: {node-version: "22"}
-      # one process for each core; a test that is stuck is stopped and named after 2 minutes instead of holding the job
-      - run: node --test --test-reporter=spec --test-concurrency=4 --test-timeout=120000 tests/frontend/*.test.mjs

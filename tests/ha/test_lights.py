@@ -230,7 +230,7 @@ async def test_an_entry_from_before_the_lights_module_gets_it(hass, home):
     with patch("homeassistant.components.hue.async_setup_entry", return_value=True):
         await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
-    assert entry.version == 4 and {"lights", "devices"} <= set(entry.options[CONF_MODULES])
+    assert entry.version == 5 and {"lights", "devices"} <= set(entry.options[CONF_MODULES])
 
 
 # --- playing a light's own effect with a colour: what Home Control's live scenes use (decision D-25) -------------------------------

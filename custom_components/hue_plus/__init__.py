@@ -13,10 +13,8 @@ Unofficial; not affiliated with or endorsed by Signify.
 from __future__ import annotations
 
 import logging
-from pathlib import Path
 
 import aiohttp
-from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
@@ -26,7 +24,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
-from . import dashboard, follow, forget, services, websocket
+from . import follow, forget, services, websocket
 from .bridge.api import BridgeApi
 from .bridge.connect import pin
 from .connection import link_transport
@@ -43,9 +41,7 @@ from .const import (
     CONF_SYNCBOX_REGISTRATION,
     CONF_SYNCBOX_TOKEN,
     DEFAULT_MODULES,
-    DOMAIN,
     MODULE_BRIDGE,
-    MODULE_DASHBOARD,
     MODULE_DEVICES,
     MODULE_LIGHTS,
     MODULE_STREAMING,
@@ -68,7 +64,6 @@ from .syncbox.coordinator import SyncBoxCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
-STATIC_URL = f"/{DOMAIN}_static"
 
 PLATFORMS = [
     Platform.BINARY_SENSOR,
@@ -88,10 +83,6 @@ PLATFORMS = [
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     services.async_register(hass)
     websocket.async_register(hass)
-    # The script Home Control loads for administrators (its pages in the dashboard's Settings): the one file of ``frontend/``, named in home_control.json.
-    await hass.http.async_register_static_paths(
-        [StaticPathConfig(STATIC_URL, str(Path(__file__).parent / "frontend"), cache_headers=False)]
-    )
     return True
 
 
@@ -138,9 +129,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: HuePlusConfigEntry) -> b
     async_follow_hue_settings(hass, entry)
     if runtime.sync is not None:
         sync_setup.start(hass, entry, runtime.sync)
-    if MODULE_DASHBOARD in runtime.modules:
-        await dashboard.async_enable(hass, entry)
-        entry.async_on_unload(lambda: dashboard.async_disable(hass, entry))
     entry.async_on_unload(entry.add_update_listener(_reload))
     return True
 
@@ -216,12 +204,14 @@ async def async_unload_entry(hass: HomeAssistant, entry: HuePlusConfigEntry) -> 
 
 # The scenes module, which moved to Home Control (decision D-25); only a migration still names it.
 _LEGACY_SCENES_MODULE = "scenes"
+_LEGACY_DASHBOARD_MODULE = "dashboard"
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: HuePlusConfigEntry) -> bool:
     """Version 2 added the lights module and version 3 the devices module; an older entry gets them, as new entries do. Version 4
     took the scenes module away: live scenes and areas are played by Home Control, so the module is dropped from an entry and the sensor
-    that listed running scenes, which has no integration any more, is removed. What the module had saved stays in its storage file."""
+    that listed running scenes, which has no integration any more, is removed. What the module had saved stays in its storage file.
+    Version 5 took the dashboard module away: Hue Plus has no frontend, so the module is dropped from an entry (the Hue pages are Home Control's)."""
     modules = list(entry.options.get(CONF_MODULES, DEFAULT_MODULES))
     if entry.version < 2 and MODULE_LIGHTS not in modules:
         modules.append(MODULE_LIGHTS)
@@ -233,7 +223,9 @@ async def async_migrate_entry(hass: HomeAssistant, entry: HuePlusConfigEntry) ->
         for row in er.async_entries_for_config_entry(registry, entry.entry_id):
             if row.domain == "sensor" and row.unique_id.endswith("_live_scenes"):
                 registry.async_remove(row.entity_id)
-        hass.config_entries.async_update_entry(entry, options={**entry.options, CONF_MODULES: modules}, version=4)
+    if entry.version < 5:
+        modules = [m for m in modules if m != _LEGACY_DASHBOARD_MODULE]
+        hass.config_entries.async_update_entry(entry, options={**entry.options, CONF_MODULES: modules}, version=5)
     return True
 
 

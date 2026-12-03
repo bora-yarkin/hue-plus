@@ -2,8 +2,6 @@
 
 ## Spotify sync (experimental)
 
-<img src="../images/panel-sync.png" width="300" alt="Spotify sync">
-
 This uses a private Signify service that can change without warning. First link Spotify to your Hue account in the Hue app, then get a token or the UUID with the separate token extractor.
 
 - **Manual token.** In the options choose Spotify Sync token and paste the `auth` and `uuid` values. When Hue stops accepting the token, get a new one and enter it again.

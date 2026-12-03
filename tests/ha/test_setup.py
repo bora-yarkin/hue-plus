@@ -86,7 +86,7 @@ async def test_an_entry_from_before_live_scenes_moved_to_home_control_loses_the_
         version=3,
         unique_id=BRIDGE_ID,
         data={CONF_HUE_ENTRY: hue_entry.entry_id},
-        options={CONF_MODULES: ["bridge", "zones", "scenes"]},
+        options={CONF_MODULES: ["bridge", "zones", "scenes", "dashboard"]},
     )
     entry.add_to_hass(hass)
     registry = er.async_get(hass)
@@ -96,6 +96,6 @@ async def test_an_entry_from_before_live_scenes_moved_to_home_control_loses_the_
     other = registry.async_get_or_create("sensor", DOMAIN, f"{BRIDGE_ID}_firmware", config_entry=entry, suggested_object_id="firmware")
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
-    assert entry.version == 4 and entry.options[CONF_MODULES] == ["bridge", "zones"]
+    assert entry.version == 5 and entry.options[CONF_MODULES] == ["bridge", "zones"]
     assert registry.async_get(sensor.entity_id) is None, "the sensor of live scenes is removed"
     assert registry.async_get(other.entity_id) is not None, "other sensors are left alone"
