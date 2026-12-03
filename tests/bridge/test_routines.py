@@ -188,7 +188,7 @@ class AppWizardRoutineTests(unittest.IsolatedAsyncioTestCase):
 
 
 class FoundInTheAppTests(unittest.IsolatedAsyncioTestCase):
-    """What the Hue app's own texts and the bridge's answers showed (docs/bridge-findings.md)."""
+    """What the Hue app's own texts and the bridge's answers showed."""
 
     async def go(self, name, data):
         rec = Recorder()
