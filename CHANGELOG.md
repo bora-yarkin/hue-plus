@@ -4,6 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-04
+
+### Removed
+
+- **Hue Plus has no frontend any more.** The Hue panel in the sidebar (the Dashboard module), the light panel code behind it, the script Hue Plus served to Home Control, the bundled font and the Hue logo are gone, and nothing is served at `/hue_plus_static`. The Dashboard module is taken out of every entry when Home Assistant restarts (nothing else of the entry changes). The Hue pages of the Home Control dashboard are now part of Home Control, which loads them only while Hue Plus is loaded: **update Home Control to a version that carries them (0.45.0 or later) before or together with this release**, or the Hue pages are missing from its Settings.
+
+### Changed
+
+- `home_control.json` no longer names a script (`menu`).
+- Documentation is for anything that uses Hue Plus: [Using Hue Plus](docs/integrating.md), [Entities](docs/entities.md) and [Actions](docs/actions.md) (written from the same description the action schemas are built from).
+
 ## [0.28.2] - 2026-12-02
 
 ### Fixed

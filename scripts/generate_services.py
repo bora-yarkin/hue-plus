@@ -290,7 +290,6 @@ SELECTOR_TEXTS = {
             "zones": "Zones: per-zone control of gradient lights",
             "streaming": "Streaming: send colours straight to an entertainment area (experimental; needs a registration with the bridge)",
             "sync": "Spotify sync: start, stop and tune Hue's cloud sync",
-            "dashboard": "Dashboard: a sidebar panel of its own that looks and works like the Hue app (administrators only)",
         }
     },
 }
@@ -334,6 +333,63 @@ def yaml_services() -> tuple[str, dict]:
     return "\n".join(lines), strings
 
 
+def _field_row(field: str, d: dict) -> str:
+    kind = {
+        "int": "whole number",
+        "number": "number",
+        "bool": "true or false",
+        "text": "text",
+        "select": "one of the options",
+        "select_list": "a list of the options",
+        "list": "list of texts",
+        "object": "data",
+        "xy": "list of [x, y] pairs",
+        "xy_one": "one [x, y] pair",
+        "lights": "list of objects",
+        "time": "time",
+    }.get(d["type"], d["type"])
+    notes = []
+    if "min" in d or "max" in d:
+        notes.append(f"{d.get('min', '')} to {d.get('max', '')}".strip())
+    if "options" in d:
+        notes.append("options: " + ", ".join(f"`{o}`" for o in d["options"]))
+    if "default" in d:
+        notes.append(f"default `{json.dumps(d['default'])}`")
+    if "example" in d:
+        notes.append(f"example `{d['example']}`")
+    description = d["description"].replace("|", "\\|").replace("\n", " ")
+    extra = f" ({'; '.join(notes)})" if notes else ""
+    return f"| `{field}` | {'yes' if d['required'] else 'no'} | {kind} | {description}{extra} |"
+
+
+def actions_doc() -> str:
+    """docs/actions.md: every action, with its module, its target and its fields, from the same description the schemas are built from."""
+    out = [
+        "# Actions",
+        "",
+        "Written by `scripts/generate_services.py` from the description every action's schema is built from; do not edit it by hand.",
+        "",
+        "Every action is `hue_plus.<name>`. An action of a module that is switched off for a bridge is not available for it. Actions on the bridge are for",
+        "administrators; scene and zone actions can be called by any user. Actions that cannot be undone need `confirm: true`. Where an action takes a",
+        "light, a room, a zone or a scene it accepts its Hue id, its name, or (for lights) a Home Assistant entity id.",
+        "",
+        "| Action | Module |",
+        "|---|---|",
+    ]
+    rows = [(name, spec.MODULE_OF[name], spec.SPEC[name]["description"], spec.fields_of(name), None) for name in spec.SPEC]
+    rows += [(name, "entities", d["description"], d["fields"], d["target"]) for name, d in spec.ENTITY_SERVICES.items()]
+    out += [f"| [`{name}`](#{name.replace('_', '-')}) | {module} |" for name, module, *_ in rows]
+    for name, module, description, fields, target in rows:
+        out += ["", f"## {name.replace('_', '-')}", "", f"`hue_plus.{name}` ({module})", "", description, ""]
+        if target:
+            out += ["Target: " + ", ".join(f"{kind} {json.dumps(sel)}" for kind, sel in target.items()), ""]
+        if fields:
+            out += ["| Field | Required | Type | What it is |", "|---|---|---|---|"] + [_field_row(k, v) for k, v in fields.items()]
+        else:
+            out += ["No fields."]
+    return "\n".join(out) + "\n"
+
+
 def render() -> dict[str, str]:
     yaml_text, services = yaml_services()
     base = {"config": CONFIG, "options": OPTIONS, "selector": SELECTOR_TEXTS, "entity": ENTITIES, "services": services}
@@ -345,4 +401,5 @@ if __name__ == "__main__":
     for target, content in render().items():
         (FOLDER / target).parent.mkdir(exist_ok=True)
         (FOLDER / target).write_text(content, encoding="utf-8")
+    (ROOT / "docs" / "actions.md").write_text(actions_doc(), encoding="utf-8")
     print("services:", len(spec.SPEC) + len(spec.ENTITY_SERVICES))

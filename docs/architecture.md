@@ -39,16 +39,10 @@ the Hue integration's scene action `activate_scene` (live, with a speed, a brigh
 own entities since Home Assistant 2026.11 (before, its scene platform registered it for whatever platform ran it), so `devices/scene.py`
 registers `hue_plus.activate_scene` with the same options when the platform has not. The dashboard starts a Hue scene with it.
 
-**Dashboard module (D-30).** `dashboard.py` registers one sidebar panel (`panel_custom`, in an iframe, administrators only) for however many bridges have the module on, and removes it
-when the last stops; Home Assistant's frontend is set up then, not required of every installation. The panel's loader is `frontend/panel.js` (handwritten); `frontend/app.js` is built by
-`scripts/build_menu.py` from `frontend/app/` (the host, which implements the same plugin API Home Control has, the Home, light and Sync pages and the shell) and the same plugin sources
-as `menu.js`, so every page of the Hue Plus menu runs unchanged in the panel. `menu.js` is not touched. The file's fingerprint is in the panel's URL so a changed file is fetched again.
-The panel looks like the Hue app (`frontend/app/app.css`, measured from the screenshots in the workspace's `hue/` folders). A room's page and the Home tab are drawn by `home.js`, its scenes (folders, the folder card, a scene's settings page) by `scenes.js`, the Automations tab by `autotab.js`; every other page is a Hue Plus menu page in the app's rows. A light is a full page whose content is the colour wheel panel (`lightpanel.js`), which runs in a frame of its own (`popup.html`, with `lights/`: Hue Plus's own code, begun as a copy of Home Control 0.35.1 and no longer synced from it, decision D-31). In that frame everything Home Control saves in Home Assistant (layout, theme, saved colours) is turned into nothing: the panel keeps no data in Home Assistant. Test pages with a pretend Home Assistant are in `tests/frontend/panel/`.
-
-**Home Control (decision D-25).** The dashboard pages of Hue Plus are Hue Plus's: `frontend/src` (the Hue Plus menu, the bridge-area import and editing, Hue's scenes, the Spotify sync and sync box, the gradient styles, the adapter that reads what Hue Plus offers, the texts and the styles of the sync popups) is built into `custom_components/hue_plus/frontend/menu.js`, served at `/hue_plus_static/menu.js` and loaded by Home Control for administrators.  Live scenes and areas are played by Home Control, for any light. Hue Plus is the expansion pack for Hue lights: `home_control.json`
-declares the Hue lights it owns (their entity platforms, the bridge's command rate) and the native effects it can play, and `hue_plus.play_effect` (an action on
-Hue Plus's light entities, `lights/light.py`) plays one of a light's own effects with a colour through the bridge. Nothing is imported or copied in either direction. The pages use Home Control only through its plugin API version 1 (`frontend/plugin-api.json`). The scenes module that
-played live scenes here was removed in 0.8.0 (HP-12.3); the scenes and areas it saved stay in its storage file, which Home Control took over once.
+**No frontend (D-42).** Hue Plus ships and serves no script, style sheet, page or font, and registers no panel. Everything it can do is reached through entities, actions
+(`hue_plus.*`), the websocket command `hue_plus/capabilities` and the declaration `home_control.json` ([integrating](integrating.md)). The Hue pages of the Home Control
+dashboard are Home Control's own and are loaded only while Hue Plus is loaded; Hue Plus imports nothing from Home Control and Home Control imports nothing from Hue Plus.
+`hue_plus.play_effect` (an action on Hue Plus's light entities, `lights/light.py`) plays one of a light's own effects with a colour through the bridge.
 
 
 ## Spotify Sync authentication
