@@ -703,7 +703,7 @@ def _go_to_sleep_routine(
 def where_of(targets: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """The ``where`` of an automation or a button from its targets. A target is ``{"id", "type", "lights"}``: a room, a zone or the whole home
     (type ``bridge_home``), and, when only some of a room's or zone's lights are meant, the ids of those lights (they become the item's ``items``).
-    Several targets are several items. The bridge accepts all of these (tried 2026-11-20, docs/bridge-findings.md); a light alone as a group it refuses."""
+    Several targets are several items. The bridge accepts all of these (tried against the bridge on 2026-11-20); a light alone as a group it refuses."""
     if not targets:
         raise ValueError("Choose the lights: a room, a zone or the whole home")
     where = []
