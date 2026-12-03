@@ -29,16 +29,12 @@ async def test_set_style_accepts_the_light_by_entity_and_changes_the_mode(hass, 
     assert bridge.writes[-1][2]["gradient"]["mode"] == "segmented_palette"
 
 
-async def test_the_call_the_dashboard_makes_to_separate_the_zones_is_one_that_works_and_gives_every_zone(hass, make_entry, bridge):
-    """home_control.json says how a scene makes every zone of a strip a light of its own: the service, the field for a zone and the data."""
-    import json
-    from pathlib import Path
-
-    how = json.loads((Path(__file__).parents[2] / "custom_components" / "hue_plus" / "home_control.json").read_text())["separate_zones"]
+async def test_separating_the_zones_by_the_segmented_style_gives_every_zone_a_light_of_its_own(hass, make_entry, bridge):
+    """A dashboard that plays a scene on a strip's zones calls `set_style` with `style: segmented` on one of them (docs/integrating.md)."""
     await make_entry(["zones"])
     registry = er.async_get(hass)
     zone = registry.async_get_entity_id("light", DOMAIN, f"{TUBE}_zone_1")
-    await call(hass, how["service"], {how["field"]: zone, **how["data"]})
+    await call(hass, "set_style", {"light": zone, "style": "segmented"})
     assert bridge.writes[-1][2]["gradient"]["mode"] == "segmented_palette"
     states = [hass.states.get(registry.async_get_entity_id("light", DOMAIN, f"{TUBE}_zone_{i}")) for i in range(1, 6)]
     assert all(state is not None and state.state != "unavailable" for state in states)  # all five zones are lights of their own

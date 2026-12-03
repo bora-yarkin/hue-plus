@@ -3,8 +3,8 @@
 
 Modules, each switched on or off per bridge: ``bridge`` (firmware, apps, automations, scenes, rooms, zones,
 entertainment areas, Matter, settings, effects), ``lights``, ``devices``, ``zones`` (per-zone control of gradient lights),
-``sync`` (Hue's cloud Spotify sync) and ``streaming``. Live scenes and areas are played by Home Control, for any light; Hue Plus
-is its expansion pack for Hue lights (``home_control.json``). It rides on the connection the Hue integration already has to the
+``sync`` (Hue's cloud Spotify sync) and ``streaming``. Live scenes and areas are played by Home Control, for any light, and Home Control carries what it
+knows of Hue's lights itself. Hue Plus has no frontend. It rides on the connection the Hue integration already has to the
 bridge, so there is no second login, or connects to the bridge itself (``direct.py``).
 
 Unofficial; not affiliated with or endorsed by Signify.

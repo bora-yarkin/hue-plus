@@ -55,10 +55,11 @@ Backlog proposal (not scheduled, needs approval and a new dependency): local Ent
 ## HP-16 No frontend (D-42)
 
 Goal: Hue Plus is a backend integration with no frontend, documented for any consumer; the Hue pages are Home Control's. The roadmap sections of the removed frontend (the Hue panel, the light panel, the
-menu pages, live scenes v2) were deleted with it; what they built that is not frontend (actions, entities, `scene_import`, the declaration) stays and is described in `docs/`.
+menu pages, live scenes v2) were deleted with it; what they built that is not frontend (actions and entities) stays and is described in `docs/`.
 
 - AC1 The package ships no script, style sheet, page or font, serves no path and registers no panel. Test: `tests/ha/test_frontend_static.py`.
 - AC2 The Dashboard module no longer exists; an entry that had it is migrated to version 5 without it. Test: `tests/ha/test_setup.py`.
 - AC3 `home_control.json` names no script. Test: `tests/ha/test_frontend_static.py`.
 - AC4 Every action, entity and attribute a consumer can use is documented: `docs/actions.md` (generated; `tests/test_spec.py` fails when stale), `docs/entities.md`, `docs/integrating.md`.
 - HP-16.1 complete (0.29.0, tested; not yet installed on the owner's box).
+- HP-16.2 complete (0.30.0, tested; not yet installed): `home_control.json` and `scene_import.py` (the action `import_hue_scene`) are Home Control's now (D-43). Acceptance: neither exists here; `docs/integrating.md` says what a dashboard needs to know about Hue's lights.

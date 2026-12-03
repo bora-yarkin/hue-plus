@@ -67,5 +67,5 @@ def replaces_hue(entry) -> bool:
     return not connects_directly(entry) and entry.data.get(CONF_TAKEOVER, TAKEOVER_REPLACE) == TAKEOVER_REPLACE
 
 
-# The Hue lights' own effects that can be played with a colour (``home_control.json`` declares the same list to the dashboard).
+# The Hue lights' own effects that can be played with a colour (Home Control lists the same effects for its effects page).
 PLAY_EFFECTS = ("candle", "fire", "sparkle", "glisten", "opal", "prism", "underwater", "cosmos", "sunbeam", "enchant")

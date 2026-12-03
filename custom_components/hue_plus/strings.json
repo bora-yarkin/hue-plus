@@ -1541,16 +1541,6 @@
         }
       }
     },
-    "import_hue_scene": {
-      "name": "Import hue scene",
-      "description": "Reads the palette, speed and lights of a Hue scene so that it can be saved as a live scene, and what it sets each light to so that it can be saved as a classic one. Reads only; nothing is written to the bridge.",
-      "fields": {
-        "entity_id": {
-          "name": "Entity id",
-          "description": "The Hue scene entity."
-        }
-      }
-    },
     "stream_colors": {
       "name": "Stream colors",
       "description": "Experimental. Streams colours straight to the lights of an entertainment area (no scene, no delay), for a number of seconds. Needs the streaming module and a registration with the bridge. The area cannot be used by another sync at the same time.",

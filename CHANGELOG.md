@@ -4,6 +4,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-04
+
+### Removed
+
+- **`home_control.json` and the action `import_hue_scene` are gone.** Home Control carries what it needs to know about Hue's lights itself, and reads a Hue scene through `hue_plus.raw_request`. Home Control 0.46.0 or later does this; an older one needs this release to be updated first. Anything else that called `import_hue_scene` should read the scene with `raw_request` (see [Using Hue Plus](docs/integrating.md)).
+
+### Changed
+
+- The documentation says what a dashboard needs to know about Hue's lights (the command rate, the effects, the zones, the replaced entities) in [Using Hue Plus](docs/integrating.md).
+
 ## [0.29.0] - 2026-12-04
 
 ### Removed

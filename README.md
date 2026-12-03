@@ -41,7 +41,7 @@ For people setting it up:
 
 For anything that uses it:
 
-- [Using Hue Plus from a frontend, an automation or another integration](docs/integrating.md): the websocket command, attributes, examples and the Home Control declaration
+- [Using Hue Plus from a frontend, an automation or another integration](docs/integrating.md): the websocket command, attributes, examples and what a dashboard needs to know about Hue's lights
 - [Entities](docs/entities.md)
 - [Actions](docs/actions.md): every action, its fields and what it needs
 
