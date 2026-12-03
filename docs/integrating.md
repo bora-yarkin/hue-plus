@@ -5,8 +5,7 @@ any dashboard, automation, script or integration can use all of it:
 
 - **entities** with their attributes ([entities](entities.md));
 - **actions**, `hue_plus.*` ([actions](actions.md)), including actions that return data;
-- **one websocket command**, `hue_plus/capabilities`, that says what exists on each bridge;
-- **a declaration file**, `home_control.json`, for dashboards that want to treat Hue Plus's lights specially.
+- **one websocket command**, `hue_plus/capabilities`, that says what exists on each bridge.
 
 [Home Control](https://github.com/bora-yarkin/home-control) is the dashboard that uses all of this. It carries the Hue pages (bridge settings, scenes,
 areas, Spotify sync, gradient styles) itself and loads them only while Hue Plus is loaded. Nothing here depends on it.
@@ -76,21 +75,20 @@ await hass.connection.sendMessagePromise({
 });
 ```
 
-## The declaration for Home Control (`home_control.json`)
+## What a dashboard needs to know about Hue's lights
 
-A file of that name in Hue Plus's folder tells Home Control (and any dashboard that reads it) things about Hue's lights that the entities do not say. It is
-data, not code, and it is read when Home Control starts.
+Hue Plus ships nothing for dashboards; each dashboard keeps what it needs. These are the facts:
 
-| Field | What it says |
-|---|---|
-| `lights` | The entity platforms that are Hue's (`hue_plus`, `hue`), how many commands per second the bridge takes (`rate`, shared in the group `hue:plus`), that Hue Plus can play a light's own effect, and how to cut a zone's unique id (`parent`, `_zone_N`) to get the light it belongs to. |
-| `effects`, `play_effect` | The ten effects that can be played with a colour and the action that plays one. |
-| `set_effect` | The action that starts an effect with a colour and a speed on some lights. |
-| `catalogue` | The effects' groups, labels, pictures and defaults, so a dashboard can draw an effects page. |
-| `separate_zones` | How to make every zone of a gradient light a light of its own (`set_style` to `segmented`). |
-| `replaces` | `["hue"]`: Hue Plus makes its own entity for every entity of the Hue integration. |
+- **Commands per second.** The bridge takes about 8 a second for all Hue lights together; more are dropped or lag.
+- **Effects with a colour.** `play_effect` plays one of `candle`, `fire`, `sparkle`, `glisten`, `opal`, `prism`, `underwater`, `cosmos`, `sunbeam` and `enchant` with a colour,
+  a brightness and a speed. `timed_effect` plays `sunrise` and `sunset`. `set_effect` starts a gradient light's effect with a colour and a speed.
+- **Zones.** A gradient light's zones are lights whose unique id is the light's id plus `_zone_<n>`. To make every zone a light of its own, call `set_style` with
+  `style: segmented` on one of them.
+- **Replacing the Hue integration.** Hue Plus makes its own entity for every entity of the Hue integration (the same unique id), so a dashboard should prefer Hue Plus's
+  and leave out the Hue integration's.
+- **Reading a Hue scene** to import it is `import_hue_scene`.
 
-The file has no `menu`: Hue Plus serves no script.
+[Home Control](https://github.com/bora-yarkin/home-control) carries exactly this for Hue Plus, prefers Hue Plus's devices when it is installed, and unlocks the Hue features that need it.
 
 ## Permissions
 

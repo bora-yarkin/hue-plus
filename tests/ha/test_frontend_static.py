@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Hue Plus has no frontend: it serves no files, registers no panel and ships no script (the Hue pages are Home Control's)."""
 
-import json
 from pathlib import Path
 
 from homeassistant.setup import async_setup_component
@@ -25,5 +24,6 @@ def test_the_package_ships_no_script_style_sheet_or_page():
     assert not (PACKAGE / "frontend").exists()
 
 
-def test_the_declaration_names_no_script():
-    assert "menu" not in json.loads((PACKAGE / "home_control.json").read_text())
+def test_the_package_ships_no_declaration_for_a_dashboard():
+    """What a dashboard needs to know about Hue's lights is the dashboard's own (Home Control carries it); Hue Plus ships no file for it."""
+    assert not (PACKAGE / "home_control.json").exists()

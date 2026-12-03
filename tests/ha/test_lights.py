@@ -22,7 +22,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.hue_plus.const import CONF_HUE_ENTRY, CONF_MODULES, DOMAIN, PLAY_EFFECTS
+from custom_components.hue_plus.const import CONF_HUE_ENTRY, CONF_MODULES, DOMAIN
 from custom_components.hue_plus.lights import adopt
 
 DATA = json.loads((Path(__file__).parent / "fixtures" / "home.json").read_text())
@@ -280,44 +280,14 @@ async def test_a_field_left_out_is_refused_before_anything_is_written(hass, home
     assert len(home.runtime_data.writes) == before
 
 
-def test_the_declaration_for_the_dashboard_matches_the_code():
-    declaration = json.loads((Path(__file__).parents[2] / "custom_components" / "hue_plus" / "home_control.json").read_text())
-    assert declaration["schema"] == 1 and declaration["play_effect"] == "play_effect"
-    assert tuple(declaration["effects"]) == PLAY_EFFECTS
-    assert declaration["replaces"] == ["hue"]
-    assert declaration["separate_zones"] == {"service": "set_style", "field": "light", "data": {"style": "segmented"}}
-    assert declaration["lights"]["hue_plus"] == {"group": "hue:plus", "rate": 8.0, "effects": True, "parent": "_zone_[0-9]+$"}
-    assert declaration["lights"]["hue"] == {"rate": 8.0}
-
-
-async def test_a_zone_light_has_the_unique_id_the_declaration_cuts_to_get_its_light(hass, home):
+async def test_a_zone_light_has_the_unique_id_a_consumer_cuts_to_get_its_light(hass, home):
+    """A light's zone is `<light id>_zone_<n>`: Home Control cuts `_zone_[0-9]+$` to get the light it belongs to (docs/integrating.md)."""
     import re
 
     await plus(hass, home, ["lights", "zones"])
     registry = er.async_get(hass)
-    declared = json.loads((Path(__file__).parents[2] / "custom_components" / "hue_plus" / "home_control.json").read_text())["lights"][
-        "hue_plus"
-    ]["parent"]
+    declared = "_zone_[0-9]+$"
     zones = [e for e in registry.entities.values() if e.platform == DOMAIN and e.domain == "light" and "_zone_" in e.unique_id]
     assert zones, "the gradient light of the fixture has zones"
     ids = {light.id for light in home.runtime_data.api.lights}
     assert all(re.sub(declared, "", z.unique_id) in ids for z in zones)
-
-
-def test_the_catalogue_in_the_declaration_is_complete_and_its_pictures_are_plain_drawings():
-    """Home Control draws these (decision D-15) and checks them again; this keeps them to what it accepts."""
-    import re
-
-    declaration = json.loads((Path(__file__).parents[2] / "custom_components" / "hue_plus" / "home_control.json").read_text())
-    catalogue = declaration["catalogue"]
-    groups = {g["id"] for g in catalogue["groups"]}
-    effects = {e["id"]: e for e in catalogue["effects"]}
-    assert set(PLAY_EFFECTS) <= set(effects), "every effect that can be played with a colour has an entry"
-    assert declaration["set_effect"] == "set_effect"
-    for effect in effects.values():
-        assert effect["group"] in groups and effect["label"] and effect["palette"], effect["id"]
-        art = effect["art"]
-        assert len(art) <= 4000 and art.startswith("<svg") and art.endswith("</svg>"), effect["id"]
-        tags = set(re.findall(r"<([a-zA-Z]+)", art))
-        assert tags <= {"svg", "defs", "linearGradient", "radialGradient", "stop", "rect", "circle", "path"}, (effect["id"], tags)
-        assert not re.search(r"href|script|on[a-z]+=|style|javascript", art, re.IGNORECASE), effect["id"]

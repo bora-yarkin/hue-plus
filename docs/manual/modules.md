@@ -11,4 +11,4 @@ Open the integration's options and choose Choose the modules. Bridge, Lights, De
 | Spotify sync | Hue's cloud Spotify sync, see [sync](sync.md) |
 | Streaming | Experimental. Send colours straight to an entertainment area. Needs its own registration with the bridge |
 
-Live scenes aren't here. [Home Control](https://github.com/bora-yarkin/home-control) plays them for any light, and uses Hue Plus for Hue's native effects and for importing Hue scenes.
+Live scenes aren't here. [Home Control](https://github.com/bora-yarkin/home-control) plays them for any light, and uses Hue Plus for Hue's native effects and reads Hue's scenes through it.
