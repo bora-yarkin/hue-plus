@@ -63,13 +63,8 @@ target: {entity_id: scene.living_room_dusk}
 data: {dynamic: true, speed: 40, brightness: 150, transition: 2}
 ```
 
-Read a Hue scene exactly as the bridge has it (its palette, speed, lights and what it sets each light to) to copy it into something else, with `hue_plus.raw_request` (a `GET`, no `confirm` needed):
-
-```yaml
-action: hue_plus.raw_request
-data: {resource: scene, id: "<the scene entity's unique id, which is the bridge's scene id>"}
-response_variable: scene
-```
+Read a Hue scene (its colours, speed, brightness and lights) to copy it into something else: `hue_plus.import_hue_scene` returns the data as the action's
+response (`response_variable` in a script, `return_response` in a websocket call).
 
 Run an action from a websocket client:
 
@@ -82,17 +77,18 @@ await hass.connection.sendMessagePromise({
 
 ## What a dashboard needs to know about Hue's lights
 
-Hue Plus ships nothing for dashboards. What a dashboard has to know to treat Hue's lights well is written down here, and each dashboard keeps its own copy:
+Hue Plus ships nothing for dashboards; each dashboard keeps what it needs. These are the facts:
 
 - **Commands per second.** The bridge takes about 8 a second for all Hue lights together; more are dropped or lag.
 - **Effects with a colour.** `play_effect` plays one of `candle`, `fire`, `sparkle`, `glisten`, `opal`, `prism`, `underwater`, `cosmos`, `sunbeam` and `enchant` with a colour,
   a brightness and a speed. `timed_effect` plays `sunrise` and `sunset`. `set_effect` starts a gradient light's effect with a colour and a speed.
 - **Zones.** A gradient light's zones are lights whose unique id is the light's id plus `_zone_<n>`. To make every zone a light of its own, call `set_style` with
   `style: segmented` on one of them.
-- **Replacing the Hue integration.** Hue Plus makes its own entity for every entity of the Hue integration (the same unique id), so a dashboard should show Hue Plus's
+- **Replacing the Hue integration.** Hue Plus makes its own entity for every entity of the Hue integration (the same unique id), so a dashboard should prefer Hue Plus's
   and leave out the Hue integration's.
+- **Reading a Hue scene** to import it is `import_hue_scene`.
 
-[Home Control](https://github.com/bora-yarkin/home-control) carries exactly this for Hue Plus.
+[Home Control](https://github.com/bora-yarkin/home-control) carries exactly this for Hue Plus, prefers Hue Plus's devices when it is installed, and unlocks the Hue features that need it.
 
 ## Permissions
 

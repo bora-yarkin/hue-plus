@@ -1092,6 +1092,14 @@ set_gradient:
       selector:
         text: {}
 
+import_hue_scene:
+  fields:
+    "entity_id":
+      required: true
+      example: "scene.bedroom_arctic_aurora"
+      selector:
+        text: {}
+
 stream_colors:
   fields:
     "area":

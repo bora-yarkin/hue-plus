@@ -65,6 +65,7 @@ light, a room, a zone or a scene it accepts its Hue id, its name, or (for lights
 | [`set_style`](#set-style) | zones |
 | [`set_effect`](#set-effect) | zones |
 | [`set_gradient`](#set-gradient) | zones |
+| [`import_hue_scene`](#import-hue-scene) | scene_import |
 | [`stream_colors`](#stream-colors) | streaming |
 | [`stop_streaming`](#stop-streaming) | streaming |
 | [`activate_scene`](#activate-scene) | entities |
@@ -803,6 +804,16 @@ Writes the colour points of a gradient light. The points it had before are saved
 | `light` | yes | text | The gradient light: its Hue id, or the entity of its zones light. (example `light.bed_light_zones`) |
 | `points` | yes | list of [x, y] pairs | The points as [x, y] colours, from the start of the light to its end. (example `[[0.7, 0.3], [0.2, 0.2]]`) |
 | `mode` | no | text | The gradient mode, one of those the light offers. |
+
+## import-hue-scene
+
+`hue_plus.import_hue_scene` (scene_import)
+
+Reads the palette, speed and lights of a Hue scene so that it can be saved as a live scene, and what it sets each light to so that it can be saved as a classic one. Reads only; nothing is written to the bridge.
+
+| Field | Required | Type | What it is |
+|---|---|---|---|
+| `entity_id` | yes | text | The Hue scene entity. (example `scene.bedroom_arctic_aurora`) |
 
 ## stream-colors
 
