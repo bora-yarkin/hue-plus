@@ -71,4 +71,4 @@ Goal: the 10-second read of a gradient light records nothing when nothing change
 - AC1 A read that finds the light as it was tells no listener and fires no `state_changed`. Test: `tests/ha/test_lights.py::test_a_gradient_light_read_again_unchanged_writes_no_new_state`.
 - AC2 A change on the bridge (here the style) still reaches the light's state; a failed read makes the zones unavailable once. Same test.
 - AC3 `last_read_from_bridge` is gone from the attributes and from `docs/integrating.md`.
-- HP-17.1 in_progress (0.31.0).
+- HP-17.1 complete (0.31.0, tested; installed through the Marketplace with the release).
