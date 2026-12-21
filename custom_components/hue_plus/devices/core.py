@@ -51,11 +51,20 @@ class _Entry:
         return getattr(self._settings, name)
 
 
+def device_identifiers(info: Any) -> set[tuple[str, str]]:
+    """The identifiers of a device info. Since Home Assistant 2026.12 a device info is a dataclass, and reading it as a
+    mapping is deprecated (removed in 2027.12); before, it was a dict. An identifiers field left unset is not a set."""
+    if isinstance(info, dict):
+        return set(info.get("identifiers") or ())
+    identifiers = getattr(info, "identifiers", None)
+    return identifiers if isinstance(identifiers, set) else set()
+
+
 def rehome(runtime: Runtime, bridge: Any, entity: Entity) -> None:
     """Moves an entity of the Hue integration onto the Hue Plus device that stands for the same device, group or bridge."""
     api = bridge.api
-    info = getattr(entity, "_attr_device_info", None) or {}
-    ident = next((i for d, i in info.get("identifiers", ()) if d == HUE_DOMAIN), None)
+    info = getattr(entity, "_attr_device_info", None)
+    ident = next((i for d, i in device_identifiers(info) if d == HUE_DOMAIN), None)
     if ident is None:
         return
     if ident in (api.config.bridge_id, runtime.uid):

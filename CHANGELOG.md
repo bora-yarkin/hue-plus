@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.31.1] - 2026-12-21
+
+### Fixed
+
+- No more deprecation warnings about device information on Home Assistant 2026.12 (`DeviceInfo.keys()` and `DeviceInfo.get('identifiers')`). Home Assistant 2026.12 made device information a dataclass and stops reading it as a dictionary in 2027.12; Hue Plus now reads it the new way there and still works with earlier versions.
+
 ## [0.31.0] - 2026-12-21
 
 ### Fixed
