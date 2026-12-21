@@ -307,3 +307,28 @@ async def test_an_earlier_second_device_of_the_bridge_is_removed_once_it_is_empt
     forget.async_forget_removed_devices(hass, entry)
     assert devices.async_get(ours[empty].id) is None
     assert devices.async_get(ours[full].id) is not None, "a device that still has an entity is never removed this way"
+
+
+def test_the_identifiers_are_read_from_a_device_info_of_either_kind():
+    """Home Assistant 2026.12 made DeviceInfo a dataclass and reading it as a mapping is deprecated (removed in 2027.12);
+    before, it was a dict. Hue Plus must read the identifiers from both without touching the mapping interface."""
+    from dataclasses import dataclass
+
+    from custom_components.hue_plus.devices.core import device_identifiers
+
+    @dataclass
+    class DataclassDeviceInfo:
+        identifiers: object
+
+        def get(self, *_args):
+            raise AssertionError("read as a mapping")
+
+        def __getitem__(self, _key):
+            raise AssertionError("read as a mapping")
+
+    ids = {("hue", "a"), ("other", "b")}
+    assert device_identifiers(DataclassDeviceInfo(identifiers=ids)) == ids
+    assert device_identifiers(DataclassDeviceInfo(identifiers=object())) == set()  # a field left Undefined
+    assert device_identifiers({"identifiers": ids}) == ids
+    assert device_identifiers({"name": "x"}) == set()
+    assert device_identifiers(None) == set()

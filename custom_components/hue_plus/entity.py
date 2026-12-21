@@ -25,9 +25,15 @@ from .coordinator import BridgeCoordinator
 from .runtime import Runtime
 
 
+def bridge_device_fields(runtime: Runtime) -> dict[str, Any]:
+    """The bridge's device, as the keyword arguments of the device registry's ``async_get_or_create``. A plain dict: since Home
+    Assistant 2026.12 a ``DeviceInfo`` is a dataclass, and unpacking it as a mapping is deprecated (removed in 2027.12)."""
+    return {"identifiers": {(DOMAIN, runtime.uid)}, "name": runtime.bridge_name, "manufacturer": MANUFACTURER, "model": "Hue Bridge"}
+
+
 def bridge_device(runtime: Runtime) -> DeviceInfo:
     """The device of the bridge."""
-    return DeviceInfo(identifiers={(DOMAIN, runtime.uid)}, name=runtime.bridge_name, manufacturer=MANUFACTURER, model="Hue Bridge")
+    return DeviceInfo(**bridge_device_fields(runtime))
 
 
 def accessory_device(runtime: Runtime, device_id: str, name: str, model: str | None) -> DeviceInfo:

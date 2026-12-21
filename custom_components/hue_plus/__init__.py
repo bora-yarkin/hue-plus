@@ -51,7 +51,7 @@ from .const import (
 )
 from .coordinator import BridgeCoordinator
 from .direct import DirectBridge
-from .entity import bridge_device
+from .entity import bridge_device_fields
 from .lights import adopt
 from .lights.alongside import async_follow_hue_settings
 from .link import BridgeLink
@@ -113,7 +113,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: HuePlusConfigEntry) -> b
             adopt.async_release(hass, link.hue_entry_id, adopt.LIGHT_DOMAINS, entry.entry_id)
         if MODULE_DEVICES not in runtime.modules:
             adopt.async_release(hass, link.hue_entry_id, adopt.DEVICE_DOMAINS, entry.entry_id)
-    runtime.bridge_device_id = dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **bridge_device(runtime)).id
+    runtime.bridge_device_id = dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **bridge_device_fields(runtime)).id
     if MODULE_BRIDGE in runtime.modules:
         api = BridgeApi(link_transport(link), lambda: link.app_key)
         runtime.coordinator = BridgeCoordinator(hass, entry, api, runtime)

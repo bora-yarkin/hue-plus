@@ -72,3 +72,11 @@ Goal: the 10-second read of a gradient light records nothing when nothing change
 - AC2 A change on the bridge (here the style) still reaches the light's state; a failed read makes the zones unavailable once. Same test.
 - AC3 `last_read_from_bridge` is gone from the attributes and from `docs/integrating.md`.
 - HP-17.1 complete (0.31.0, tested; installed through the Marketplace with the release).
+
+## HP-18 Device information as a dataclass (2026-12-21, owner's request)
+
+Goal: no deprecation warning on Home Assistant 2026.12, where `DeviceInfo` is a dataclass and reading it as a mapping stops working in 2027.12, while Home Assistant 2026.10 and 2026.11 (a dict) keep working.
+
+- AC1 The bridge's device is created from plain keyword arguments, not by unpacking a `DeviceInfo`. Tests: the existing setup tests.
+- AC2 The identifiers are read from either kind without the mapping interface. Test: `tests/ha/test_devices.py::test_the_identifiers_are_read_from_a_device_info_of_either_kind`; also checked against Home Assistant 2026.12.3 itself with its deprecated mapping access made to fail (the test plugin stops at 2026.10.4).
+- HP-18.1 complete (0.31.1, tested; installed by the nightly update).
