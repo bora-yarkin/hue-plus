@@ -63,3 +63,12 @@ menu pages, live scenes v2) were deleted with it; what they built that is not fr
 - AC4 Every action, entity and attribute a consumer can use is documented: `docs/actions.md` (generated; `tests/test_spec.py` fails when stale), `docs/entities.md`, `docs/integrating.md`.
 - HP-16.1 complete (0.29.0, tested; not yet installed on the owner's box).
 - HP-16.2 complete (0.30.0, tested; not yet installed): `home_control.json` is Home Control's now (D-43). Acceptance: it does not exist here; `docs/integrating.md` says what a dashboard needs to know about Hue's lights. `import_hue_scene` stays.
+
+## HP-17 Quiet gradient reads (2026-12-21, owner's request)
+
+Goal: the 10-second read of a gradient light records nothing when nothing changed. Owner's choice: notify only on a change and remove `last_read_from_bridge` (a documented attribute).
+
+- AC1 A read that finds the light as it was tells no listener and fires no `state_changed`. Test: `tests/ha/test_lights.py::test_a_gradient_light_read_again_unchanged_writes_no_new_state`.
+- AC2 A change on the bridge (here the style) still reaches the light's state; a failed read makes the zones unavailable once. Same test.
+- AC3 `last_read_from_bridge` is gone from the attributes and from `docs/integrating.md`.
+- HP-17.1 complete (0.31.0, tested; installed through the Marketplace with the release).

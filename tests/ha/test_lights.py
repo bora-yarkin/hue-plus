@@ -291,3 +291,50 @@ async def test_a_zone_light_has_the_unique_id_a_consumer_cuts_to_get_its_light(h
     assert zones, "the gradient light of the fixture has zones"
     ids = {light.id for light in home.runtime_data.api.lights}
     assert all(re.sub(declared, "", z.unique_id) in ids for z in zones)
+
+
+async def test_a_gradient_light_read_again_unchanged_writes_no_new_state(hass, home):
+    """The zones are read from the bridge every few seconds; a read that finds nothing new must not
+    record a state (it filled the recorder with a row every 10 s per gradient light)."""
+    entry = await plus(hass, home, ["lights", "zones"])
+    registry = er.async_get(hass)
+    gradient = next(x for x in home.runtime_data.api.lights if x.gradient is not None)
+    entity = registry.async_get_entity_id("light", DOMAIN, gradient.id)
+    manager = entry.runtime_data.zones[gradient.id]
+    changes: list = []
+    hass.bus.async_listen("state_changed", lambda event: changes.append(event) if event.data["entity_id"] == entity else None)
+    told: list = []
+    manager.add_listener(lambda: told.append(1))
+
+    await manager.async_refresh(check_reachable=True)
+    await hass.async_block_till_done()
+    assert told == [] and changes == []
+    assert "last_read_from_bridge" not in hass.states.get(entity).attributes
+
+    # A change on the bridge is still shown.
+    changed = next(r for r in DATA if r["id"] == gradient.id)
+    other_mode = next(m for m in changed["gradient"]["mode_values"] if m != changed["gradient"]["mode"])
+    changed = {**changed, "gradient": {**changed["gradient"], "mode": other_mode}}
+    real = home.runtime_data.api.request
+
+    async def request(method: str, path: str, **kwargs):
+        if method == "get" and path == f"clip/v2/resource/light/{gradient.id}":
+            return [changed]
+        return await real(method, path, **kwargs)
+
+    home.runtime_data.api.request = request
+    await manager.async_refresh()
+    await hass.async_block_till_done()
+    assert len(told) == 1 and len(changes) == 1
+    assert changes[0].data["new_state"].attributes["gradient_mode"] == other_mode
+
+    # A failed read makes the light unavailable once; failing again tells no one again.
+    async def failing(*_args, **_kwargs):
+        raise RuntimeError("bridge unreachable")
+
+    home.runtime_data.api.request = failing
+    await manager.async_refresh()
+    await manager.async_refresh()
+    await hass.async_block_till_done()
+    zone = registry.async_get_entity_id("light", DOMAIN, f"{gradient.id}_zone_1")
+    assert len(told) == 2 and hass.states.get(zone).state == "unavailable"

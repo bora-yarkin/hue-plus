@@ -4,6 +4,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-21
+
+### Fixed
+
+- **A gradient light no longer records a new state every 10 seconds.** Hue Plus reads each gradient light from the bridge every 10 seconds; every read changed the light's `last_read_from_bridge` attribute, so the recorder stored a full copy of the light's state each time (about 8,600 rows a day per gradient light). A read now tells the light and its zones only when something changed.
+
+### Removed
+
+- The gradient light's attribute `last_read_from_bridge`. `last_write_seconds` stays.
+
 ## [0.30.0] - 2026-12-04
 
 ### Removed
