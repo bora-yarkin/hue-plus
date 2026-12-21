@@ -174,7 +174,6 @@ class HuePlusLight(HueLight):
                     "zone_colors": [list(p) for p in manager.pins],
                     "gradient_mode": manager.mode,
                     "gradient_modes": list(manager.data.get("gradient", {}).get("mode_values", [])),
-                    "last_read_from_bridge": manager.last_read,
                     "last_write_seconds": manager.last_write_seconds,
                 }
             )

@@ -14,7 +14,6 @@ import asyncio
 import logging
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -90,7 +89,6 @@ class GradientLight:
         self._lock = asyncio.Lock()
         self._pins: list[XY] | None = None
         self._busy_until = 0.0
-        self.last_read: str | None = None
         self._unreachable = False
         self.last_write_seconds: float | None = None
         self._generation = 0
@@ -245,11 +243,14 @@ class GradientLight:
             return
 
     async def async_refresh(self, check_reachable: bool = False) -> None:
-        """Reads the light from the bridge and tells the entities.
+        """Reads the light from the bridge and tells the entities when something changed.
 
         For a few seconds after our own write the bridge's answer is not trusted:
         it can still describe the old colours, and the change event our write
         causes would otherwise put them back.
+
+        The light is read every few seconds; a read that finds what is already known tells
+        no one, so the entities do not record a new state for it.
         """
         if time.monotonic() < self._busy_until:
             return
@@ -258,18 +259,23 @@ class GradientLight:
             result = await read(self.api, f"clip/v2/resource/light/{self.light_id}")
             if generation != self._generation:
                 return  # a write started while this was being read: the answer is old
+            was_available, old_pins = self.available, self.pins
+            changed = result[0] != self.data
             self.data = result[0]
             if check_reachable:
                 await self._check_reachable()
             self.available = not self._unreachable
-            self.last_read = datetime.now(UTC).isoformat(timespec="seconds")
-        except Exception as err:
-            if self.available:
-                _LOGGER.warning("Could not read %s from the bridge: %s", self.name, err)
-            self.available = False
-        else:
             self._pins = None
-        self._notify()
+            # The zone colours can differ from the data's after our own write chose them.
+            changed = changed or self.available != was_available or self.pins != old_pins
+        except Exception as err:
+            if not self.available:
+                return
+            _LOGGER.warning("Could not read %s from the bridge: %s", self.name, err)
+            self.available = False
+            changed = True
+        if changed:
+            self._notify()
 
     # --- writing -----------------------------------------------------------
 

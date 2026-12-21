@@ -36,7 +36,7 @@ Show a control only when this says it exists: an effect picker from `effects`, a
 | a gradient light | `entity_id` | The light entities of its zones, in order. |
 | a gradient light | `zone_colors` | The colours of the zones, as `[x, y]` pairs. |
 | a gradient light | `gradient_mode`, `gradient_modes` | The style now and the styles the light offers. |
-| a gradient light | `last_read_from_bridge`, `last_write_seconds` | When Hue Plus last read the zones and how long the last write took. |
+| a gradient light | `last_write_seconds` | How long the last write of the zones took. |
 | a room or zone light | `is_hue_group` | `true`: the light stands for other lights. |
 | a room or zone light | `hue_type` | `room` or `zone`. |
 | a room or zone light | `hue_scenes` | The scenes of the group. |
