@@ -4,6 +4,8 @@ Set up once (Python 3.14):
 
 ```bash
 uv venv --python 3.14 .venv && uv pip install --python .venv/bin/python pytest-homeassistant-custom-component aiohue ruff
+# then again under Home Assistant's own pins, as CI does (a newer habluetooth breaks the test plugin):
+uv pip install --python .venv/bin/python -c "$(.venv/bin/python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).with_name("package_constraints.txt"))')" pytest-homeassistant-custom-component aiohue ruff
 ```
 
 Run: `.venv/bin/python -m pytest -q`, `.venv/bin/ruff check .`, `.venv/bin/ruff format --check .`.
