@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+import itertools
 import unittest
 
 from tests.support import load
@@ -38,6 +39,22 @@ class ColourTests(unittest.TestCase):
         self.assertGreaterEqual(len(points), len(pins))
         indexes = [points.index(pin) for pin in pins]
         self.assertEqual(indexes, sorted(indexes))
+
+    def test_the_colour_between_two_zones_lies_between_them_in_whatever_order_the_zones_are(self):
+        # The owner's purple scene (hues 261, 269 and 279) got a green between two purples.
+        scenes = ((261, 269, 279), (350, 10, 25), (15, 28, 52), (200, 230, 160))
+        for hues in scenes:
+            for order in itertools.product(hues, repeat=3):
+                points = colors.arc_points([colors.hs_to_xy(h, 90) for h in order])
+                for i in (0, 1):
+                    first, second = order[i], order[i + 1]
+                    if first == second:
+                        continue
+                    apart = abs((second - first + 180) % 360 - 180)
+                    between = colors.xy_to_hs(*points[2 * i + 1])[0]
+                    for end in (first, second):
+                        away = abs((between - end + 180) % 360 - 180)
+                        self.assertLess(away, apart + 4, (order, i, between))
 
 
 if __name__ == "__main__":

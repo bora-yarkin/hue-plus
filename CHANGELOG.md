@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.31.5] - 2026-12-28
+
+### Fixed
+
+- **A gradient light shows no colour that is not between its zones' colours.** The colour added between two zones could be taken from the far side of the colour wheel: three zones of purple got a green between them. It now always lies between the two.
+
 ## [0.31.4] - 2026-12-28
 
 ### Fixed

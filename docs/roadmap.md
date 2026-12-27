@@ -106,3 +106,10 @@ Goal: a scene's colours arrive on a gradient light as one change (the owner: "Hu
 - AC2 Of an off and a colour asked for together the last wins. Test: `test_the_last_of_an_off_and_a_colour_asked_for_together_wins`.
 - AC3 A write the bridge refuses is an error for every call in it, and the next one works. Test: `test_a_write_the_bridge_refuses_is_an_error_for_every_zone_in_it_and_the_next_one_works`.
 - HP-21.1 complete (0.31.4, tested; not yet watched on a real light).
+
+## HP-22 The colour between two zones lies between them (2026-12-28, owner's request)
+
+Goal: a gradient light shows only its zones' colours and the blends between them (the owner: "the led strip is purple pink and green. half of which isn't even in the og scene"; the scene was hues 261, 269 and 279, and the bridge had a green point between two purples). The hue kept turning the way the first stretch turned, so a line that went back passed the rest of the wheel.
+
+- AC1 For zones in any order the colour between two of them is no further from either than they are from each other. Test: `tests/zones/test_colors.py::ColourTests::test_the_colour_between_two_zones_lies_between_them_in_whatever_order_the_zones_are`.
+- HP-22.1 complete (0.31.5, tested; not yet watched on a real light). Home Control draws the same line on its colour wheel from 0.56.4.
