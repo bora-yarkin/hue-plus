@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.31.3] - 2026-12-27
+
+### Fixed
+
+- **A colour or a white ends the effect a light plays.** The bridge keeps an effect (Opal, Candle and the others) going when it is given only a colour, so a scene or an automation changed the light's brightness and nothing else. This applies to every light and to the zones of a gradient light. A change of brightness alone still leaves the effect playing.
+
 ## [0.31.2] - 2026-12-27
 
 ### Fixed

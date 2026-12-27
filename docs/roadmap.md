@@ -88,3 +88,12 @@ Goal: `get_resources` works on a bridge without motion areas (BSB002), which ans
 - AC1 On a bridge whose own list of resources has no `motion_area_configuration`, the motion areas are empty and the other kinds are returned. Test: `tests/bridge/test_routines.py::ListTests::test_a_bridge_without_motion_areas_still_lists_everything_else`.
 - AC2 A bridge that has motion areas, or does not say what it has, and fails to list them is still an error. Test: `test_a_bridge_with_motion_areas_that_fails_to_list_them_is_an_error`.
 - HP-19.1 complete (0.31.2, tested).
+
+## HP-20 A colour ends a light's effect (2026-12-27, owner's request)
+
+Goal: a scene or an automation that gives a light a colour shows that colour, also when the light plays an effect (the owner: a strip playing Opal took an auto scene's brightness and not its colours).
+
+- AC1 A colour or a white given to a light that plays an effect ends the effect first. Test: `tests/ha/test_lights.py::test_a_colour_or_a_white_ends_the_effect_the_light_plays`.
+- AC2 A brightness alone leaves the effect, and a colour with no effect playing is still one write. Test: `test_a_brightness_leaves_the_effect_and_a_colour_with_none_playing_is_one_write`.
+- AC3 A colour for a zone of a gradient light ends the effect in the same write as the gradient. Test: `tests/ha/test_zones.py::test_a_zone_colour_ends_the_effect_the_light_plays_and_a_brightness_does_not`.
+- HP-20.1 complete (0.31.3, tested; not yet watched on a real light). A room's or zone's grouped light is not covered.

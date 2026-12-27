@@ -17,11 +17,11 @@ from typing import Any
 import voluptuous as vol
 from aiohue.v2.controllers.events import EventType
 from aiohue.v2.controllers.groups import GroupedLight
-from aiohue.v2.models.feature import EffectStatus
-from aiohue.v2.models.light import Light
+from aiohue.v2.models.feature import EffectStatus, EffectsV2ActionPut, EffectsV2FeaturePut
+from aiohue.v2.models.light import Light, LightPut
 from aiohue.v2.models.resource import ResourceTypes
+from homeassistant.components.light import ATTR_COLOR_TEMP_KELVIN, ATTR_EFFECT, ATTR_FLASH, ATTR_XY_COLOR, LightEntityDescription
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
-from homeassistant.components.light import LightEntityDescription
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
@@ -127,6 +127,21 @@ class HuePlusLight(HueLight):
             if device is not None
             else DeviceInfo(identifiers={(DOMAIN, runtime.uid)})
         )
+
+    def _plays_effect(self) -> bool:
+        effects = self.resource.effects_v2
+        return bool(effects and effects.status and effects.status.effect != EffectStatus.NO_EFFECT)
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        """Turn the light on. A colour or a white ends the effect the light plays: the bridge keeps an effect going when it is given only a colour."""
+        asks_colour = kwargs.get(ATTR_XY_COLOR) is not None or kwargs.get(ATTR_COLOR_TEMP_KELVIN) is not None
+        if asks_colour and ATTR_EFFECT not in kwargs and ATTR_FLASH not in kwargs and self._plays_effect():
+            await self.bridge.async_request_call(
+                self.controller.update,
+                self.resource.id,
+                LightPut(effects_v2=EffectsV2FeaturePut(action=EffectsV2ActionPut(effect=EffectStatus.NO_EFFECT))),
+            )
+        await super().async_turn_on(**kwargs)
 
     async def async_play_effect(self, effect: str, xy: tuple[float, float], brightness: int, speed: float) -> None:
         """One of the light's own effects with a chosen colour.
