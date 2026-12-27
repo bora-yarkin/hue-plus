@@ -97,3 +97,12 @@ Goal: a scene or an automation that gives a light a colour shows that colour, al
 - AC2 A brightness alone leaves the effect, and a colour with no effect playing is still one write. Test: `test_a_brightness_leaves_the_effect_and_a_colour_with_none_playing_is_one_write`.
 - AC3 A colour for a zone of a gradient light ends the effect in the same write as the gradient. Test: `tests/ha/test_zones.py::test_a_zone_colour_ends_the_effect_the_light_plays_and_a_brightness_does_not`.
 - HP-20.1 complete (0.31.3, tested; not yet watched on a real light). A room's or zone's grouped light is not covered.
+
+## HP-21 One write for zones changed together (2026-12-28, owner's request)
+
+Goal: a scene's colours arrive on a gradient light as one change (the owner: "Hue strip just doesn't get the correct colors sometimes even between auto scenes"). Seen on a friend's BSB002: each scene wrote the strip's gradient three times within half a second, the first two mixing the old and the new colours; the bridge ended on the right colours and the strip sometimes did not show them.
+
+- AC1 Zones changed together are one write with every new colour and the last brightness asked for. Test: `tests/ha/test_zones.py::test_zones_changed_together_are_one_write_with_every_new_colour`.
+- AC2 Of an off and a colour asked for together the last wins. Test: `test_the_last_of_an_off_and_a_colour_asked_for_together_wins`.
+- AC3 A write the bridge refuses is an error for every call in it, and the next one works. Test: `test_a_write_the_bridge_refuses_is_an_error_for_every_zone_in_it_and_the_next_one_works`.
+- HP-21.1 complete (0.31.4, tested; not yet watched on a real light).

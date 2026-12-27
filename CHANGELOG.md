@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.31.4] - 2026-12-28
+
+### Fixed
+
+- **A scene gives a gradient light its colours in one write.** A scene sets each zone with a call of its own, and each call wrote the whole gradient, so the light was sent two mixes of the old and the new colours right before the real ones and could stay on a mix. Zones changed at the same moment are now written together.
+
 ## [0.31.3] - 2026-12-27
 
 ### Fixed

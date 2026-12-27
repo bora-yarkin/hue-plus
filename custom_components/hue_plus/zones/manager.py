@@ -4,8 +4,11 @@
 The bridge keeps a list of colour points for a gradient light and blends
 smoothly between them. This class presents that list as a few "zones" (pins)
 and turns changes to a zone into one write of the whole list, because the
-bridge only accepts the whole list. All zone changes of one light go through
-one lock, so two zones changed at the same moment cannot overwrite each other.
+bridge only accepts the whole list. Zones changed at the same moment (a scene
+sets each with a call of its own) are gathered into one write: written one after
+another, the light would fade through mixes of the old and the new colours and
+could stay on one. The writes go through one lock, so they cannot overwrite each
+other.
 """
 
 from __future__ import annotations
@@ -14,6 +17,7 @@ import asyncio
 import logging
 import time
 from collections.abc import Callable
+from dataclasses import dataclass, field
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -40,9 +44,34 @@ SMOOTH_MODES = ("interpolated_palette", "interpolated_palette_mirrored")
 # Seconds after our own write in which reads from the bridge are ignored.
 BUSY_SECONDS = 4.0
 
+# Seconds a change waits for others of the same light, to be written with them.
+GATHER_SECONDS = 0.05
+
 # How far (in xy) a zone may be from the colour written for it and still count as that colour:
 # the bridge rounds the colours it stores.
 ASKED_TOLERANCE = 0.004
+
+
+@dataclass
+class _Change:
+    """What is asked of the light and not yet written."""
+
+    on: bool | None = None
+    brightness: int | None = None
+    zones: dict[int, XY] = field(default_factory=dict)
+    transition: float | None = None
+
+    def add(self, on: bool | None, brightness: int | None, zones: dict[int, XY] | None, transition: float | None) -> None:
+        """Adds a later request. The last one wins; switching off drops the colours and the brightness asked for before it."""
+        if on is False:
+            self.brightness = None
+            self.zones = {}
+        if on is not None:
+            self.on = on
+        if brightness is not None:
+            self.brightness = brightness
+        self.zones.update(zones or {})
+        self.transition = transition
 
 
 def pins_from_points(points: list[XY], fallback: XY, zones: int) -> list[XY]:
@@ -87,6 +116,8 @@ class GradientLight:
         self.available = True
         self._listeners: list[Callable[[], None]] = []
         self._lock = asyncio.Lock()
+        self._waiting: _Change | None = None
+        self._writer: asyncio.Task[None] | None = None
         self._pins: list[XY] | None = None
         self._busy_until = 0.0
         self._unreachable = False
@@ -317,9 +348,23 @@ class GradientLight:
         zones: dict[int, XY] | None = None,
         transition: float | None = None,
     ) -> None:
-        """Changes the light. 'zones' maps a zone number to a colour; brightness is 1 to 255."""
+        """Changes the light, in one write with what else is asked of it at the same moment. 'zones' maps a zone number to a
+        colour; brightness is 1 to 255. Returns when it is written; a write that fails is an error for everyone in it."""
+        if self._waiting is None or self._writer is None:
+            self._waiting = _Change()
+            self._writer = self.hass.async_create_task(self._write_waiting(), f"hue_plus write {self.light_id}")
+        self._waiting.add(on, brightness, zones, transition)
+        # One caller giving up does not stop the write the others wait for.
+        await asyncio.shield(self._writer)
+
+    async def _write_waiting(self) -> None:
+        await asyncio.sleep(GATHER_SECONDS)
         async with self._lock:
-            body = self._write_body(on, brightness, zones, transition)
+            # What is asked from here on is the next write.
+            change, self._waiting = self._waiting, None
+            if change is None:
+                return
+            body = self._write_body(change.on, change.brightness, change.zones, change.transition)
             if not body:
                 return
             self._generation += 1
