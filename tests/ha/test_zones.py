@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Gradient lights: the zones are written to the bridge as one list of points."""
 
+import asyncio
+
 import pytest
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
@@ -34,6 +36,65 @@ async def test_a_zone_colour_ends_the_effect_the_light_plays_and_a_brightness_do
     assert bridge.writes[-1][2]["effects_v2"] == {"action": {"effect": "no_effect"}} and "gradient" in bridge.writes[-1][2]
     await hass.services.async_call("light", "turn_on", {"entity_id": zones[1], "xy_color": [0.2, 0.3]}, blocking=True)
     assert "effects_v2" not in bridge.writes[-1][2], "the effect is already ended"
+
+
+def _writes(bridge):
+    return [body for method, path, body in bridge.writes if method == "PUT" and path.endswith(TUBE)]
+
+
+async def test_zones_changed_together_are_one_write_with_every_new_colour(hass, make_entry, bridge):
+    """A scene sets each zone with a call of its own; a write for each would show the light mixes of the old and the new colours."""
+    await make_entry(["zones"])
+    zones = [er.async_get(hass).async_get_entity_id("light", DOMAIN, f"{TUBE}_zone_{i}") for i in (1, 2, 3)]
+    asked = [[0.55, 0.35], [0.2, 0.3], [0.3, 0.55]]
+    before = len(_writes(bridge))
+    await asyncio.gather(
+        *(
+            hass.services.async_call("light", "turn_on", {"entity_id": z, "xy_color": xy, "brightness": 100 + i}, blocking=True)
+            for i, (z, xy) in enumerate(zip(zones, asked, strict=True))
+        )
+    )
+    writes = _writes(bridge)[before:]
+    assert len(writes) == 1
+    points = [p["color"]["xy"] for p in writes[0]["gradient"]["points"]]
+    for point, (x, y) in zip((points[0], points[len(points) // 2], points[-1]), asked, strict=True):
+        assert point == pytest.approx({"x": x, "y": y}, abs=0.02)
+    assert writes[0]["dimming"]["brightness"] == pytest.approx(102 / 2.55, abs=0.1), "one brightness for the light: the last asked for"
+
+
+async def test_the_last_of_an_off_and_a_colour_asked_for_together_wins(hass, make_entry, bridge):
+    await make_entry(["zones"])
+    zone = er.async_get(hass).async_get_entity_id("light", DOMAIN, f"{TUBE}_zone_1")
+
+    async def together(*calls):
+        before = len(_writes(bridge))
+        await asyncio.gather(*(hass.services.async_call("light", s, {"entity_id": zone, **d}, blocking=True) for s, d in calls))
+        return _writes(bridge)[before:]
+
+    assert await together(("turn_on", {"xy_color": [0.55, 0.35], "brightness": 100}), ("turn_off", {})) == [{"on": {"on": False}}]
+    (body,) = await together(("turn_off", {}), ("turn_on", {"xy_color": [0.55, 0.35]}))
+    assert body["on"] == {"on": True} and "gradient" in body
+
+
+async def test_a_write_the_bridge_refuses_is_an_error_for_every_zone_in_it_and_the_next_one_works(hass, make_entry, bridge):
+    await make_entry(["zones"])
+    zones = [er.async_get(hass).async_get_entity_id("light", DOMAIN, f"{TUBE}_zone_{i}") for i in (1, 2)]
+    request, bridge.request = bridge.request, _refuse(bridge.request)
+    calls = [hass.services.async_call("light", "turn_on", {"entity_id": z, "xy_color": [0.55, 0.35]}, blocking=True) for z in zones]
+    results = await asyncio.gather(*calls, return_exceptions=True)
+    assert [str(r) for r in results] == ["refused"] * 2
+    bridge.request = request
+    await hass.services.async_call("light", "turn_on", {"entity_id": zones[0], "xy_color": [0.2, 0.3]}, blocking=True)
+    assert "gradient" in _writes(bridge)[-1]
+
+
+def _refuse(request):
+    async def refusing(method, path, **kwargs):
+        if method.lower() == "put":
+            raise RuntimeError("refused")
+        return await request(method, path, **kwargs)
+
+    return refusing
 
 
 async def test_set_style_accepts_the_light_by_entity_and_changes_the_mode(hass, make_entry, bridge):
