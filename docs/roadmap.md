@@ -80,3 +80,11 @@ Goal: no deprecation warning on Home Assistant 2026.12, where `DeviceInfo` is a 
 - AC1 The bridge's device is created from plain keyword arguments, not by unpacking a `DeviceInfo`. Tests: the existing setup tests.
 - AC2 The identifiers are read from either kind without the mapping interface. Test: `tests/ha/test_devices.py::test_the_identifiers_are_read_from_a_device_info_of_either_kind`; also checked against Home Assistant 2026.12.3 itself with its deprecated mapping access made to fail (the test plugin stops at 2026.10.4).
 - HP-18.1 complete (0.31.1, tested; installed by the nightly update).
+
+## HP-19 Motion areas on a Hue Bridge v2 (2026-12-27, owner's request)
+
+Goal: `get_resources` works on a bridge without motion areas (BSB002), which answers 503 for them; seen on a friend's bridge, software 6.7.1978827000.
+
+- AC1 On a bridge whose own list of resources has no `motion_area_configuration`, the motion areas are empty and the other kinds are returned. Test: `tests/bridge/test_routines.py::ListTests::test_a_bridge_without_motion_areas_still_lists_everything_else`.
+- AC2 A bridge that has motion areas, or does not say what it has, and fails to list them is still an error. Test: `test_a_bridge_with_motion_areas_that_fails_to_list_them_is_an_error`.
+- HP-19.1 complete (0.31.2, tested).

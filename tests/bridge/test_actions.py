@@ -34,9 +34,11 @@ class Recorder:
         self.calls.append(("revoke", None, key, None))
 
     async def list(self, resource):
-        return {"clip": [{"resources": ["light", "motion"]}], "motion_area_candidate": [{"id": "c1"}], "motion_area_configuration": []}.get(
-            resource, []
-        )
+        return {
+            "clip": [{"resources": ["light", "motion", "motion_area_configuration"]}],
+            "motion_area_candidate": [{"id": "c1"}],
+            "motion_area_configuration": [{"id": "m1"}],
+        }.get(resource, [])
 
     async def all(self):
         return []

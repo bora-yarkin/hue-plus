@@ -143,6 +143,27 @@ KINDS = (
 )
 
 
+async def _supported_resources(api: BridgeApi) -> list[str]:
+    """The kinds of resource the bridge says it has."""
+    return ((await api.list("clip")) or [{}])[0].get("resources", [])
+
+
+async def _motion_areas(api: BridgeApi) -> dict[str, list[dict[str, Any]]]:
+    """The motion areas, what can take part in one, and their services; all empty on a bridge without motion areas.
+
+    A Hue Bridge v2 (BSB002) answers a request for the areas with 503, as a busy bridge does, so its own list of
+    resources tells the two apart. It does list candidates, which are left out: no area can be made from them there.
+    """
+    supported = await _supported_resources(api)
+    if supported and "motion_area_configuration" not in supported:
+        return {"candidates": [], "areas": [], "services": []}
+    return {
+        "candidates": await api.list("motion_area_candidate"),
+        "areas": await api.list("motion_area_configuration"),
+        "services": await api.list("convenience_area_motion"),
+    }
+
+
 @action("get_resources", response=True)
 async def get_resources(api: BridgeApi, snap: models.Snapshot, data: dict[str, Any]) -> dict[str, Any]:
     kinds = data.get("kinds") or list(KINDS)
@@ -191,13 +212,9 @@ async def get_resources(api: BridgeApi, snap: models.Snapshot, data: dict[str, A
     if "controls" in kinds:
         result["controls"] = models.controls(await api.all())
     if "motion_areas" in kinds:
-        result["motion_areas"] = {
-            "candidates": await api.list("motion_area_candidate"),
-            "areas": await api.list("motion_area_configuration"),
-            "services": await api.list("convenience_area_motion"),
-        }
+        result["motion_areas"] = await _motion_areas(api)
     if "supported_resources" in kinds:
-        result["supported_resources"] = ((await api.list("clip")) or [{}])[0].get("resources", [])
+        result["supported_resources"] = await _supported_resources(api)
     return result
 
 
