@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.31.2] - 2026-12-27
+
+### Fixed
+
+- **The Hue menu in Home Control opens again with a Hue Bridge v2** (the square bridge, BSB002). That bridge has no motion areas and answers "Service Unavailable" when asked for them, which made `get_resources` fail as a whole ("Couldn't read the Hue bridge"). `get_resources` now looks at the bridge's own list of resources first and returns empty motion areas when they are not on it. A bridge that has motion areas and fails to list them is still an error.
+
 ## [0.31.1] - 2026-12-21
 
 ### Fixed

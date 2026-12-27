@@ -8,6 +8,7 @@ from tests.bridge.test_actions import Recorder, world
 from tests.support import load
 
 actions = load("bridge.actions")
+api = load("bridge.api")
 models = load("bridge.models")
 payloads = load("bridge.payloads")
 
@@ -352,13 +353,42 @@ class StepTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(rec.calls, [], data)
 
 
+class MotionBridge(Recorder):
+    """A bridge with the given list of resources that answers a request for motion areas with 503."""
+
+    def __init__(self, resources):
+        super().__init__()
+        self.resources = resources
+
+    async def list(self, resource):
+        if resource == "clip":
+            return [{"resources": self.resources}]
+        if resource in ("motion_area_configuration", "convenience_area_motion"):
+            raise api.BridgeError("Service Unavailable", 503)
+        return await super().list(resource)
+
+
 class ListTests(unittest.IsolatedAsyncioTestCase):
     async def test_motion_areas_and_the_resources_the_bridge_supports_are_asked_for_now(self):
         result = await actions.run("get_resources", Recorder(), snapshot(), {"kinds": ["motion_areas", "supported_resources"]})
         self.assertEqual(
             result,
-            {"motion_areas": {"candidates": [{"id": "c1"}], "areas": [], "services": []}, "supported_resources": ["light", "motion"]},
+            {
+                "motion_areas": {"candidates": [{"id": "c1"}], "areas": [{"id": "m1"}], "services": []},
+                "supported_resources": ["light", "motion", "motion_area_configuration"],
+            },
         )
+
+    async def test_a_bridge_without_motion_areas_still_lists_everything_else(self):
+        bridge = MotionBridge(["light", "motion", "motion_area_candidate"])
+        result = await actions.run("get_resources", bridge, snapshot(), {"kinds": ["rooms", "motion_areas"]})
+        self.assertEqual(result["motion_areas"], {"candidates": [], "areas": [], "services": []})
+        self.assertTrue(result["rooms"])
+
+    async def test_a_bridge_with_motion_areas_that_fails_to_list_them_is_an_error(self):
+        for resources in (["light", "motion_area_configuration"], []):
+            with self.assertRaises(api.BridgeError, msg=resources):
+                await actions.run("get_resources", MotionBridge(resources), snapshot(), {"kinds": ["motion_areas"]})
 
 
 class ButtonTests(unittest.IsolatedAsyncioTestCase):
