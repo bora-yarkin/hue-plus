@@ -120,6 +120,12 @@ class GradientLight:
         return self.data.get("gradient", {}).get("mode", "interpolated_palette")
 
     @property
+    def plays_effect(self) -> bool:
+        """Whether one of the light's own effects (Opal, Candle, ...) is playing."""
+        status = (self.data.get("effects_v2") or {}).get("status") or {}
+        return status.get("effect", "no_effect") != "no_effect"
+
+    @property
     def points_capable(self) -> int:
         return int(self.data.get("gradient", {}).get("points_capable", 0))
 
@@ -294,6 +300,9 @@ class GradientLight:
                 if 0 <= number < len(pins):
                     pins[number] = clamp_to_gamut((float(xy[0]), float(xy[1])), gamut)
             body["gradient"] = self._gradient_body(pins, self.mode)
+            if self.plays_effect:
+                # The bridge keeps an effect playing over the colours it is given.
+                body["effects_v2"] = {"action": {"effect": "no_effect"}}
             body.setdefault("on", {"on": True})
             self._pins = pins
         if transition is not None:
@@ -318,6 +327,8 @@ class GradientLight:
             # Show the change at once: the bridge takes a moment to answer a write.
             if "gradient" in body:
                 self.data.setdefault("gradient", {})["points"] = body["gradient"]["points"]
+            if "effects_v2" in body:
+                self.data["effects_v2"]["status"] = {"effect": "no_effect"}
             if "on" in body:
                 self.data.setdefault("on", {})["on"] = body["on"]["on"]
             if "dimming" in body:

@@ -14,6 +14,7 @@ from unittest.mock import patch
 import pytest
 import voluptuous as vol
 from aiohue.v2 import HueBridgeV2
+from aiohue.v2.models.feature import EffectStatus
 from aiohue.v2.scene_activity import SceneActivityTracker
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
@@ -254,6 +255,33 @@ async def test_an_effect_and_a_colour_reach_the_bridge_together(hass, home):
     assert (method, path) == ("put", f"clip/v2/resource/light/{light.id}")
     assert body["on"] == {"on": True} and body["dimming"] == {"brightness": 50.2}
     assert "underwater" in json.dumps(body) and "0.2" in json.dumps(body) and "0.3" in json.dumps(body) and "0.4" in json.dumps(body), body
+
+
+STOP = {"effects_v2": {"action": {"effect": "no_effect"}}}
+
+
+@pytest.mark.parametrize("colour", [{"hs_color": [250, 80]}, {"color_temp_kelvin": 3000}])
+async def test_a_colour_or_a_white_ends_the_effect_the_light_plays(hass, home, colour):
+    """The bridge keeps an effect playing when it is given only a colour: a scene would change nothing but the brightness."""
+    light, entity = await effect_light(hass, home)
+    light.effects_v2.status.effect = EffectStatus.OPAL
+    writes = home.runtime_data.writes
+    writes.clear()
+    await hass.services.async_call("light", "turn_on", {"entity_id": entity, "brightness": 128, **colour}, blocking=True)
+    assert [path for _method, path, _body in writes] == [f"clip/v2/resource/light/{light.id}"] * 2
+    assert writes[0][2] == STOP
+    assert ("color" in writes[1][2]) or ("color_temperature" in writes[1][2])
+
+
+async def test_a_brightness_leaves_the_effect_and_a_colour_with_none_playing_is_one_write(hass, home):
+    light, entity = await effect_light(hass, home)
+    writes = home.runtime_data.writes
+    writes.clear()
+    await hass.services.async_call("light", "turn_on", {"entity_id": entity, "hs_color": [250, 80]}, blocking=True)
+    assert len(writes) == 1 and "effects_v2" not in writes[0][2]
+    light.effects_v2.status.effect = EffectStatus.OPAL
+    await hass.services.async_call("light", "turn_on", {"entity_id": entity, "brightness": 128}, blocking=True)
+    assert len(writes) == 2 and "effects_v2" not in writes[1][2]
 
 
 @pytest.mark.parametrize(
