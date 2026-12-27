@@ -109,12 +109,12 @@ def xy_to_hs(x: float, y: float) -> tuple[float, float]:
 
 def arc_points(pins: list[XY]) -> list[XY]:
     """The zone colours with a colour on the wheel between each two of them, as the Hue app
-    does. The hue turns the way the first stretch turns the short way round, and keeps
-    turning that way along the whole line, the saturation changes evenly. A colour with
+    does. Between each two the hue turns the short way round, so the colour lies between
+    them (kept turning one way along the whole line, a line of purples that goes back and
+    forth would pass through green), and the saturation changes evenly. A colour with
     almost no saturation has no hue of its own and takes its neighbour's. Two colours
     that are (nearly) the same give that colour."""
     out: list[XY] = []
-    direction = 0
     for first, second in itertools.pairwise(pins):
         out.append(first)
         if abs(first[0] - second[0]) < 0.002 and abs(first[1] - second[1]) < 0.002:
@@ -132,9 +132,7 @@ def arc_points(pins: list[XY]) -> list[XY]:
         if sb < 3:
             hb = ha
         turn = (hb - ha) % 360
-        if not direction:
-            direction = 1 if turn <= 180 else -1
-        if direction < 0 and turn > 0:
+        if turn > 180:
             turn -= 360
         x, y = hs_to_xy(ha + turn / 2, (sa + sb) / 2)
         out.append((round(x + err_x, 4), round(y + err_y, 4)))
