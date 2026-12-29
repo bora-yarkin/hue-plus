@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semant
 
 ## [Unreleased]
 
+## [0.31.6] - 2026-12-29
+
+### Fixed
+
+- **Changing a lighting schedule made in the Hue app keeps what the app set in it.** `update_routine` dropped the fade at its start and end, and replaced the app's own *Off* preset with one command per light. Both are kept now, the preset as long as the schedule still switches the lights off.
+
 ## [0.31.5] - 2026-12-28
 
 ### Fixed

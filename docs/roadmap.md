@@ -113,3 +113,10 @@ Goal: a gradient light shows only its zones' colours and the blends between them
 
 - AC1 For zones in any order the colour between two of them is no further from either than they are from each other. Test: `tests/zones/test_colors.py::ColourTests::test_the_colour_between_two_zones_lies_between_them_in_whatever_order_the_zones_are`.
 - HP-22.1 complete (0.31.5, tested; not yet watched on a real light). Home Control draws the same line on its colour wheel from 0.56.4.
+
+## HP-23 A schedule of the Hue app survives a change (2026-12-29, owner's request)
+
+Goal: a schedule made in the Hue app can be changed from Home Assistant without losing what the app set (the owner's schedule "Lights Off 5" uses the app's *Off* preset with a fade of 5 minutes).
+
+- AC1 A changed schedule keeps the fade of its start and end, and the app's Off preset while it still switches the lights off; switched to On or a scene it no longer has the preset. Test: `tests/bridge/test_routines.py::MoreRoutineTests::test_a_schedule_of_the_hue_app_keeps_its_off_preset_and_fade_when_changed`.
+- HP-23.1 complete (0.31.6, tested; not yet tried on the real bridge).
