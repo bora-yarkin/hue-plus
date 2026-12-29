@@ -949,6 +949,8 @@ async def update_routine(api, snap, data):
     if kind is None:
         raise ValueError("Only a routine made from a wake-up, go-to-sleep, timer, schedule or home template can be changed this way")
     configuration = _routine_configuration(snap, kind, data)
+    if kind == "schedule":
+        payloads.keep_schedule_settings(configuration, instance.get("configuration") or {}, data.get("action") or "scene")
     await api.put("behavior_instance", instance["id"], payloads.automation_put(data.get("name"), configuration, data.get("enabled")))
 
 

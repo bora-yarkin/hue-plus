@@ -277,6 +277,37 @@ class MoreRoutineTests(unittest.IsolatedAsyncioTestCase):
         await actions.run("create_routine", rec, snapshot(), data)
         return rec.calls[0][3]
 
+    async def test_a_schedule_of_the_hue_app_keeps_its_off_preset_and_fade_when_changed(self):
+        preset = {"rid": "caabcf9c-984b-4a2c-a97a-0ed61a299258", "rtype": "recipe"}
+        start = {"time_point": {"type": "time", "time": {"hour": 5, "minute": 0}}, "transition": {"minutes": 5}}
+        snap = snapshot()
+        snap.behavior_instance.append(
+            {
+                "id": "off",
+                "script_id": "sc",
+                "metadata": {"name": "Lights off"},
+                "configuration": {
+                    "what": [{**ROOM_GROUP, "recall": preset}],
+                    "when_extended": {"start_at": start, "recurrence_days": ["monday"]},
+                    "where": [ROOM_GROUP],
+                },
+            }
+        )
+        change = {"automation": "Lights off", "group": "Bedroom", "time": time(5, 30), "days": ["monday"]}
+
+        recorder = Recorder()
+        await actions.run("update_routine", recorder, snap, {**change, "action": "off"})
+        written = recorder.calls[-1][-1]["configuration"]
+        self.assertEqual(written["what"], [{**ROOM_GROUP, "recall": preset}])
+        self.assertEqual(written["when_extended"]["start_at"]["transition"], {"minutes": 5})
+        self.assertEqual(written["when_extended"]["start_at"]["time_point"]["time"], {"hour": 5, "minute": 30})
+
+        recorder = Recorder()
+        await actions.run("update_routine", recorder, snap, {**change, "action": "on"})
+        written = recorder.calls[-1][-1]["configuration"]
+        self.assertTrue(all(a["action"]["on"]["on"] for a in written["what"][0]["actions"]), "on is not the off preset")
+        self.assertEqual(written["when_extended"]["start_at"]["transition"], {"minutes": 5})
+
     async def test_a_schedule_recalls_a_scene_at_a_time_on_chosen_days(self):
         body = await self.go(
             {

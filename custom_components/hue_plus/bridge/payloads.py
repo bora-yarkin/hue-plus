@@ -578,6 +578,8 @@ def _time_point(at: time | None, kind: str = "time") -> dict[str, Any]:
 
 
 SCHEDULE_ACTIONS = ("scene", "on", "off")
+# What the Hue app writes for "Off" in a lighting schedule: a preset of its own, the same on every bridge, not a scene of the room.
+LIGHTS_OFF_PRESET = "caabcf9c-984b-4a2c-a97a-0ed61a299258"
 
 
 def _schedule_what(where: list[dict[str, Any]], action: str, scene_id: str | None, light_ids: list[str]) -> list[dict[str, Any]]:
@@ -613,6 +615,19 @@ def _schedule_routine(
             raise ValueError("The times are randomised by 1 to 120 minutes")
         when["randomization"] = {"minutes": int(randomize_minutes)}
     return {"when_extended": when, "what": what, "where": where}
+
+
+def keep_schedule_settings(new: dict[str, Any], old: dict[str, Any], action: str) -> None:
+    """Carries over what the Hue app set in a schedule and the service has no field for: how long the lights fade, and its own
+    "Off" preset as long as the schedule still switches the lights off."""
+    old_when = old.get("when_extended") or {}
+    for point in ("start_at", "end_at"):
+        fade = (old_when.get(point) or {}).get("transition")
+        if fade and point in new["when_extended"]:
+            new["when_extended"][point]["transition"] = fade
+    recall = ((old.get("what") or [{}])[0]).get("recall") or {}
+    if action == "off" and recall.get("rid") == LIGHTS_OFF_PRESET:
+        new["what"] = [{"group": new["where"][0]["group"], "recall": dict(recall)}]
 
 
 COMING_HOME_WHEN = ("always", "nighttime")
